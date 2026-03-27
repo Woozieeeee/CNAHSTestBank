@@ -1,0 +1,27 @@
+
+/* Student Dashboard Overrides */
+body.student-dashboard .content-body {
+    background: none !important;
+}
+
+/* Dark mode overrides for resource view cards/tabs */
+[data-bs-theme='dark'] .resource-filter-card .filter-title {
+    color: var(--primary-color) !important;
+}
+
+[data-bs-theme='dark'] .resource-filter-card.active .filter-title {
+    color: #ffffff !important;
+}
+
+[data-bs-theme='dark'] .resource-filter-card .filter-subtitle {
+    color: rgba(14, 161, 99, 0.7) !important;
+}
+
+[data-bs-theme='dark'] .resource-filter-card.active .filter-subtitle {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Ensure nav-pills (scope tabs) use green in dark mode */
+[data-bs-theme='dark'] .nav-pills .nav-link:not(.active) {
+    color: var(--primary-color) !important;
+}

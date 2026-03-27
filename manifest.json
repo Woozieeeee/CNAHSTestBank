@@ -1,0 +1,22 @@
+{
+  "name": "CNAHS Test Bank - Faculty Portal",
+  "short_name": "CNAHS Faculty",
+  "description": "Faculty portal for CNAHS Test Bank management",
+  "start_url": "/NewFolder/faculty/frontend/views/dashboard.php",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#198754",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/NewFolder/assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/NewFolder/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.alert.alert-success{border-left:4px solid #28a745}
+.alert.alert-warning{border-left:4px solid #ffc107}
+.alert.alert-danger{border-left:4px solid #dc3545}
+#adaptiveBanner .alert{display:flex;align-items:center;gap:.75rem}
+#adaptiveBanner .alert:before{content:"\f0ae";font-family:"Font Awesome 6 Free";font-weight:900;opacity:.7}

@@ -1,0 +1,237 @@
+/**
+ * Difficulty Level Enhancements
+ * Improved styling for difficulty badges, tabs, and indicators
+ */
+
+/* Difficulty Tab Enhancements */
+.nav-tabs .nav-link[data-difficulty] {
+    position: relative;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link[data-difficulty]:hover {
+    transform: translateY(-2px);
+}
+
+.nav-tabs .nav-link[data-difficulty].active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: currentColor;
+    border-radius: 3px 3px 0 0;
+}
+
+/* Difficulty Badge in Tabs */
+.nav-tabs .nav-link .badge {
+    font-size: 0.7rem;
+    padding: 3px 7px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover .badge {
+    transform: scale(1.1);
+}
+
+/* Difficulty Filter Buttons (Student View) */
+.btn-check:checked+.btn-outline-success,
+.btn-check:checked+.btn-outline-primary,
+.btn-check:checked+.btn-outline-warning,
+.btn-check:checked+.btn-outline-danger,
+.btn-check:checked+.btn-outline-secondary {
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Exam Card Difficulty Indicators */
+.exam-card[data-difficulty="easy"] {
+    border-left: 4px solid #10b981;
+}
+
+.exam-card[data-difficulty="medium"] {
+    border-left: 4px solid #3b82f6;
+}
+
+.exam-card[data-difficulty="hard"] {
+    border-left: 4px solid #f59e0b;
+}
+
+.exam-card[data-difficulty="expert"] {
+    border-left: 4px solid #ef4444;
+}
+
+/* Locked Exam Overlay */
+.exam-card.locked {
+    position: relative;
+    opacity: 0.7;
+}
+
+.exam-card.locked::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.exam-card.locked .card-body {
+    filter: grayscale(30%);
+}
+
+.exam-lock-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(107, 114, 128, 0.95);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.exam-lock-indicator i {
+    font-size: 0.85rem;
+}
+
+/* Difficulty Icon Animations */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+    }
+}
+
+.difficulty-badge:hover {
+    animation: pulse-glow 1.5s infinite;
+}
+
+/* Progression Level Cards */
+.progression-level {
+    cursor: pointer;
+}
+
+.progression-level:not(.locked):hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .nav-tabs .nav-link[data-difficulty] {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .nav-tabs .nav-link .badge {
+        font-size: 0.65rem;
+        padding: 2px 5px;
+    }
+
+    .difficulty-badge {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+
+    .exam-lock-indicator {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+    }
+}
+
+/* Table Row Difficulty Indicators */
+tr[data-difficulty="easy"] {
+    border-left: 3px solid #10b981;
+}
+
+tr[data-difficulty="medium"] {
+    border-left: 3px solid #3b82f6;
+}
+
+tr[data-difficulty="hard"] {
+    border-left: 3px solid #f59e0b;
+}
+
+tr[data-difficulty="expert"] {
+    border-left: 3px solid #ef4444;
+}
+
+/* Difficulty Level Progress Bars */
+.difficulty-progress {
+    height: 6px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.difficulty-progress-bar {
+    height: 100%;
+    transition: width 0.5s ease;
+    border-radius: 3px;
+}
+
+.difficulty-progress-bar.easy {
+    background: #10b981;
+}
+
+.difficulty-progress-bar.medium {
+    background: #3b82f6;
+}
+
+.difficulty-progress-bar.hard {
+    background: #f59e0b;
+}
+
+.difficulty-progress-bar.expert {
+    background: #ef4444;
+}
+
+/* Tooltip for Locked Exams */
+.locked-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    margin-bottom: 8px;
+}
+
+.exam-card.locked:hover .locked-tooltip {
+    opacity: 1;
+}
+
+.locked-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.9);
+}

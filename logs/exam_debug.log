@@ -1,0 +1,31 @@
+2026-01-21 17:17:32 - Loading questions for ExamID: 21, SessionID: 3
+2026-01-21 17:17:32 - Found 2 assignments. BankIDs: 49,50, CustomIDs: 
+2026-01-21 17:17:32 - Loaded 2 questions.
+2026-01-21 17:55:08 - Loading questions for ExamID: 21, SessionID: 3
+2026-01-21 17:55:08 - Found 2 assignments. BankIDs: 49,50, CustomIDs: 
+2026-01-21 17:55:08 - Loaded 2 questions.
+2026-01-21 17:55:38 - Loading questions for ExamID: 21, SessionID: 3
+2026-01-21 17:55:38 - Found 2 assignments. BankIDs: 49,50, CustomIDs: 
+2026-01-21 17:55:38 - Loaded 2 questions.
+2026-01-21 17:58:18 - Loading questions for ExamID: 23, SessionID: 4
+2026-01-21 17:58:18 - Found 1 assignments. BankIDs: , CustomIDs: 102
+2026-01-21 17:58:18 - Loaded 1 questions.
+2026-01-22 00:54:42 - Loading questions for ExamID: 23, SessionID: 4
+2026-01-22 00:54:42 - Found 1 assignments. BankIDs: , CustomIDs: 102
+2026-01-22 00:54:42 - Loaded 1 questions.
+2026-01-22 03:37:07 - Loading questions for ExamID: 23, SessionID: sess_07090a971a50e918
+2026-01-22 03:37:07 - Found 1 assignments. BankIDs: , CustomIDs: 102
+2026-01-22 03:37:07 - Loaded 1 questions.
+2026-01-22 03:37:07 - Final Payload Questions Count: 1
+2026-01-29 00:37:31 - Loading questions for ExamID: 24, SessionID: 6
+2026-01-29 00:37:31 - Found 1 assignments. BankIDs: 32, CustomIDs: 
+2026-01-29 00:37:31 - Loaded 1 questions.
+2026-01-29 00:37:31 - Final Payload Questions Count: 1
+2026-01-29 11:10:06 - Loading questions for ExamID: 27, SessionID: 7
+2026-01-29 11:10:06 - Found 2 assignments. BankIDs: 32,33, CustomIDs: 
+2026-01-29 11:10:06 - Loaded 2 questions.
+2026-01-29 11:10:06 - Final Payload Questions Count: 2
+2026-01-29 11:25:41 - Loading questions for ExamID: 28, SessionID: 8
+2026-01-29 11:25:41 - Found 1 assignments. BankIDs: 32, CustomIDs: 
+2026-01-29 11:25:41 - Loaded 1 questions.
+2026-01-29 11:25:41 - Final Payload Questions Count: 1

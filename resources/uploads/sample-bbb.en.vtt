@@ -1,0 +1,21 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.500
+Welcome to the sample video.
+
+00:00:02.600 --> 00:00:05.000
+This demo shows local Plyr with captions.
+
+00:00:05.100 --> 00:00:08.500
+Use the CC button to toggle subtitles on and off.
+
+00:00:08.600 --> 00:00:12.000
+You can change playback speed and skip time from Settings.
+
+00:00:12.100 --> 00:00:15.500
+Captions are provided via a secure endpoint with WebVTT.
+
+00:00:15.600 --> 00:00:18.500
+Enjoy testing!

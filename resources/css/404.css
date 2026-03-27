@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.header, .footer {
+    background-color: #0A5C36;
+}
+
+.number-btn {
+    border: none;
+    background: none;
+    font-size: 120px;
+    font-weight: 700;
+    color: #0A5C36;
+    line-height: 1;
+    padding: 0;
+    cursor: default;
+}
+
+body.error-page .number-btn {
+    cursor: default;
+}
+
+.custom-btn {
+    background-color: #0A5C36;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.custom-btn:hover {
+    background-color: #094c2d;
+    color: white;
+}
+
+.modal-dialog {
+    max-width: 420px;
+}
+
+.close-btn {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 32px;
+    height: 32px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.admin-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+}
+
+.restricted-banner {
+    background-color: #0A5C36;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.custom-input {
+    height: 58px;
+    border-color: #E0E0E0;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+
+/* Dark mode styles */
+[data-bs-theme="dark"] .custom-btn {
+    background-color: #0A5C36;  /* Keep deep green for buttons in dark mode */
+    border-color: #0A5C36;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .custom-btn:hover {
+    background-color: #094c2d;  /* Slightly darker on hover */
+    border-color: #094c2d;
+}
+
+[data-bs-theme="dark"] .number-btn {
+    background: none;  /* Remove background in dark mode */
+    border: none;
+    color: #0A5C36;  /* Keep the deep green color for numbers */
+}
+
+[data-bs-theme="dark"] .restricted-banner {
+    background-color: #0A5C36;  /* Keep deep green for restricted banner */
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .modal-content {
+    background-color: #343a40;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .custom-input {
+    background-color: #495057;
+    border-color: #6c757d;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .custom-input::placeholder {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .close-btn {
+    background-color: #343a40;
+    color: #fff;
+    border: 1px solid #495057;
+}
+
+.dark-close-btn {
+    background-color: #343a40 !important;
+    color: #fff !important;
+    border: 1px solid #495057 !important;
+}
+
+
+.header .navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.header .navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.header .navbar-brand {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.footer {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+
+/* Dark mode toggle styling */
+.theme-toggle {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    transition: background-color 0.3s ease;
+    overflow: visible;
+}
+
+.theme-toggle-ball {
+    position: absolute;
+    left: 2px;
+    top: 1.3px;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle[data-theme="dark"] .theme-toggle-ball {
+    transform: translateX(26px);
+}
+
+.theme-toggle i {
+    font-size: 12px;
+    z-index: 5;
+    position: relative;
+    pointer-events: none;
+}
+
+.theme-toggle .fa-moon {
+    margin-right: auto;
+    color: #f8f9fa;
+}
+
+.theme-toggle .fa-sun {
+    margin-left: auto;
+    color: #ffc107;
+}

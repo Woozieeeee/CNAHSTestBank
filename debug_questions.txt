@@ -1,0 +1,41 @@
+2026-03-27 08:25:48 - Question List Query:
+GET: Array
+(
+    [action] => list
+    [difficulty] => 
+    [search] => 
+    [limit] => 0
+    [page] => 1
+    [share_subject] => 
+)
+
+SQL: 
+        SELECT 
+            eq.id,
+            eq.exam_id,
+            eq.question_text,
+            eq.question_type,
+            eq.points,
+            eq.difficulty,
+            eq.created_at,
+            e.title as exam_title,
+            CONCAT(u.first_name, ' ', u.last_name) as uploader_name,
+            COALESCE(c.course_name, '') as course_name,
+            0 AS attempt_count,
+            NULL AS avg_score,
+            0 AS correct_count
+        FROM exam_questions eq
+        JOIN exams e ON eq.exam_id = e.id
+        LEFT JOIN users u ON e.faculty_id = u.id
+        LEFT JOIN courses c ON e.course_id = c.id
+        WHERE 1=1 AND e.faculty_id = ?
+        ORDER BY eq.created_at DESC
+        LIMIT ? OFFSET ?
+    
+Params: Array
+(
+    [0] => 38
+    [1] => 10000
+    [2] => 0
+)
+

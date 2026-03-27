@@ -1,0 +1,379 @@
+/* Modern Statistics Card Styles */
+.modern-stats-card {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.stats-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 1.5rem;
+}
+
+.stats-header .card-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.stats-period .form-select {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 0.875rem;
+  backdrop-filter: blur(10px);
+}
+
+.stats-period .form-select:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+  color: white;
+}
+
+.stats-period .form-select option {
+  background: #1e293b;
+  color: white;
+}
+
+/* Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--stat-color), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.practice-stat {
+  --stat-color: #8b5cf6;
+}
+
+.practice-stat .stat-icon {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.terms-stat {
+  --stat-color: #3b82f6;
+}
+
+.terms-stat .stat-icon {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.studied-stat {
+  --stat-color: #10b981;
+}
+
+.studied-stat .stat-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.activity-stat {
+  --stat-color: #f59e0b;
+}
+
+.activity-stat .stat-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.stat-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.stat-change {
+  font-size: 0.75rem;
+  color: #059669;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-change i {
+  font-size: 0.7rem;
+}
+
+/* Progress Section */
+.progress-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.progress-rings {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.progress-ring-container {
+  text-align: center;
+}
+
+.progress-ring {
+  position: relative;
+  display: inline-block;
+}
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle-bg {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 6;
+}
+
+.progress-ring-circle {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 188.5;
+  stroke-dashoffset: 188.5;
+  transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.progress-ring-circle.accuracy {
+  stroke: #10b981;
+}
+
+.progress-ring-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.progress-percentage {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1;
+}
+
+.progress-label {
+  display: block;
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 0.125rem;
+}
+
+/* Charts Section */
+.charts-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.chart-container {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.chart-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .stat-card {
+    padding: 0.75rem;
+  }
+  
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 1.25rem;
+  }
+  
+  .progress-rings {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .modern-stats-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-bs-theme="dark"] .stat-card {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  border-color: #475569;
+}
+
+[data-bs-theme="dark"] .stat-number {
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .stat-label {
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .section-title {
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .progress-ring-circle-bg {
+  stroke: #475569;
+}
+
+[data-bs-theme="dark"] .progress-percentage {
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .progress-label {
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .chart-container {
+  background: #334155;
+  border-color: #475569;
+}
+
+[data-bs-theme="dark"] .chart-title {
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .progress-section,
+[data-bs-theme="dark"] .charts-section {
+  border-color: #475569;
+}
+
+/* Animation for progress rings */
+@keyframes progressRingAnimation {
+  from {
+    stroke-dashoffset: 188.5;
+  }
+  to {
+    stroke-dashoffset: var(--progress-offset);
+  }
+}
+
+.progress-ring[data-progress] .progress-ring-circle {
+  animation: progressRingAnimation 1.5s ease-out forwards;
+}
+
+/* Hover effects for stat cards */
+.stat-card:hover .stat-icon {
+  transform: scale(1.1);
+}
+
+.stat-card:hover .stat-number {
+  color: var(--stat-color);
+}
+
+/* Loading states */
+.stat-card.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.stat-card.loading .stat-number::after {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e2e8f0;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 0.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,214 @@
+/**
+ * STANDARD PAGINATION COMPONENT CSS
+ * Based on the exact design from admin user management table
+ * 
+ * USAGE:
+ * Include this CSS file in your page to get the standardized pagination styling
+ * All classes follow the exact naming convention from the admin theme
+ */
+
+/* Main pagination container */
+.pagination-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 2px solid #00573f;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* Left section: Item count info */
+.pagination-toolbar__info {
+    min-width: 135px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+/* Center section: Navigation controls */
+.pagination-toolbar__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #fff;
+    border: 1px solid #00573f;
+    border-radius: 999px;
+    padding: 0.3rem 0.5rem;
+}
+
+/* Page numbers container */
+.pagination-pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Right section: Items per page selector */
+.pagination-toolbar__page-size {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Items per page select element */
+.pagination-toolbar__page-size select {
+    width: auto;
+    min-width: 4.5rem;
+    border-radius: 0.65rem;
+    padding: 0.3rem 0.85rem;
+}
+
+/* Navigation buttons (first, prev, next, last) */
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--secondary-color);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    cursor: pointer;
+}
+
+/* Navigation button icons */
+.pagination-button i {
+    pointer-events: none;
+    font-size: 0.85rem;
+}
+
+/* Disabled navigation buttons */
+.pagination-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Navigation button hover state */
+.pagination-button:not(:disabled):hover {
+    background: rgba(107, 114, 128, 0.12);
+    color: var(--primary-color);
+}
+
+/* Page number buttons */
+.pagination-page {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: #fff;
+    color: var(--body-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+    cursor: pointer;
+}
+
+/* Page number button hover */
+.pagination-page:hover {
+    border-color: var(--primary-color);
+}
+
+/* Active/current page button */
+.pagination-page.is-active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Disabled page buttons */
+.pagination-page:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Ellipsis button (for truncated page ranges) */
+.pagination-page.is-ellipsis {
+    border-color: transparent;
+    background: transparent;
+    color: var(--secondary-color);
+    cursor: default;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    .pagination-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .pagination-toolbar__nav {
+        justify-content: center;
+    }
+
+    .pagination-toolbar__page-size {
+        justify-content: flex-end;
+    }
+}
+
+/* Dark mode support */
+[data-bs-theme='dark'] .pagination-toolbar {
+    background: var(--card-bg);
+    border-color: #0ea163;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+[data-bs-theme='dark'] .pagination-toolbar__nav {
+    background: var(--card-bg);
+    border-color: #0ea163;
+}
+
+[data-bs-theme='dark'] .pagination-toolbar__info,
+[data-bs-theme='dark'] .pagination-button,
+[data-bs-theme='dark'] .pagination-page,
+[data-bs-theme='dark'] .pagination-page.is-ellipsis {
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .pagination-page,
+[data-bs-theme='dark'] .pagination-toolbar__page-size select {
+    background: var(--body-bg);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .pagination-button:not(:disabled):hover {
+    background: rgba(107, 114, 128, 0.25);
+    color: var(--primary-color);
+}
+
+[data-bs-theme='dark'] .pagination-page:hover {
+    border-color: var(--primary-color);
+}
+
+[data-bs-theme='dark'] .pagination-page.is-active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* CSS Variables (should be defined in your main CSS) */
+:root {
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+    --body-bg: #f8fafc;
+    --body-color: #374151;
+    --primary-color: #3b82f6;
+    --secondary-color: #6b7280;
+    --transition-speed: 0.2s ease;
+}
+
+[data-bs-theme='dark'] {
+    --card-bg: #1f2937;
+    --card-border: #374151;
+    --body-bg: #111827;
+    --body-color: #d1d5db;
+    --primary-color: #60a5fa;
+    --secondary-color: #9ca3af;
+}

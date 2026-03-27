@@ -1,0 +1,20 @@
+{
+    "folders": [
+        {
+            "name": "NewFolder",
+            "path": "."
+        },
+        {
+            "path": "../../NewFolder_mobile_app"
+        },
+        {
+            "path": "../../../Users/Joseph/OneDrive/Documents/Games/Shadows of Fate/js/plugins"
+        },
+        {
+            "path": "../../../Users/Joseph/OneDrive/Documents/FlutterProjects/student_ap"
+        }
+    ],
+    "settings": {
+        "powershell.cwd": "NewFolder_mobile_app"
+    }
+}

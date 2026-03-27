@@ -1,0 +1,1998 @@
+/* Faculty Portal CSS - Main Content Styles
+ * Enhanced with proper dark mode support and GREEN theme (aligned with Student)
+ * 
+ * COLOR THEME SYSTEM:
+ * - Student: Green (#00573f)
+ * - Faculty: Purple (#667eea → #764ba2)
+ * - Admin: Blue (#0d6efd)
+ * - Super Admin: Dark Blue/Indigo (#4e73df)
+ */
+
+:root {
+    /* Match Student exact theme tokens */
+    --sidebar-bg: #073f33;
+    --sidebar-hover: #0b5c47;
+    --sidebar-active: #054b3a;
+    --primary-color: #0ea163;
+    --primary-dark: #0b5c47;
+    --primary-light: #d1e7dd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --navbar-bg: #054b3a;
+    --navbar-border: #2d2d2d;
+    --footer-bg: #073f33;
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 70px;
+    --header-height: 70px;
+    --transition-speed: 0.3s;
+    --font-family: 'Inter', sans-serif;
+}
+
+/* Dark Mode Variables */
+[data-bs-theme='dark'] {
+    --bs-body-bg: #121212;
+    --bs-body-color: #e0e0e0;
+    --body-bg: #121212;
+    --body-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --card-border: #2d2d2d;
+    --sidebar-bg: #1a1a1a;
+    --sidebar-color: #e0e0e0;
+    --sidebar-item-hover: #2d2d2d;
+    --sidebar-active-bg: rgba(0, 87, 63, 0.3);
+    --sidebar-active-color: #00c28a;
+    --input-bg: #2d2d2d;
+    --input-color: #e0e0e0;
+    --input-border: #444;
+    --navbar-bg: #1a1a1a;
+    --navbar-border: #2d2d2d;
+    --table-border: #2d2d2d;
+    --dropdown-bg: #1e1e1e;
+    --dropdown-border: #2d2d2d;
+    --dropdown-link-hover: #2d2d2d;
+}
+
+/* Light Mode (Default) Variables - Green Theme */
+:root:not([data-bs-theme='dark']) {
+    --body-bg: #f8f9fa;
+    --body-color: #212529;
+    --card-bg: #ffffff;
+    --card-border: #dee2e6;
+    --sidebar-bg: #073f33;
+    --sidebar-color: #ffffff;
+    --sidebar-item-hover: #0b5c47;
+    --sidebar-active-bg: #054b3a;
+    --sidebar-active-color: #ffffff;
+    --input-bg: #ffffff;
+    --input-color: #212529;
+    --input-border: #ced4da;
+    --navbar-bg: #054b3a;
+    --navbar-border: rgba(255, 255, 255, 0.1);
+    --footer-bg: #073f33;
+    --table-border: #dee2e6;
+    --dropdown-bg: #ffffff;
+    --dropdown-border: #dee2e6;
+    --dropdown-link-hover: #f8f9fa;
+}
+
+/* General Styles */
+body {
+    font-family: var(--font-family);
+    background-color: var(--body-bg);
+    color: var(--body-color);
+    transition:
+        background-color var(--transition-speed),
+        color var(--transition-speed);
+    overflow-x: hidden;
+}
+
+html {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af #f3f4f6;
+}
+
+html::-webkit-scrollbar {
+    width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+
+html::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%);
+    border-radius: 10px;
+    border: 2px solid #f3f4f6;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
+
+html::-webkit-scrollbar-button {
+    width: 0;
+    display: none;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition:
+        background-color var(--transition-speed),
+        border-color var(--transition-speed);
+}
+
+.table {
+    color: var(--body-color);
+}
+
+.faculty-dashboard .section-modules-card,
+.faculty-dashboard .quick-stats-card {
+    border: 2px solid #0ea163;
+    border-radius: 0.75rem;
+}
+
+[data-bs-theme='dark'] .faculty-dashboard .quick-stats-card,
+[data-bs-theme='dark'] .faculty-dashboard .quick-stats-card * {
+    color: #ffffff !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--sidebar-item-hover);
+}
+
+.table th,
+.table td {
+    border-color: var(--table-border);
+}
+
+.dropdown-menu {
+    background-color: var(--dropdown-bg);
+    border: 1px solid var(--dropdown-border);
+}
+
+.dropdown-item {
+    color: var(--body-color);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--dropdown-link-hover);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    color: var(--input-color);
+    border-color: var(--input-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--input-color);
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: var(--navbar-bg);
+    color: white;
+    padding: 8px 24px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    border-bottom: 2px solid var(--primary-color);
+    width: 100%;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+body.sidebar-collapsed .navbar {
+    width: 100%;
+    left: 0;
+}
+
+.navbar-brand {
+    color: white;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+}
+
+/* Search Box Styles */
+.search-container {
+    position: relative;
+    width: 240px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-color);
+    z-index: 10;
+}
+
+.search-input {
+    padding-left: 35px;
+    border-radius: 20px;
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--input-color);
+}
+
+/* Notification Dropdown */
+.notification-dropdown {
+    width: 320px;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: var(--dropdown-bg);
+    border: 1px solid var(--dropdown-border);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.notification-item {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--dropdown-border);
+    transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+    background-color: var(--dropdown-link-hover);
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item.unread {
+    background-color: rgba(var(--bs-primary-rgb, 13, 110, 253), 0.1);
+}
+
+.notification-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--dropdown-border);
+    background-color: var(--dropdown-bg);
+}
+
+.notification-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.notification-empty,
+.notification-loading {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--secondary-color);
+}
+
+.notification-footer {
+    padding: 0.5rem;
+    text-align: center;
+    border-top: 1px solid var(--dropdown-border);
+    background-color: var(--dropdown-bg);
+}
+
+.notification-footer a {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.notification-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 920;
+    transition: width 0.3s ease, transform 0.3s ease;
+    padding-top: 50px;
+    height: 100%;
+    border-right: 2px solid var(--primary-color);
+}
+
+.sidebar-toggle {
+    position: absolute;
+    top: 70px;
+    right: -15px;
+    width: 30px;
+    height: 30px;
+    background: var(--sidebar-bg);
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background-color: var(--sidebar-hover);
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    transform: rotate(180deg);
+}
+
+.sidebar-header {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--navbar-border);
+}
+
+.sidebar-header img {
+    width: 40px;
+    height: 40px;
+}
+
+.brand-info {
+    margin-left: 0.75rem;
+}
+
+.brand-info,
+.menu-text,
+.profile-info {
+    opacity: 1;
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+    visibility: visible;
+    white-space: nowrap;
+}
+
+.brand-name {
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--sidebar-color);
+}
+
+.menu-container {
+    padding: 1rem 0;
+}
+
+.menu-item {
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    color: var(--sidebar-color);
+    position: relative;
+}
+
+.menu-item:hover {
+    background-color: var(--sidebar-item-hover);
+    color: var(--sidebar-color);
+    text-decoration: none;
+}
+
+.menu-item.active {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-active-color);
+}
+
+.menu-icon {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.menu-text {
+    color: var(--sidebar-color);
+    text-decoration: none;
+}
+
+.profile-section {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.profile-button:hover {
+    background-color: var(--sidebar-hover);
+}
+
+.profile-button.active {
+    background-color: var(--sidebar-hover);
+}
+
+.profile-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.profile-image-settings {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    border: 3px solid var(--card-bg);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.profile-info {
+    margin-left: 0.75rem;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+    white-space: nowrap;
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--sidebar-color);
+}
+
+.profile-role {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin: 0;
+    color: var(--sidebar-color);
+}
+
+.profile-arrow {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+    font-size: 1.2rem;
+    color: var(--sidebar-color);
+}
+
+.profile-button.active .profile-arrow {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.profile-dropdown {
+    position: absolute;
+    bottom: 100%;
+    left: 1rem;
+    right: 1rem;
+    background-color: var(--dropdown-bg);
+    border: 1px solid var(--dropdown-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 0.5rem;
+    display: none;
+    z-index: 1030;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    color: var(--body-color);
+}
+
+.dropdown-item:hover {
+    background-color: var(--dropdown-link-hover);
+}
+
+.item-icon {
+    margin-right: 0.75rem;
+    width: 20px;
+    text-align: center;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--dropdown-border);
+    margin: 0.5rem 0;
+}
+
+.text-danger {
+    color: var(--danger-color);
+}
+
+/* Collapsed Sidebar */
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.collapsed .profile-section {
+    padding: 0;
+}
+
+.sidebar.collapsed .profile-button {
+    padding: 1rem;
+}
+
+.sidebar.collapsed .profile-image {
+    width: 40px;
+    height: 40px;
+}
+
+.sidebar.collapsed .profile-info,
+.sidebar.collapsed .profile-arrow {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.sidebar.collapsed .brand-info,
+.sidebar.collapsed .menu-text {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.sidebar.collapsed~.main-content {
+    margin-left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+.sidebar.collapsed~.footer {
+    left: 0;
+}
+
+.sidebar.collapsed .badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.35rem;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 950;
+    display: none;
+}
+
+body.sidebar-mobile-open .sidebar-overlay {
+    display: block;
+}
+
+/* Main Content Styles */
+.main-content {
+    margin-left: 250px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    max-width: 100%;
+    min-height: calc(100vh - 40px);
+    /* Subtract header and footer height */
+    transition: all 0.3s;
+    overflow-x: hidden;
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 70px;
+}
+
+.content-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* Faculty hero headers → green gradient (light mode) */
+.faculty-dashboard .dashboard-hero,
+.faculty-dashboard .violation-hero,
+.faculty-portal .dashboard-hero,
+.faculty-portal .violation-hero {
+    background: linear-gradient(135deg, #00573f 0%, #004732 100%) !important;
+    border-bottom: 2px solid #0ea163;
+}
+
+/* Faculty hero headers → dark neutral in dark mode */
+[data-bs-theme='dark'] .faculty-dashboard .dashboard-hero,
+[data-bs-theme='dark'] .faculty-dashboard .violation-hero,
+[data-bs-theme='dark'] .faculty-portal .dashboard-hero,
+[data-bs-theme='dark'] .faculty-portal .violation-hero {
+    background: linear-gradient(135deg, #1f2933 0%, #111827 100%) !important;
+    color: #ffffff;
+    border-bottom: 2px solid #0ea163;
+}
+
+/* Ensure hero text and icons are white in dark mode */
+[data-bs-theme='dark'] .faculty-dashboard .dashboard-hero .hero-text,
+[data-bs-theme='dark'] .faculty-dashboard .dashboard-hero .hero-text h1,
+[data-bs-theme='dark'] .faculty-dashboard .dashboard-hero .hero-text .lead,
+[data-bs-theme='dark'] .faculty-dashboard .dashboard-hero .hero-icon,
+[data-bs-theme='dark'] .faculty-dashboard .dashboard-hero .hero-icon i,
+[data-bs-theme='dark'] .faculty-portal .dashboard-hero .hero-text,
+[data-bs-theme='dark'] .faculty-portal .dashboard-hero .hero-text h1,
+[data-bs-theme='dark'] .faculty-portal .dashboard-hero .hero-text .lead,
+[data-bs-theme='dark'] .faculty-portal .dashboard-hero .hero-icon,
+[data-bs-theme='dark'] .faculty-portal .dashboard-hero .hero-icon i {
+    color: #ffffff !important;
+}
+
+/* Normalize Section Dashboard code badge and meta text in dark-mode hero */
+[data-bs-theme='dark'] .faculty-dashboard #sectionHeader .badge,
+[data-bs-theme='dark'] .faculty-dashboard #sectionHeader #sectionStudentCount {
+    color: #ffffff !important;
+}
+
+/* Card appearance in dark mode */
+[data-bs-theme='dark'] .faculty-dashboard .card {
+    background-color: #111827;
+    border-color: #2d2d2d;
+    box-shadow: 0 0 0 1px rgba(14, 161, 99, 0.28);
+    color: #e5e7eb;
+}
+
+[data-bs-theme='dark'] .faculty-dashboard .section-modules-card,
+[data-bs-theme='dark'] .faculty-dashboard .quick-stats-card {
+    border-color: #0ea163;
+    box-shadow: 0 0 0 1px rgba(14, 161, 99, 0.45);
+}
+
+[data-bs-theme='dark'] .faculty-dashboard .card .text-muted {
+    color: #9ca3af !important;
+}
+
+[data-bs-theme='dark'] .faculty-dashboard .quick-stats-card .text-muted {
+    color: #ffffff !important;
+}
+
+/* Section selection cards in dark mode (e.g., resources, sections) */
+[data-bs-theme='dark'] .faculty-dashboard .section-card {
+    background: #111827;
+    color: #f9fafb;
+    border-color: #2d2d2d;
+}
+
+/* Content title colors → green */
+.faculty-dashboard .content-header h1,
+.faculty-dashboard .content-header h2,
+.faculty-dashboard .card-title,
+.faculty-dashboard .section-title,
+.faculty-dashboard .content-body h1,
+.faculty-dashboard .content-body h2 {
+    color: #073f33;
+}
+
+/* Section card headers → green bar (light mode) */
+.faculty-dashboard .section-card .card-header {
+    background: linear-gradient(135deg, #073f33 0%, #0b5c47 100%);
+    color: #ffffff;
+}
+
+/* Ensure all card headers on dashboard use green theme (light mode) */
+.faculty-dashboard .card-header {
+    background: linear-gradient(135deg, #073f33 0%, #0b5c47 100%);
+    color: #ffffff;
+}
+
+/* Card headers in dark mode → light black */
+[data-bs-theme='dark'] .faculty-dashboard .card-header {
+    background: #111827;
+    color: #f9fafb;
+}
+
+.content-body {
+    padding: 1.5rem;
+    position: relative;
+    min-height: 500px;
+    /* Ensure minimum height to prevent layout jumps */
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #073f33;
+    /* Fallback */
+    background-color: var(--sidebar-bg);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 0.5rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    z-index: 930 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    border-top: 2px solid var(--primary-color);
+}
+
+/* Hide footer when modal is open - Disabled to fix layout shift
+body.modal-open .footer {
+    display: none !important;
+} */
+
+/* Tab Container */
+.tab-container-wrapper {
+    overflow-x: auto;
+    margin-top: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--body-bg);
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-container {
+    display: flex;
+    border-bottom: 1px solid var(--card-border);
+    min-width: max-content;
+}
+
+.tab {
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+    color: var(--body-color);
+    cursor: pointer;
+    transition: color 0.2s ease, border-bottom-color 0.2s ease;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.tab:hover {
+    color: var(--primary-color);
+}
+
+.tab.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* For Webkit browsers (Chrome, Safari) */
+.tab-container-wrapper::-webkit-scrollbar {
+    height: 5px;
+}
+
+.tab-container-wrapper::-webkit-scrollbar-track {
+    background: var(--body-bg);
+    border-radius: 10px;
+}
+
+.tab-container-wrapper::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+/* Timeline Styles */
+.timeline {
+    position: relative;
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 30px;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+.timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 14px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--card-border);
+    transform: translateX(-50%);
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    body:not(.sidebar-mobile-open) .sidebar {
+        transform: translateX(-100%);
+        height: calc(100vh - 110px);
+        top: 70px;
+        z-index: 1045;
+    }
+
+    body.sidebar-mobile-open .sidebar {
+        transform: translateX(0);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .main-content,
+    .footer {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .navbar {
+        width: 100% !important;
+        left: 0 !important;
+    }
+}
+
+/* Stats Card Animation */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
+}
+
+.stats-card:hover,
+.student-stats-card:hover,
+.analytics-card:hover {
+    animation: pulse 1.5s infinite;
+}
+
+/* Chart Legend */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.chart-legend-item {
+    display: flex;
+    align-items: center;
+}
+
+.chart-legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 6px;
+}
+
+/* Print Styles */
+@media print {
+
+    .sidebar,
+    .navbar,
+    .footer,
+    .no-print {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+}
+
+/* Make badges use the primary color by default */
+.badge.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+/* Button hover effect for notification bell and other icons */
+.btn-transparent {
+    background-color: transparent;
+    border: none;
+    color: white;
+}
+
+.btn-transparent:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Update avatar styling */
+.avatar {
+    overflow: hidden;
+    display: inline-flex;
+}
+
+/* Dark mode colors for all buttons */
+[data-bs-theme='dark'] .btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Dashboard View Styles */
+.stats-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.performance-card {
+    height: 100%;
+}
+
+.class-performance {
+    height: 300px;
+}
+
+/* Students Management View Styles */
+.student-stats-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.student-stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.student-badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+    border-radius: 4px;
+}
+
+.student-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.filter-dropdown {
+    min-width: 200px;
+}
+
+.performance-indicator {
+    width: 100px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--card-border);
+    overflow: hidden;
+}
+
+.performance-bar {
+    height: 100%;
+}
+
+.avatar-placeholder {
+    width: 40px;
+    height: 40px;
+    background-color: var(--card-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--body-color);
+    font-size: 1.2rem;
+}
+
+/* Analytics View Styles */
+.analytics-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.analytics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.chart-container {
+    height: 300px;
+    position: relative;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 8px;
+}
+
+.progress-label {
+    min-width: 40px;
+}
+
+/* Settings View Styles */
+.settings-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.profile-image-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+}
+
+.profile-image-edit {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.settings-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--body-color);
+    border-radius: 0.375rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.settings-nav-link:hover {
+    background-color: rgba(0, 87, 63, 0.1);
+}
+
+.settings-nav-link.active {
+    background-color: rgba(0, 87, 63, 0.1);
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.settings-nav-link i {
+    margin-right: 0.75rem;
+    width: 1.25rem;
+    text-align: center;
+}
+
+/* Settings Tab Navigation Styles */
+#settings-tabs .nav-link {
+    color: var(--body-color);
+    border-radius: 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+}
+
+#settings-tabs .nav-link.active {
+    font-weight: 500;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    background-color: transparent;
+}
+
+#settings-tabs .nav-link:hover:not(.active) {
+    border-bottom: 3px solid rgba(0, 87, 63, 0.3);
+}
+
+/* Dark mode specific overrides */
+[data-bs-theme='dark'] .table,
+[data-bs-theme='dark'] .table td,
+[data-bs-theme='dark'] .table th {
+    color: var(--body-color);
+    border-color: var(--table-border);
+}
+
+/* Table headers in dark mode */
+[data-bs-theme='dark'] .table thead th,
+[data-bs-theme='dark'] .table-light,
+[data-bs-theme='dark'] .table> :not(caption)>*>th,
+[data-bs-theme='dark'] .table-header,
+[data-bs-theme='dark'] thead.table-light {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    color: var(--body-color) !important;
+    border-color: var(--table-border) !important;
+}
+
+/* Table hover in dark mode */
+[data-bs-theme='dark'] .table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--body-color);
+}
+
+/* Table striped in dark mode */
+[data-bs-theme='dark'] .table-striped>tbody>tr:nth-of-type(odd)>*,
+[data-bs-theme='dark'] .table-striped>tbody>tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: var(--body-color);
+}
+
+/* Table borders in dark mode */
+[data-bs-theme='dark'] .table-bordered,
+[data-bs-theme='dark'] .table-bordered td,
+[data-bs-theme='dark'] .table-bordered th {
+    border-color: var(--table-border);
+}
+
+/* Additional table styles for cards in dark mode */
+[data-bs-theme='dark'] .card .table {
+    background-color: transparent;
+}
+
+/* Quick start and guide elements in dark mode */
+[data-bs-theme='dark'] .guide-container,
+[data-bs-theme='dark'] .quick-start-container {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+/* Fix highlighting and selection in tables for dark mode */
+[data-bs-theme='dark'] .table .selected,
+[data-bs-theme='dark'] .table tr.selected>td {
+    background-color: rgba(0, 87, 63, 0.2) !important;
+}
+
+/* Fix table action buttons in dark mode */
+[data-bs-theme='dark'] .table .btn-light,
+[data-bs-theme='dark'] .table .btn-outline-light {
+    background-color: var(--card-bg);
+    color: var(--body-color);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .btn-close {
+    filter: invert(1);
+}
+
+[data-bs-theme='dark'] .modal-content {
+    background-color: var(--card-bg);
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .modal-header,
+[data-bs-theme='dark'] .modal-footer {
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .theme-toggle {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme='dark'] .theme-toggle-ball {
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+[data-bs-theme='dark'] .theme-toggle .fa-moon {
+    color: #f8f9fa;
+}
+
+[data-bs-theme='dark'] .theme-toggle .fa-sun {
+    color: #ffc107;
+}
+
+/* Pagination styles */
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.pagination .page-link {
+    color: var(--body-color);
+}
+
+.pagination .page-link:hover {
+    color: var(--primary-color);
+    background-color: var(--dropdown-link-hover);
+}
+
+[data-bs-theme='dark'] .pagination .page-link {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .pagination .page-link:hover {
+    background-color: var(--sidebar-hover);
+}
+
+/* Button states */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--sidebar-hover);
+    border-color: var(--sidebar-hover);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Universal text color handling */
+[data-bs-theme='dark'] .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-bs-theme='dark'] .text-dark {
+    color: #e0e0e0 !important;
+}
+
+[data-bs-theme='dark'] .text-secondary {
+    color: #adb5bd !important;
+}
+
+/* Ensure all cards respect dark mode */
+[data-bs-theme='dark'] .card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .card-header,
+[data-bs-theme='dark'] .card-footer {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: var(--card-border);
+}
+
+/* Essential Bootstrap component overrides for dark mode */
+[data-bs-theme='dark'] .dropdown-menu {
+    background-color: var(--dropdown-bg);
+    border-color: var(--dropdown-border);
+}
+
+[data-bs-theme='dark'] .list-group-item {
+    background-color: var(--card-bg);
+    color: var(--body-color);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .list-group-item-action:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-bs-theme='dark'] .alert {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme='dark'] .alert-success {
+    background-color: rgba(25, 135, 84, 0.2);
+    color: #75b798;
+}
+
+[data-bs-theme='dark'] .alert-warning {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #ffda6a;
+}
+
+[data-bs-theme='dark'] .alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #ea868f;
+}
+
+[data-bs-theme='dark'] .alert-info {
+    background-color: rgba(13, 202, 240, 0.2);
+    color: #6edff6;
+}
+
+/* Theme toggle adjustments */
+.theme-toggle {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    transition: background-color 0.3s ease;
+    overflow: visible;
+}
+
+.theme-toggle-ball {
+    position: absolute;
+    left: 2px;
+    top: 1.3px;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle[data-theme='dark'] .theme-toggle-ball {
+    transform: translateX(26px);
+}
+
+.theme-toggle i {
+    font-size: 12px;
+    z-index: 5;
+    position: relative;
+    pointer-events: none;
+}
+
+.theme-toggle .fa-moon {
+    margin-right: auto;
+    color: #f8f9fa;
+}
+
+.theme-toggle .fa-sun {
+    margin-left: auto;
+    color: #ffc107;
+}
+
+/* Additional dark mode styles for specific components */
+
+/* Exam tables in dark mode */
+[data-bs-theme='dark'] #exams-table-body tr,
+[data-bs-theme='dark'] #active-exams-table tr,
+[data-bs-theme='dark'] #upcoming-exams-table tr,
+[data-bs-theme='dark'] #saved-exams-table tr,
+[data-bs-theme='dark'] #questions-table-body tr,
+[data-bs-theme='dark'] #submissions-table-body tr,
+[data-bs-theme='dark'] #saved-reports-table tr,
+[data-bs-theme='dark'] #violations-table tr {
+    color: var(--body-color);
+    background-color: var(--card-bg);
+    border-color: var(--table-border);
+}
+
+[data-bs-theme='dark'] #exams-table-body tr:hover,
+[data-bs-theme='dark'] #active-exams-table tr:hover,
+[data-bs-theme='dark'] #upcoming-exams-table tr:hover,
+[data-bs-theme='dark'] #saved-exams-table tr:hover,
+[data-bs-theme='dark'] #questions-table-body tr:hover,
+[data-bs-theme='dark'] #submissions-table-body tr:hover,
+[data-bs-theme='dark'] #saved-reports-table tr:hover,
+[data-bs-theme='dark'] #violations-table tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Status badges in tables */
+[data-bs-theme='dark'] .table .badge {
+    color: #fff;
+}
+
+/* Quick start guides styling */
+[data-bs-theme='dark'] .quick-start-container,
+[data-bs-theme='dark'] .guide-step,
+[data-bs-theme='dark'] .guide-card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .guide-step-number {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+[data-bs-theme='dark'] .guide-step-title {
+    color: var(--body-color);
+}
+
+/* Student submissions and grading tables */
+[data-bs-theme='dark'] .submission-status,
+[data-bs-theme='dark'] .grading-status {
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .auto-graded-column,
+[data-bs-theme='dark'] .essay-questions-column,
+[data-bs-theme='dark'] .status-column {
+    color: var(--body-color);
+}
+
+/* Table pagination in dark mode */
+[data-bs-theme='dark'] .card-footer .pagination {
+    border-color: var(--card-border);
+    background-color: transparent;
+}
+
+/* Fix any table actions with dropdown menus */
+[data-bs-theme='dark'] .table-actions .dropdown-menu {
+    background-color: var(--dropdown-bg);
+    border-color: var(--dropdown-border);
+}
+
+[data-bs-theme='dark'] .table-actions .dropdown-item {
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .table-actions .dropdown-item:hover {
+    background-color: var(--dropdown-link-hover);
+}
+
+/* Fix Bootstrap's table-light in dark mode */
+[data-bs-theme='dark'] .table-light {
+    --bs-table-bg: rgba(0, 0, 0, 0.2);
+    --bs-table-color: var(--body-color);
+    --bs-table-border-color: var(--table-border);
+}
+
+/* Table-specific color overrides for dark mode */
+[data-bs-theme='dark'] .table {
+    --bs-table-striped-bg: rgba(0, 0, 0, 0.15);
+    --bs-table-striped-color: var(--body-color);
+    --bs-table-active-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-active-color: var(--body-color);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-color: var(--body-color);
+}
+
+/* For certain components with inline bg-light styling */
+[data-bs-theme='dark'] .bg-light,
+[data-bs-theme='dark'] [class*='bg-light'] {
+    background-color: var(--card-bg) !important;
+    color: var(--body-color) !important;
+}
+
+/* Additional fixes for list groups, card footers, etc. in dark mode */
+[data-bs-theme='dark'] .list-group-item {
+    background-color: var(--card-bg);
+    color: var(--body-color);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .list-group-item-action:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Tab navigation in dark mode */
+[data-bs-theme='dark'] .nav-tabs {
+    border-color: var(--table-border);
+}
+
+[data-bs-theme='dark'] .nav-tabs .nav-link.active {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    border-color: var(--table-border) var(--table-border) var(--card-bg);
+}
+
+[data-bs-theme='dark'] .nav-tabs .nav-link:not(.active) {
+    color: var(--body-color);
+}
+
+/* Fix pagination in dark mode */
+[data-bs-theme='dark'] .pagination .page-link {
+    background-color: var(--card-bg);
+    color: var(--body-color);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+/* Any inputs in tables for dark mode */
+[data-bs-theme='dark'] .table input,
+[data-bs-theme='dark'] .table select,
+[data-bs-theme='dark'] .table textarea {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--body-color);
+    border-color: var(--card-border);
+}
+
+/* Fix instruction guides and quickstart cards */
+[data-bs-theme='dark'] .instruction-container,
+[data-bs-theme='dark'] .quickstart-card,
+[data-bs-theme='dark'] .feature-card {
+    background-color: var(--card-bg);
+    color: var(--body-color);
+    border-color: var(--card-border);
+}
+
+/* Dark mode navbar styling */
+[data-bs-theme='dark'] .navbar {
+    background-color: var(--navbar-bg) !important;
+    border-bottom-color: var(--primary-color);
+}
+
+[data-bs-theme='dark'] .notification-dropdown {
+    background-color: var(--dropdown-bg);
+    border-color: var(--dropdown-border);
+}
+
+[data-bs-theme='dark'] .notification-header {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: var(--dropdown-border);
+}
+
+[data-bs-theme='dark'] .notification-item {
+    border-color: var(--dropdown-border);
+}
+
+[data-bs-theme='dark'] .notification-item:hover {
+    background-color: var(--dropdown-link-hover);
+}
+
+[data-bs-theme='dark'] .notification-item.unread {
+    background-color: rgba(0, 87, 63, 0.2);
+}
+
+[data-bs-theme='dark'] .notification-empty,
+[data-bs-theme='dark'] .notification-loading {
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .notification-footer {
+    border-color: var(--dropdown-border);
+}
+
+/* Ensure notification dropdowns have appropriate styling */
+[data-bs-theme='dark'] #notificationBtn .badge {
+    background-color: var(--danger-color) !important;
+}
+
+[data-bs-theme='dark'] .navbar .dropdown-menu {
+    background-color: var(--dropdown-bg);
+    color: var(--body-color);
+    border-color: var(--dropdown-border);
+}
+
+[data-bs-theme='dark'] .navbar .dropdown-item {
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .navbar .dropdown-item:hover {
+    background-color: var(--dropdown-link-hover);
+}
+
+/* Style for navbar links in dark mode */
+[data-bs-theme='dark'] .navbar .nav-link,
+[data-bs-theme='dark'] .navbar-brand,
+[data-bs-theme='dark'] .navbar .btn-transparent {
+    color: var(--body-color) !important;
+}
+
+[data-bs-theme='dark'] .navbar .btn-transparent:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Fix for notification date/time text color */
+[data-bs-theme='dark'] .notification-time {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Pagination toolbar (admin-style) */
+.pagination-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 2px solid #00573f;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* 1-liner pagination styles for compact display */
+.pagination-pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.pagination-pages::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Edge */
+}
+
+.pagination-page.is-ellipsis {
+    min-width: 28px;
+    font-weight: 700;
+    cursor: default;
+    user-select: none;
+}
+
+.pagination-page.is-ellipsis:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--secondary-color);
+}
+
+.pagination-toolbar__info {
+    min-width: 135px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.pagination-toolbar__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #fff;
+    border: 1px solid #00573f;
+    border-radius: 999px;
+    padding: 0.3rem 0.5rem;
+}
+
+.pagination-pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.pagination-toolbar__page-size {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.pagination-toolbar__page-size select {
+    width: auto;
+    min-width: 4.5rem;
+    border-radius: 0.65rem;
+    padding: 0.3rem 0.85rem;
+}
+
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--secondary-color);
+    transition:
+        background-color var(--transition-speed),
+        color var(--transition-speed);
+}
+
+.pagination-button i {
+    pointer-events: none;
+    font-size: 0.85rem;
+}
+
+.pagination-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pagination-button:not(:disabled):hover {
+    background: rgba(107, 114, 128, 0.12);
+    color: var(--primary-color);
+}
+
+.pagination-page {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: #fff;
+    color: var(--body-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition:
+        background-color var(--transition-speed),
+        color var(--transition-speed),
+        border-color var(--transition-speed);
+}
+
+.pagination-page:hover {
+    border-color: var(--primary-color);
+}
+
+.pagination-page.is-active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.pagination-page:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pagination-page.is-ellipsis {
+    border-color: transparent;
+    background: transparent;
+    color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    .pagination-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .pagination-toolbar__nav {
+        justify-content: center;
+    }
+
+    .pagination-toolbar__page-size {
+        justify-content: flex-end;
+    }
+
+    /* Make pagination pages scrollable on mobile */
+    .pagination-pages {
+        justify-content: flex-start;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pagination-page {
+        min-width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+    }
+}
+
+[data-bs-theme='dark'] .pagination-toolbar {
+    background: var(--card-bg);
+    border-color: #0ea163;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+[data-bs-theme='dark'] .pagination-toolbar__nav {
+    background: var(--card-bg);
+    border-color: #0ea163;
+}
+
+[data-bs-theme='dark'] .pagination-toolbar__info,
+[data-bs-theme='dark'] .pagination-button,
+[data-bs-theme='dark'] .pagination-page,
+[data-bs-theme='dark'] .pagination-page.is-ellipsis {
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] .pagination-page,
+[data-bs-theme='dark'] .pagination-toolbar__page-size select {
+    background: var(--body-bg);
+    border-color: var(--card-border);
+}
+
+[data-bs-theme='dark'] .pagination-button:not(:disabled):hover {
+    background: rgba(107, 114, 128, 0.25);
+    color: var(--primary-color);
+}
+
+[data-bs-theme='dark'] .pagination-page:hover {
+    border-color: var(--primary-color);
+}
+
+[data-bs-theme='dark'] .pagination-page.is-active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* SweetAlert2 Modal Checkbox Alignment Fix */
+.swal2-html-container .form-check {
+    text-align: left !important;
+}
+
+.swal2-html-container .form-check.d-flex {
+    justify-content: flex-start !important;
+}
+
+/* Faculty Sections Display Styles */
+#faculty-sections-display {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+#faculty-sections-display .alert {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+#faculty-sections-display .d-inline-block {
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#faculty-sections-display .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dark mode adjustments for faculty sections display */
+[data-bs-theme='dark'] #faculty-sections-display .alert {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--body-color);
+}
+
+[data-bs-theme='dark'] #faculty-sections-display .d-inline-block {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme='dark'] #faculty-sections-display .badge.bg-light {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--body-color) !important;
+}
+
+/* Global Font Size Accessibility */
+html.font-small {
+    font-size: 14px;
+}
+
+html.font-medium {
+    font-size: 16px;
+}
+
+html.font-large {
+    font-size: 18px;
+}
+
+html.font-xlarge {
+    font-size: 20px;
+}
+
+/* Student Dashboard Overrides */
+body.student-dashboard .content-body {
+    background: none !important;
+}
+
+/* Dark mode overrides for resource view cards/tabs */
+[data-bs-theme='dark'] .resource-filter-card .filter-title {
+    color: var(--primary-color) !important;
+}
+
+[data-bs-theme='dark'] .resource-filter-card.active .filter-title {
+    color: #ffffff !important;
+}
+
+[data-bs-theme='dark'] .resource-filter-card .filter-subtitle {
+    color: rgba(14, 161, 99, 0.7) !important;
+}
+
+[data-bs-theme='dark'] .resource-filter-card.active .filter-subtitle {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Ensure nav-pills (scope tabs) use green in dark mode */
+[data-bs-theme='dark'] .nav-pills .nav-link:not(.active) {
+    color: var(--primary-color) !important;
+}
+
+
+/* Student Dark Mode Tab Overrides */
+[data-bs-theme='dark'] .nav-pills .nav-link:not(.active) {
+    color: var(--primary-color) !important;
+}

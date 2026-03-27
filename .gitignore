@@ -1,0 +1,60 @@
+# Logs
+logs/*.log
+logs/debug*.txt
+*.log
+debug*.txt
+debug_log.txt
+debug_archive.txt
+
+# Configuration files with sensitive data
+config/db_config.php
+config/database.php
+.env
+.env.local
+
+# Dependencies
+node_modules/
+vendor/
+
+# Uploads and generated files
+uploads/
+resources/uploads/
+!uploads/resources/video/  # Exclude video files only, keep directory
+uploads/resources/video/*.mp4
+uploads/resources/video/*.mov
+uploads/resources/video/*.avi
+uploads/resources/pdf/
+uploads/resources/thumbnails/
+*.tmp
+*.temp
+*.mp4
+*.mov
+*.avi
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cache
+*.cache
+.cache/
+
+# Session files
+sessions/
+
+# Backup files
+database/backups/*.sql
+admin/backups/*.sql
+*.sql.bak
+
+# Test files
+test*.php
+phpunit.xml
+.phpunit.result.cache

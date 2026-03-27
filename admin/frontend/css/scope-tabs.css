@@ -1,0 +1,164 @@
+/* Scope Tabs Card Design */
+.scope-tabs-container {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.scope-tab-card {
+    flex: 1;
+    min-width: 220px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.scope-tab-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-color: var(--primary-color);
+}
+
+.scope-tab-card.active {
+    border-color: var(--primary-color);
+    background-color: rgba(107, 114, 128, 0.05);
+    /* Gray/Primary fade */
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.scope-tab-card .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: rgba(107, 114, 128, 0.1);
+    /* Gray/Primary fade */
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.scope-tab-card.active .icon-wrapper {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.scope-tab-card .content-wrapper {
+    flex: 1;
+}
+
+.scope-tab-card .tab-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--body-color);
+    margin-bottom: 0.25rem;
+}
+
+.scope-tab-card .tab-subtitle {
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+}
+
+.scope-tab-card .active-indicator {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    color: var(--primary-color);
+}
+
+.scope-tab-card.active .active-indicator {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Dark mode adjustments */
+[data-bs-theme='dark'] .scope-tab-card.active {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Sub-tabs (Pill Style - formerly main-nav-tabs) */
+.tab-container {
+    background: rgba(55, 65, 81, 0.15);
+    border-radius: 8px;
+    padding: 0.35rem 0.5rem;
+    gap: 0.5rem;
+    display: flex;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0;
+}
+
+.tab {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 500;
+    color: #6b7280;
+    background: transparent;
+    border: none;
+    position: relative;
+    white-space: nowrap;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tab:hover {
+    color: #374151;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tab.active {
+    color: #fff;
+    background: #6b7280;
+    box-shadow: 0 2px 8px rgba(55, 65, 81, 0.25);
+}
+
+/* Dark mode adjustments for sub-tabs */
+[data-bs-theme='dark'] .tab-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-bs-theme='dark'] .tab {
+    color: #9ca3af;
+}
+
+[data-bs-theme='dark'] .tab:hover {
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-bs-theme='dark'] .tab.active {
+    color: #ffffff;
+    background: #4b5563;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .tab-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tab {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+}

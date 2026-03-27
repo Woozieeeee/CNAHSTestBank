@@ -1,0 +1,1 @@
+[2025-11-30 10:58:15] [stats] SQLSTATE[42S02]: Base table or view not found: 1146 Table 'exam_system.resource_access_logs' doesn't exist {"uid":36}

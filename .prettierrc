@@ -1,0 +1,11 @@
+{
+  "phpVersion": "8.1",
+  "printWidth": 100,
+  "tabWidth": 4,
+  "useTabs": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "braceStyle": "1tbs",
+  "requirePragma": false,
+  "insertPragma": false
+}

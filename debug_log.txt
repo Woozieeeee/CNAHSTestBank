@@ -1,0 +1,559 @@
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"22","archived":"22","expired":"22","easy":"0","medium":"0","hard":"0","expert":"0","total":"22"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"2","draft":"1","completed":"22","archived":"22","expired":"22","easy":"2","medium":"0","hard":"0","expert":"0","total":"24"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"4","draft":"1","completed":"22","archived":"22","expired":"22","easy":"4","medium":"0","hard":"0","expert":"0","total":"26"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"4","draft":"1","completed":"22","archived":"22","expired":"22","easy":"4","medium":"0","hard":"0","expert":"0","total":"26"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"5","draft":"1","completed":"22","archived":"22","expired":"22","easy":"5","medium":"0","hard":"0","expert":"0","total":"27"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"5","draft":"1","completed":"22","archived":"22","expired":"22","easy":"5","medium":"0","hard":"0","expert":"0","total":"27"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"5","draft":"1","completed":"22","archived":"22","expired":"22","easy":"5","medium":"0","hard":"0","expert":"0","total":"27"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"5","draft":"1","completed":"22","archived":"22","expired":"22","easy":"5","medium":"0","hard":"0","expert":"0","total":"27"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"5","draft":"1","completed":"22","archived":"22","expired":"22","easy":"5","medium":"0","hard":"0","expert":"0","total":"27"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"5","draft":"1","completed":"22","archived":"22","expired":"22","easy":"5","medium":"0","hard":"0","expert":"0","total":"27"}
+2026-03-26 12:46:23 - Session data: Array
+(
+    [csrf_token] => 58f169149eb229d88f3596456c8f46473811adce1d7d8020bd2b4e3949f71aff
+)
+
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"27","archived":"27","expired":"27","easy":"0","medium":"0","hard":"0","expert":"0","total":"27"}
+Faculty ID: 38
+Columns: EndTime=Y, StartTime=Y, Duration=Y, DurCol=duration
+ExpiredCond: (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time < :current_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) < :current_time END)
+Stats Result: {"active":"0","draft":"1","completed":"27","archived":"27","expired":"27","easy":"0","medium":"0","hard":"0","expert":"0","total":"27"}
+2026-03-27 08:25:48 - Session data: Array
+(
+    [csrf_token] => 58f169149eb229d88f3596456c8f46473811adce1d7d8020bd2b4e3949f71aff
+    [user] => Array
+        (
+            [id] => 38
+            [username] => faculty_test
+            [role] => faculty
+            [first_name] => Sherwin
+            [middle_name] => 
+            [last_name] => Quizon
+            [full_name] => Quizon, Sherwin
+            [authenticated] => 1
+        )
+
+    [full_name] => Quizon, Sherwin
+    [user_id] => 38
+    [role] => faculty
+    [last_activity] => 1774571147
+    [last_user_activity] => 1774571147
+    [last_request_uri] => /NewFolder/faculty/backend/api/my_courses.php
+)
+
+2026-03-27 08:25:48 - Session data: Array
+(
+    [csrf_token] => 58f169149eb229d88f3596456c8f46473811adce1d7d8020bd2b4e3949f71aff
+    [user] => Array
+        (
+            [id] => 38
+            [username] => faculty_test
+            [role] => faculty
+            [first_name] => Sherwin
+            [middle_name] => 
+            [last_name] => Quizon
+            [full_name] => Quizon, Sherwin
+            [authenticated] => 1
+        )
+
+    [full_name] => Quizon, Sherwin
+    [user_id] => 38
+    [role] => faculty
+    [last_activity] => 1774571147
+    [last_user_activity] => 1774571147
+    [last_request_uri] => /NewFolder/faculty/backend/api/my_courses.php
+)
+

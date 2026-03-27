@@ -1,0 +1,3080 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Sep 01, 2025 at 06:33 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `exam_system`
+--
+
+DELIMITER $$
+--
+-- Procedures
+--
+CREATE DEFINER=`root`@`localhost` PROCEDURE `generate_faculty_id` (OUT `new_id` VARCHAR(20))   BEGIN
+    DECLARE year_part VARCHAR(4);
+    DECLARE last_sequence INT;
+    DECLARE new_sequence INT;
+    
+    
+    SET year_part = DATE_FORMAT(CURRENT_DATE, '%Y');
+    
+    
+    SELECT COALESCE(MAX(CAST(SUBSTRING(faculty_id, 9) AS UNSIGNED)), 0)
+    INTO last_sequence
+    FROM faculty
+    WHERE faculty_id LIKE CONCAT('FAC-', year_part, '-%');
+    
+    
+    SET new_sequence = last_sequence + 1;
+    
+    
+    SET new_id = CONCAT('FAC-', year_part, '-', LPAD(new_sequence, 4, '0'));
+END$$
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `generate_student_id` (OUT `new_id` VARCHAR(20))   BEGIN
+    DECLARE year_part VARCHAR(2);
+    DECLARE last_sequence INT;
+    DECLARE new_sequence INT;
+    
+    
+    SET year_part = DATE_FORMAT(CURRENT_DATE, '%y');
+    
+    
+    SELECT COALESCE(MAX(CAST(SUBSTRING(student_id, 4) AS UNSIGNED)), 0)
+    INTO last_sequence
+    FROM students
+    WHERE student_id LIKE CONCAT(year_part, '-%');
+    
+    
+    SET new_sequence = last_sequence + 1;
+    
+    
+    SET new_id = CONCAT(year_part, '-', LPAD(new_sequence, 5, '0'));
+END$$
+
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `active_sessions`
+--
+
+CREATE TABLE `active_sessions` (
+  `session_id` varchar(128) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `role` enum('super_admin','admin','faculty','student') DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `last_activity` datetime NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `active_sessions`
+--
+
+INSERT INTO `active_sessions` (`session_id`, `user_id`, `role`, `ip_address`, `user_agent`, `last_activity`, `created_at`, `updated_at`) VALUES
+('csn3n94uc0gsj1ar6oldajtfqq', 36, 'student', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 12:30:08', '2025-08-31 12:06:35', '2025-09-01 12:30:08'),
+('irqfn03feu6hoo0n07n6ti12p7', 36, 'student', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-30 23:42:22', '2025-08-26 08:11:06', '2025-08-30 23:42:22');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admins`
+--
+
+CREATE TABLE `admins` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `permissions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`permissions`)),
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `admins`
+--
+
+INSERT INTO `admins` (`id`, `user_id`, `permissions`, `created_at`, `updated_at`) VALUES
+(1, 5, '[\"manage_faculty_students\",\"manage_exams\",\"manage_question_bank\",\"track_violations\",\"manage_announcements\",\"manage_academic_calendar\",\"generate_reports\",\"manage_admin_settings\"]', '2025-05-29 21:40:57', '2025-06-03 16:09:25'),
+(9, 19, '[]', '2025-06-01 11:48:52', '2025-06-04 04:52:42');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `announcements`
+--
+
+CREATE TABLE `announcements` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `content` text NOT NULL,
+  `type` varchar(50) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `audit_logs`
+--
+
+CREATE TABLE `audit_logs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `action` varchar(255) NOT NULL,
+  `target_type` varchar(255) NOT NULL,
+  `target_id` int(11) DEFAULT NULL,
+  `details` text DEFAULT NULL,
+  `model` varchar(100) DEFAULT NULL,
+  `model_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `audit_logs`
+--
+
+INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `target_type`, `target_id`, `details`, `model`, `model_id`, `ip_address`, `user_agent`, `created_at`) VALUES
+(1, 4, 'edit_admin', '', NULL, '{\"action\":\"edit\",\"id\":\"5\",\"username\":\"admin\",\"first_name\":\"anonymous\",\"last_name\":\"1001\",\"email\":\"mechtitan23@gmail.com\"}', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 00:42:35'),
+(2, 4, 'edit_admin', '', NULL, 'Last_name changed from \'1001\' to \'10011\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 00:53:49'),
+(3, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 00:54:47'),
+(4, 4, 'activate_admin', '', NULL, 'Activated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 01:00:34'),
+(5, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 01:00:43'),
+(6, 4, 'activate_admin', '', NULL, 'Activated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 01:08:23'),
+(7, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 01:08:28'),
+(8, 4, 'activate_admin', '', NULL, 'Activated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 01:08:35'),
+(9, 4, 'assign_roles', '', NULL, 'Assigned roles [] to admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 01:28:50'),
+(10, 4, 'edit_admin', '', NULL, 'Last_name changed from \'10011\' to \'100\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 02:39:26'),
+(11, 4, 'lock_admin', '', NULL, 'Locked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 02:39:42'),
+(12, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 07:07:28'),
+(13, 4, 'edit_admin', '', NULL, 'Last_name changed from \'100\' to \'1001\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 08:00:22'),
+(14, 4, 'add_admin', '', NULL, 'Added admin \'mech1titan23\' (ID 2)', 'admin', 2, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:20:08'),
+(15, 4, 'delete_admin', '', NULL, 'Deleted admin ID 11', 'admin', 11, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:24:31'),
+(16, 4, 'delete_admin', '', NULL, 'Deleted admin ID 11', 'admin', 11, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:24:56'),
+(17, 4, 'add_admin', '', NULL, 'Added admin \'mech1titan23\' (ID 3)', 'admin', 3, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:26:58'),
+(18, 4, 'delete_admin', '', NULL, 'Deleted admin ID 12', 'admin', 12, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:27:06'),
+(19, 4, 'add_admin', '', NULL, 'Added admin \'\' (ID 4)', 'admin', 4, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:27:31'),
+(20, 4, 'delete_admin', '', NULL, 'Deleted admin ID 13', 'admin', 13, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-30 18:27:38'),
+(21, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:06:01'),
+(22, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:09:54'),
+(23, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:11:59'),
+(24, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:12:06'),
+(25, 4, 'lock_admin', '', NULL, 'Locked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:12:47'),
+(26, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:17:33'),
+(27, 4, 'reset_password', '', NULL, 'Requested password reset for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:18:02'),
+(28, 4, 'toggle_2fa', '', NULL, 'Disabled 2FA for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:18:08'),
+(29, 4, 'edit_admin', '', NULL, 'Last_name changed from \'1001\' to \'10011\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:18:27'),
+(30, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:20:06'),
+(31, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:20:40'),
+(32, 4, 'lock_admin', '', NULL, 'Locked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:24:04'),
+(33, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:40:41'),
+(34, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 10:49:10'),
+(35, 4, 'update', '', NULL, 'password_min_length changed from \'\' to \'8\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 11:53:32'),
+(36, 4, 'update', '', NULL, 'require_uppercase changed from \'\' to \'1\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 11:53:32'),
+(37, 4, 'update', '', NULL, 'require_numbers changed from \'\' to \'1\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 11:53:32'),
+(38, 4, 'update', '', NULL, 'require_special changed from \'\' to \'0\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 11:53:32'),
+(39, 4, 'update', '', NULL, 'max_login_attempts changed from \'\' to \'5\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 11:53:32'),
+(40, 4, 'update', '', NULL, 'enable_2fa changed from \'\' to \'0\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 11:53:32'),
+(41, 4, 'update_system_settings', '', NULL, 'require_special changed from \'0\' to \'1\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 12:15:29'),
+(42, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'\' to \'TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:17:07'),
+(43, 4, 'update_system_settings', '', NULL, 'theme changed from \'light\' to \'\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:17:07'),
+(44, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'\' to \'TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:20:46'),
+(45, 4, 'update_system_settings', '', NULL, 'sidebar_brand changed from \'\' to \'Super Admin\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:20:46'),
+(46, 4, 'update_system_settings', '', NULL, 'theme changed from \'light\' to \'\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:20:46'),
+(47, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'My Application\' to \'Test Bank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:23:26'),
+(48, 4, 'update_system_settings', '', NULL, 'sidebar_brand changed from \'Admin Portal\' to \'Super Admin Portal\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:23:26'),
+(49, 4, 'update_system_settings', '', NULL, 'theme changed from \'light\' to \'\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:23:26'),
+(50, 4, 'lock_admin', '', NULL, 'Locked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:42:58'),
+(51, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:45:09'),
+(52, 4, 'add_admin', '', NULL, 'Added admin \'mechmech\' (ID 5)', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:45:51'),
+(53, 4, 'delete_admin', '', NULL, 'Deleted admin ID 14', 'admin', 14, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:56:50'),
+(54, 4, 'add_admin', '', NULL, 'Added admin \'mechmech\' (ID 6)', 'admin', 6, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 13:57:16'),
+(55, 4, 'delete_admin', '', NULL, 'Deleted admin ID 15', 'admin', 15, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 14:27:24'),
+(56, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 16:32:31'),
+(57, 4, 'edit_admin', '', NULL, 'Last_name changed from \'10011\' to \'100\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 16:32:46'),
+(58, 4, 'add_admin', '', NULL, 'Added admin \'dsadasd\' (ID 7)', 'admin', 7, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 16:33:14'),
+(59, 4, 'delete_admin', '', NULL, 'Deleted admin ID 16', 'admin', 16, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 16:40:04'),
+(60, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 16:42:15'),
+(61, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-05-31 16:48:57'),
+(62, 4, 'edit_admin', '', NULL, 'Last_name changed from \'100\' to \'1001\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 11:39:42'),
+(63, 4, 'edit_admin', '', NULL, 'Last_name changed from \'101\' to \'1011\'', 'admin', 17, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 11:39:55'),
+(64, 4, 'delete_admin', '', NULL, 'Deleted admin ID 17', 'admin', 17, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 11:48:20'),
+(65, 4, 'add_admin', '', NULL, 'Added admin \'admin1\' (ID 9)', 'admin', 9, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 11:48:52'),
+(66, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 11:54:09'),
+(67, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 11:56:55'),
+(69, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:06:51'),
+(70, 4, 'update_system_settings', '', NULL, 'site_title changed from \'\' to \'CNAHS TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:24:46'),
+(71, 4, 'update_system_settings', '', NULL, 'site_subtitle changed from \'\' to \'CNAHS TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:24:46'),
+(72, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'\' to \'Test Bank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:24:46'),
+(73, 4, 'update_system_settings', '', NULL, 'sidebar_brand changed from \'\' to \'Super Admin Portal\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:24:46'),
+(74, 4, 'update_system_settings', '', NULL, 'admin_email changed from \'\' to \'admin@gmail.com\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:24:46'),
+(75, 4, 'update_system_settings', '', NULL, 'session_timeout_minutes changed from \'1\' to \'20\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:25:14'),
+(76, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'Test Bank\' to \'TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 15:32:35'),
+(77, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'TestBank\' to \'Test Bank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 16:32:03'),
+(78, 4, 'update_system_settings', '', NULL, 'admin_login_secret changed from \'vitals123\' to \'vitality123\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 16:33:28'),
+(79, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'Test Bank\' to \'TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 16:44:12'),
+(80, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'TestBank\' to \'Test Bank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 16:58:37'),
+(81, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'Test Bank\' to \'TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 17:05:44'),
+(82, 4, 'update_system_settings', '', NULL, 'default_locale changed from \'\' to \'en\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 17:06:33'),
+(83, 4, 'update_system_settings', '', NULL, 'timezone changed from \'\' to \'Africa/Abidjan\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 17:06:33'),
+(84, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'TestBank\' to \'Test Bank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 17:08:30'),
+(85, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'Test Bank\' to \'CNAHS TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 17:11:43'),
+(86, 4, 'update_system_settings', '', NULL, 'navbar_brand changed from \'CNAHS TestBank\' to \'TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 17:13:52'),
+(87, 4, 'update_system_settings', '', NULL, 'admin_login_secret changed from \'vitality123\' to \'vitals123\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-01 20:35:27'),
+(88, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 02:20:37'),
+(89, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 02:20:45'),
+(90, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 02:35:30'),
+(91, 5, 'update_system_settings', '', NULL, 'sidebar_brand_admin changed from \'\' to \'Admin Portal\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 03:51:43'),
+(92, 5, 'update_system_settings', '', NULL, 'sidebar_brand_superadmin changed from \'\' to \'Super Admin Portal\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 03:54:46'),
+(93, 4, 'edit_admin', '', NULL, 'No changes made', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 05:29:59'),
+(94, 4, 'edit_admin', '', NULL, 'Last_name changed from \'1001\' to \'100\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 05:30:16'),
+(95, 4, 'edit_admin', '', NULL, 'Last_name changed from \'100\' to \'1001\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 05:35:25'),
+(96, 4, 'edit_admin', '', NULL, 'First_name changed from \'anonymous\' to \'Admin\'; Last_name changed from \'1001\' to \'1\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 05:41:30'),
+(97, 4, 'lock_admin', '', NULL, 'Locked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:28:26'),
+(98, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:39:31'),
+(99, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:39:44'),
+(100, 4, 'lock_admin', '', NULL, 'Locked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:45:21'),
+(101, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:46:03'),
+(102, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:53:04'),
+(103, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:59:24'),
+(104, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-02 22:59:38'),
+(105, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 12:49:04'),
+(106, 4, 'grant_access', '', NULL, 'Granted permissions [] to admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 14:34:22'),
+(107, 4, 'grant_access', '', NULL, 'Granted permissions [] to admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 14:34:29'),
+(108, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 0', 'admin', 0, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 14:55:27'),
+(109, 4, 'grant_access', '', NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 0', 'admin', 0, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 14:56:07'),
+(110, 4, 'grant_access', '', NULL, 'Grant access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:28:01'),
+(111, 4, 'revoke_access', '', NULL, 'Revoke access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:39:20'),
+(112, 4, 'grant_access', '', NULL, 'Grant access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:39:38'),
+(113, 4, 'revoke_access', '', NULL, 'Revoke access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:47:34'),
+(114, 4, 'grant_access', '', NULL, 'Grant access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:47:49'),
+(115, 4, 'revoke_access', '', NULL, 'Revoke access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:49:45'),
+(116, 4, 'grant_access', '', NULL, 'Grant access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 15:50:14'),
+(117, 4, 'revoke_access', '', NULL, 'Revoke access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 16:00:46'),
+(118, 4, 'grant_access', '', NULL, 'Grant access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 16:00:55'),
+(119, 4, 'revoke_access', '', NULL, 'Revoke access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 16:03:22'),
+(120, 4, 'edit_admin', '', NULL, 'Last_name changed from \'1\' to \'12\'', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 16:03:46'),
+(121, 4, 'grant_access', '', NULL, 'Grant access for admin ID 5', 'admin', 5, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-03 16:09:25'),
+(122, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 04:46:26'),
+(123, 4, 'lock_admin', '', NULL, 'Locked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 04:46:34'),
+(124, 4, 'grant_access', '', NULL, 'Grant access for admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 04:46:44'),
+(125, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 04:46:56'),
+(126, 4, 'revoke_access', '', NULL, 'Revoke access for admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 04:52:42'),
+(127, 4, 'lock_admin', '', NULL, 'Locked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 04:52:47'),
+(128, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 05:08:14'),
+(129, 4, 'lock_admin', '', NULL, 'Locked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 05:11:39'),
+(130, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 05:16:00'),
+(131, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 05:22:16'),
+(132, 4, 'lock_admin', '', NULL, 'Locked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 05:26:03'),
+(133, 4, 'unlock_admin', '', NULL, 'Unlocked admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 05:59:28'),
+(134, 4, 'deactivate_admin', '', NULL, 'Deactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 06:03:28'),
+(135, 4, 'activate_admin', '', NULL, 'Reactivated admin ID 19', 'admin', 19, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-04 06:03:48'),
+(136, NULL, 'delete_pre_approved_id', '', NULL, 'Deleted pre-approved ID: 22-08365 (student)', NULL, NULL, NULL, NULL, '2025-06-06 01:14:03'),
+(137, NULL, 'delete_pre_approved_id', '', NULL, 'Deleted pre-approved ID: 22-08365 (student)', NULL, NULL, NULL, NULL, '2025-06-06 04:35:47'),
+(138, 5, 'update_system_settings', '', NULL, 'navbar_brand changed from \'TestBank\' to \'CNAHS TestBank\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 OPR/118.0.0.0', '2025-06-11 03:03:11'),
+(139, 5, 'user_approve', '', NULL, 'Approve user registration ID 28', NULL, NULL, NULL, NULL, '2025-06-11 03:49:25'),
+(140, 5, 'user_approve', '', NULL, 'Approve user registration ID 27', NULL, NULL, NULL, NULL, '2025-06-11 04:05:03'),
+(141, 5, 'delete_pre_approved_id', '', NULL, 'Deleted pre-approved ID: F-20001 (faculty)', NULL, NULL, NULL, NULL, '2025-06-11 04:05:14'),
+(142, 5, 'user_approve', '', NULL, 'Approve user registration ID 27', NULL, NULL, NULL, NULL, '2025-06-11 04:05:34'),
+(143, 5, 'user_approve', '', NULL, 'Approve user registration ID 25', NULL, NULL, NULL, NULL, '2025-06-11 04:06:27'),
+(144, 5, 'delete_pre_approved_id', '', NULL, 'Deleted pre-approved ID: 22-08364 (student)', NULL, NULL, NULL, NULL, '2025-06-12 16:43:16'),
+(145, 5, 'delete_user', '', NULL, 'Deleted user 25', NULL, NULL, NULL, NULL, '2025-06-12 17:34:40'),
+(146, 5, 'delete_user', '', NULL, 'Deleted user 27', NULL, NULL, NULL, NULL, '2025-06-12 17:34:53'),
+(147, 5, 'delete_user', '', NULL, 'Deleted user 28', NULL, NULL, NULL, NULL, '2025-06-12 17:35:12'),
+(148, 5, 'user_approve', '', NULL, 'Approve user ID 26', NULL, NULL, NULL, NULL, '2025-06-17 23:54:13'),
+(149, 5, 'delete_user', '', NULL, 'Deleted user 26', NULL, NULL, NULL, NULL, '2025-06-18 00:08:21'),
+(150, 5, 'user_approve', '', NULL, 'Approve user ID 30', NULL, NULL, NULL, NULL, '2025-06-18 00:12:10'),
+(151, 5, 'delete_user', '', NULL, 'Deleted user 30', NULL, NULL, NULL, NULL, '2025-06-18 14:54:31'),
+(152, 5, 'delete_pre_approved_id', '', NULL, 'Deleted pre-approved ID 22-08364 (student)', NULL, NULL, NULL, NULL, '2025-08-13 18:07:46'),
+(154, NULL, 'update', '', NULL, 'session_timeout_student changed from \'2\' to \'1\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-15 19:11:50'),
+(155, NULL, 'test-invalid', '', NULL, NULL, NULL, NULL, NULL, NULL, '2025-08-16 01:02:32'),
+(156, NULL, 'test-valid', '', NULL, NULL, NULL, NULL, NULL, NULL, '2025-08-16 01:03:00'),
+(158, NULL, 'update', '', NULL, 'session_timeout_student changed from \'5\' to \'20\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-17 02:12:06'),
+(159, NULL, 'update', '', NULL, 'session_timeout_student changed from \'20\' to \'10\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-18 01:59:47'),
+(160, NULL, 'update', '', NULL, 'session_timeout_student changed from \'10\' to \'1\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-18 01:59:55'),
+(161, NULL, 'update', '', NULL, 'session_timeout_student changed from \'1\' to \'20\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-18 02:03:48'),
+(162, NULL, 'update', '', NULL, 'session_timeout_student changed from \'20\' to \'1\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-20 14:22:01'),
+(163, NULL, 'update', '', NULL, 'session_timeout_student changed from \'1\' to \'20\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-20 19:07:12'),
+(164, NULL, 'update', '', NULL, 'session_timeout_student changed from \'20\' to \'60\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:35:17'),
+(165, NULL, 'update', '', NULL, 'session_timeout_student changed from \'60\' to \'720\'', 'system_settings', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 00:30:53');
+
+--
+-- Triggers `audit_logs`
+--
+DELIMITER $$
+CREATE TRIGGER `audit_logs_bi` BEFORE INSERT ON `audit_logs` FOR EACH ROW SET NEW.`user_id` = CASE
+    WHEN NEW.`user_id` IS NULL OR NEW.`user_id` = 0
+         OR NOT EXISTS (SELECT 1 FROM `users` WHERE `id` = NEW.`user_id`)
+    THEN NULL
+    ELSE NEW.`user_id`
+  END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `audit_logs_bu` BEFORE UPDATE ON `audit_logs` FOR EACH ROW SET NEW.`user_id` = CASE
+    WHEN NEW.`user_id` IS NULL OR NEW.`user_id` = 0
+         OR NOT EXISTS (SELECT 1 FROM `users` WHERE `id` = NEW.`user_id`)
+    THEN NULL
+    ELSE NEW.`user_id`
+  END
+$$
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `backup_history`
+--
+
+CREATE TABLE `backup_history` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `filename` varchar(255) NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `file_size` bigint(20) UNSIGNED NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cache`
+--
+
+CREATE TABLE `cache` (
+  `key` varchar(255) NOT NULL,
+  `value` mediumtext NOT NULL,
+  `expiration` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cache_locks`
+--
+
+CREATE TABLE `cache_locks` (
+  `key` varchar(255) NOT NULL,
+  `owner` varchar(255) NOT NULL,
+  `expiration` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exams`
+--
+
+CREATE TABLE `exams` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `department` varchar(100) DEFAULT NULL,
+  `status` enum('active','scheduled','draft','archived') NOT NULL DEFAULT 'draft',
+  `difficulty_level` enum('easy','medium','hard') DEFAULT 'easy',
+  `start_time` datetime DEFAULT NULL,
+  `end_time` datetime DEFAULT NULL,
+  `duration` int(11) DEFAULT NULL,
+  `passing_score` decimal(5,2) DEFAULT 70.00,
+  `max_attempts` int(11) DEFAULT 1,
+  `last_updated` datetime DEFAULT NULL,
+  `question_count` int(11) DEFAULT NULL,
+  `total_questions` int(11) DEFAULT NULL,
+  `created_by` varchar(100) DEFAULT NULL,
+  `created_by_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `enrolled` int(11) DEFAULT 0,
+  `is_practice` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `exams`
+--
+
+INSERT INTO `exams` (`id`, `title`, `description`, `department`, `status`, `difficulty_level`, `start_time`, `end_time`, `duration`, `passing_score`, `max_attempts`, `last_updated`, `question_count`, `total_questions`, `created_by`, `created_by_id`, `enrolled`, `is_practice`, `created_at`, `updated_at`) VALUES
+(1, 'Science 101 - Level 1 (Easy)', NULL, 'Science', 'active', 'easy', '2025-08-29 12:44:04', NULL, 30, 70.00, 1, NULL, 10, 10, 'admin', NULL, 0, 0, '2025-08-30 04:44:04', '2025-08-30 04:44:04'),
+(2, 'Science 101 - Level 2 (Medium)', NULL, 'Science', 'active', 'easy', '2025-08-29 12:44:04', NULL, 30, 70.00, 1, NULL, 10, 10, 'admin', NULL, 0, 0, '2025-08-30 04:44:04', '2025-08-30 04:44:04'),
+(3, 'Science 101 - Level 3 (Hard)', NULL, 'Science', 'active', 'easy', '2025-08-29 12:44:04', NULL, 30, 70.00, 1, NULL, 10, 10, 'admin', NULL, 0, 0, '2025-08-30 04:44:04', '2025-08-30 04:44:04'),
+(4, 'Science 101 - Final Level', NULL, 'Science', 'active', 'easy', '2025-08-29 12:44:04', NULL, 30, 70.00, 1, NULL, 10, 10, 'admin', NULL, 0, 0, '2025-08-30 04:44:04', '2025-08-30 04:44:04'),
+(5, 'Difficulty Test - All Levels', NULL, 'Testing', 'active', 'easy', '2025-09-01 12:09:03', NULL, 30, 70.00, 1, '2025-09-01 12:14:04', 15, 15, 'seed', NULL, 0, 0, '2025-09-01 04:14:03', '2025-09-01 04:14:04');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_adaptive_flows`
+--
+
+CREATE TABLE `exam_adaptive_flows` (
+  `id` int(11) NOT NULL,
+  `base_exam_id` varchar(64) DEFAULT NULL,
+  `name` varchar(128) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `exam_adaptive_flows`
+--
+
+INSERT INTO `exam_adaptive_flows` (`id`, `base_exam_id`, `name`, `created_at`) VALUES
+(1, 'sci101', 'Science 101 Adaptive', '2025-08-30 11:28:03'),
+(2, '1', 'Science 101 Adaptive Path', '2025-08-30 12:44:05');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_adaptive_levels`
+--
+
+CREATE TABLE `exam_adaptive_levels` (
+  `id` int(11) NOT NULL,
+  `flow_id` int(11) NOT NULL,
+  `level_index` int(11) NOT NULL,
+  `exam_id` varchar(64) NOT NULL,
+  `pass_threshold_percent` int(11) NOT NULL,
+  `is_final` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `exam_adaptive_levels`
+--
+
+INSERT INTO `exam_adaptive_levels` (`id`, `flow_id`, `level_index`, `exam_id`, `pass_threshold_percent`, `is_final`) VALUES
+(29, 1, 1, 'sci101_easy', 70, 0),
+(30, 1, 2, 'sci101_medium', 50, 0),
+(31, 1, 3, 'sci101_hard', 30, 0),
+(32, 1, 4, 'sci101_final', 20, 1),
+(33, 2, 1, '1', 70, 0),
+(34, 2, 2, '2', 50, 0),
+(35, 2, 3, '3', 30, 0),
+(36, 2, 4, '4', 20, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_adaptive_stats`
+--
+
+CREATE TABLE `exam_adaptive_stats` (
+  `id` int(11) NOT NULL,
+  `flow_id` int(11) NOT NULL,
+  `level_index` int(11) NOT NULL,
+  `attempts_count` int(11) NOT NULL DEFAULT 0,
+  `passed_count` int(11) NOT NULL DEFAULT 0,
+  `paused` tinyint(1) NOT NULL DEFAULT 0,
+  `paused_reason` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `exam_adaptive_stats`
+--
+
+INSERT INTO `exam_adaptive_stats` (`id`, `flow_id`, `level_index`, `attempts_count`, `passed_count`, `paused`, `paused_reason`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, 120, 94, 0, NULL, NULL, '2025-08-31 11:30:14'),
+(3, 1, 4, 82, 82, 1, 'Suspiciously high pass rate 100.00% vs threshold 20%', NULL, '2025-08-31 11:30:14'),
+(5, 2, 1, 0, 0, 0, NULL, NULL, '2025-08-31 11:12:27'),
+(13, 1, 3, 83, 82, 1, 'Suspiciously high pass rate 98.80% vs threshold 30%', NULL, '2025-08-31 11:30:14'),
+(163, 1, 2, 94, 83, 1, 'Suspiciously high pass rate 88.30% vs threshold 50%', NULL, '2025-08-31 11:30:14');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_cheating_incidents`
+--
+
+CREATE TABLE `exam_cheating_incidents` (
+  `id` int(11) NOT NULL,
+  `session_id` int(11) NOT NULL,
+  `incident_type` enum('tab_switch','unusual_pattern','high_accuracy','other') NOT NULL,
+  `description` text DEFAULT NULL,
+  `evidence` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`evidence`)),
+  `resolved` tinyint(1) DEFAULT 0,
+  `resolved_by` bigint(20) UNSIGNED DEFAULT NULL,
+  `resolved_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_questions`
+--
+
+CREATE TABLE `exam_questions` (
+  `id` int(11) NOT NULL,
+  `exam_id` int(11) NOT NULL,
+  `question_text` text NOT NULL,
+  `question_type` enum('multiple_choice','true_false','essay') NOT NULL,
+  `points` decimal(5,2) DEFAULT 1.00,
+  `time_limit_seconds` int(11) DEFAULT 60,
+  `difficulty` enum('easy','medium','hard') DEFAULT 'easy',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `exam_questions`
+--
+
+INSERT INTO `exam_questions` (`id`, `exam_id`, `question_text`, `question_type`, `points`, `time_limit_seconds`, `difficulty`, `created_at`, `updated_at`) VALUES
+(1, 5, '[Easy Q1] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'easy', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(2, 5, '[Easy Q2] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'easy', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(3, 5, '[Easy Q3] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'easy', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(4, 5, '[Easy Q4] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'easy', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(5, 5, '[Easy Q5] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'easy', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(6, 5, '[Medium Q1] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'medium', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(7, 5, '[Medium Q2] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'medium', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(8, 5, '[Medium Q3] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'medium', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(9, 5, '[Medium Q4] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'medium', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(10, 5, '[Medium Q5] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'medium', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(11, 5, '[Hard Q1] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'hard', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(12, 5, '[Hard Q2] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'hard', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(13, 5, '[Hard Q3] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'hard', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(14, 5, '[Hard Q4] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'hard', '2025-09-01 04:14:04', '2025-09-01 04:14:04'),
+(15, 5, '[Hard Q5] What is the placeholder answer?', 'multiple_choice', 1.00, 60, 'hard', '2025-09-01 04:14:04', '2025-09-01 04:14:04');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_question_answers`
+--
+
+CREATE TABLE `exam_question_answers` (
+  `id` int(11) NOT NULL,
+  `question_id` int(11) NOT NULL,
+  `answer_text` text NOT NULL,
+  `is_correct` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `exam_question_answers`
+--
+
+INSERT INTO `exam_question_answers` (`id`, `question_id`, `answer_text`, `is_correct`, `created_at`) VALUES
+(1, 1, 'Option A', 0, '2025-09-01 04:14:04'),
+(2, 1, 'Option B', 1, '2025-09-01 04:14:04'),
+(3, 1, 'Option C', 0, '2025-09-01 04:14:04'),
+(4, 1, 'Option D', 0, '2025-09-01 04:14:04'),
+(5, 2, 'Option A', 0, '2025-09-01 04:14:04'),
+(6, 2, 'Option B', 0, '2025-09-01 04:14:04'),
+(7, 2, 'Option C', 1, '2025-09-01 04:14:04'),
+(8, 2, 'Option D', 0, '2025-09-01 04:14:04'),
+(9, 3, 'Option A', 0, '2025-09-01 04:14:04'),
+(10, 3, 'Option B', 0, '2025-09-01 04:14:04'),
+(11, 3, 'Option C', 0, '2025-09-01 04:14:04'),
+(12, 3, 'Option D', 1, '2025-09-01 04:14:04'),
+(13, 4, 'Option A', 1, '2025-09-01 04:14:04'),
+(14, 4, 'Option B', 0, '2025-09-01 04:14:04'),
+(15, 4, 'Option C', 0, '2025-09-01 04:14:04'),
+(16, 4, 'Option D', 0, '2025-09-01 04:14:04'),
+(17, 5, 'Option A', 0, '2025-09-01 04:14:04'),
+(18, 5, 'Option B', 1, '2025-09-01 04:14:04'),
+(19, 5, 'Option C', 0, '2025-09-01 04:14:04'),
+(20, 5, 'Option D', 0, '2025-09-01 04:14:04'),
+(21, 6, 'Option A', 0, '2025-09-01 04:14:04'),
+(22, 6, 'Option B', 1, '2025-09-01 04:14:04'),
+(23, 6, 'Option C', 0, '2025-09-01 04:14:04'),
+(24, 6, 'Option D', 0, '2025-09-01 04:14:04'),
+(25, 7, 'Option A', 0, '2025-09-01 04:14:04'),
+(26, 7, 'Option B', 0, '2025-09-01 04:14:04'),
+(27, 7, 'Option C', 1, '2025-09-01 04:14:04'),
+(28, 7, 'Option D', 0, '2025-09-01 04:14:04'),
+(29, 8, 'Option A', 0, '2025-09-01 04:14:04'),
+(30, 8, 'Option B', 0, '2025-09-01 04:14:04'),
+(31, 8, 'Option C', 0, '2025-09-01 04:14:04'),
+(32, 8, 'Option D', 1, '2025-09-01 04:14:04'),
+(33, 9, 'Option A', 1, '2025-09-01 04:14:04'),
+(34, 9, 'Option B', 0, '2025-09-01 04:14:04'),
+(35, 9, 'Option C', 0, '2025-09-01 04:14:04'),
+(36, 9, 'Option D', 0, '2025-09-01 04:14:04'),
+(37, 10, 'Option A', 0, '2025-09-01 04:14:04'),
+(38, 10, 'Option B', 1, '2025-09-01 04:14:04'),
+(39, 10, 'Option C', 0, '2025-09-01 04:14:04'),
+(40, 10, 'Option D', 0, '2025-09-01 04:14:04'),
+(41, 11, 'Option A', 0, '2025-09-01 04:14:04'),
+(42, 11, 'Option B', 1, '2025-09-01 04:14:04'),
+(43, 11, 'Option C', 0, '2025-09-01 04:14:04'),
+(44, 11, 'Option D', 0, '2025-09-01 04:14:04'),
+(45, 12, 'Option A', 0, '2025-09-01 04:14:04'),
+(46, 12, 'Option B', 0, '2025-09-01 04:14:04'),
+(47, 12, 'Option C', 1, '2025-09-01 04:14:04'),
+(48, 12, 'Option D', 0, '2025-09-01 04:14:04'),
+(49, 13, 'Option A', 0, '2025-09-01 04:14:04'),
+(50, 13, 'Option B', 0, '2025-09-01 04:14:04'),
+(51, 13, 'Option C', 0, '2025-09-01 04:14:04'),
+(52, 13, 'Option D', 1, '2025-09-01 04:14:04'),
+(53, 14, 'Option A', 1, '2025-09-01 04:14:04'),
+(54, 14, 'Option B', 0, '2025-09-01 04:14:04'),
+(55, 14, 'Option C', 0, '2025-09-01 04:14:04'),
+(56, 14, 'Option D', 0, '2025-09-01 04:14:04'),
+(57, 15, 'Option A', 0, '2025-09-01 04:14:04'),
+(58, 15, 'Option B', 1, '2025-09-01 04:14:04'),
+(59, 15, 'Option C', 0, '2025-09-01 04:14:04'),
+(60, 15, 'Option D', 0, '2025-09-01 04:14:04');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_sessions`
+--
+
+CREATE TABLE `exam_sessions` (
+  `id` int(11) NOT NULL,
+  `exam_id` int(11) NOT NULL,
+  `student_id` bigint(20) UNSIGNED NOT NULL,
+  `current_question_id` int(11) DEFAULT NULL,
+  `started_at` datetime DEFAULT NULL,
+  `completed_at` datetime DEFAULT NULL,
+  `status` enum('in_progress','completed','paused') NOT NULL,
+  `score` decimal(5,2) DEFAULT NULL,
+  `online_count` int(11) DEFAULT 0,
+  `time_remaining` varchar(50) DEFAULT NULL,
+  `time_percent` int(11) DEFAULT NULL,
+  `submitted_answers` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`submitted_answers`)),
+  `cheating_flags` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`cheating_flags`)),
+  `finalized` tinyint(1) DEFAULT 0,
+  `time_spent_per_question` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`time_spent_per_question`))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_session_locks`
+--
+
+CREATE TABLE `exam_session_locks` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `exam_id` varchar(64) NOT NULL,
+  `session_id` varchar(128) NOT NULL,
+  `device_id` varchar(128) NOT NULL,
+  `ip` varchar(64) DEFAULT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  `last_seen` datetime NOT NULL,
+  `created_at` datetime NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `exam_session_locks`
+--
+
+INSERT INTO `exam_session_locks` (`id`, `user_id`, `exam_id`, `session_id`, `device_id`, `ip`, `user_agent`, `last_seen`, `created_at`, `expires_at`, `is_active`) VALUES
+(1, 36, 'mock-1', 'sess_149c77fc1e345a6b', '5da2dbdf-8265-45fc-b7e9-1d0385b48e9a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-30 02:14:17', '2025-08-29 08:41:37', '2025-08-30 02:14:47', 0),
+(2, 36, 'demo', 'sess_e09df4b4d4bf6521', '5da2dbdf-8265-45fc-b7e9-1d0385b48e9a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 06:08:29', '2025-08-30 04:19:32', '2025-09-01 06:08:59', 0),
+(3, 36, 'mock-11', 'sess_915d74ca2ba8f9fd', '5da2dbdf-8265-45fc-b7e9-1d0385b48e9a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-31 07:07:27', '2025-08-31 07:07:25', '2025-08-31 07:07:57', 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_session_states`
+--
+
+CREATE TABLE `exam_session_states` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `exam_id` varchar(64) NOT NULL,
+  `session_id` varchar(128) NOT NULL,
+  `answers_json` longtext DEFAULT NULL,
+  `score_percent` int(11) DEFAULT NULL,
+  `flow_id` int(11) DEFAULT NULL,
+  `level_index` int(11) DEFAULT NULL,
+  `current_index` int(11) DEFAULT NULL,
+  `ends_at` datetime DEFAULT NULL,
+  `status` varchar(32) DEFAULT NULL,
+  `submitted_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `exam_session_states`
+--
+
+INSERT INTO `exam_session_states` (`id`, `user_id`, `exam_id`, `session_id`, `answers_json`, `score_percent`, `flow_id`, `level_index`, `current_index`, `ends_at`, `status`, `submitted_at`, `created_at`, `updated_at`) VALUES
+(1, 36, 'mock-1', 'sess_149c77fc1e345a6b', '{\"q2\":{\"answer\":[\"T\"],\"timeSpent\":3,\"answeredAt\":\"2025-08-29T23:51:54.508Z\"},\"q1\":{\"answer\":[\"B\"],\"timeSpent\":3,\"answeredAt\":\"2025-08-29T23:53:24.950Z\"},\"q3\":{\"answer\":[\"B\"],\"timeSpent\":9,\"answeredAt\":\"2025-08-29T23:55:00.788Z\"}}', NULL, NULL, NULL, NULL, '2025-08-30 02:21:48', 'submitted', '2025-08-30 08:14:21', '2025-08-29 16:59:59', '2025-08-30 08:14:21'),
+(4, 36, 'demo', 'sess_e09df4b4d4bf6521', NULL, NULL, NULL, NULL, NULL, '2025-09-01 06:33:24', NULL, NULL, '2025-08-30 02:33:15', '2025-09-01 06:08:07'),
+(209, 9085, 'sci101', '', NULL, 85, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:42:30', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(210, 7214, 'sci101', '', NULL, 65, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:42:30', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(211, 1557, 'sci101', '', NULL, 25, 1, 4, NULL, NULL, 'submitted', '2025-08-31 07:42:30', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(212, 9379, 'sci101', '', NULL, 80, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:44:50', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(213, 1948, '1', '', NULL, 80, 2, 1, NULL, NULL, 'submitted', '2025-08-31 07:44:50', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(214, 4839, 'sci101', '', NULL, 85, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:52:53', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(215, 2641, 'sci101', '', NULL, 65, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:52:53', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(216, 1001, 'sci101', '', NULL, 80, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:54:47', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(218, 1002, 'sci101', '', NULL, 80, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:54:47', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(220, 1003, 'sci101', '', NULL, 80, 1, 1, NULL, NULL, 'submitted', '2025-08-31 07:54:47', '0000-00-00 00:00:00', '0000-00-00 00:00:00'),
+(395, 36, 'mock-11', 'sess_915d74ca2ba8f9fd', NULL, NULL, NULL, NULL, NULL, '2025-08-31 10:59:46', NULL, NULL, '2025-08-31 07:07:25', '2025-08-31 10:29:48');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_student_progress`
+--
+
+CREATE TABLE `exam_student_progress` (
+  `id` int(11) NOT NULL,
+  `student_id` varchar(64) NOT NULL,
+  `flow_id` int(11) NOT NULL,
+  `current_level` int(11) NOT NULL DEFAULT 1,
+  `status` enum('in_progress','failed','completed','blocked') NOT NULL DEFAULT 'in_progress',
+  `last_attempt_at` datetime DEFAULT NULL,
+  `next_eligible_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `exam_student_progress`
+--
+
+INSERT INTO `exam_student_progress` (`id`, `student_id`, `flow_id`, `current_level`, `status`, `last_attempt_at`, `next_eligible_at`) VALUES
+(1, 'S039694', 1, 1, 'blocked', '2025-08-31 06:09:00', '2025-09-07 05:30:05'),
+(3, 'S756743', 1, 4, 'completed', '2025-08-31 07:33:49', NULL),
+(8, 'S770479', 1, 1, 'blocked', '2025-08-31 07:27:30', '2025-09-07 05:30:05'),
+(10, 'S318400', 1, 1, 'blocked', '2025-08-31 07:32:00', '2025-09-07 05:30:05'),
+(12, 'S690781', 1, 4, 'completed', '2025-08-31 07:58:26', NULL),
+(17, 'S312583', 1, 4, 'completed', '2025-08-31 08:34:36', NULL),
+(22, 'S144478', 1, 1, 'blocked', '2025-08-31 06:26:57', '2025-09-07 05:30:05'),
+(24, 'S582387', 1, 1, 'blocked', '2025-08-31 06:42:26', '2025-09-07 05:30:05'),
+(26, 'S933286', 1, 1, 'blocked', '2025-08-31 06:24:01', '2025-09-07 05:30:05'),
+(28, 'S621975', 1, 1, 'blocked', '2025-08-31 08:32:40', '2025-09-07 05:30:05'),
+(30, 'S780771', 1, 4, 'completed', '2025-08-31 08:21:32', NULL),
+(35, 'S185168', 1, 4, 'completed', '2025-08-31 07:51:18', NULL),
+(40, 'S876474', 1, 4, 'completed', '2025-08-31 08:01:50', NULL),
+(45, 'S028969', 1, 4, 'completed', '2025-08-31 07:46:58', NULL),
+(50, 'S653690', 1, 2, 'blocked', '2025-08-31 06:56:50', '2025-09-07 05:30:05'),
+(53, 'S452072', 1, 4, 'completed', '2025-08-31 09:09:53', NULL),
+(58, 'S960292', 1, 4, 'completed', '2025-08-31 08:43:10', NULL),
+(63, 'S500244', 1, 4, 'completed', '2025-08-31 09:18:33', NULL),
+(68, 'S541737', 1, 4, 'completed', '2025-08-31 09:14:55', NULL),
+(73, 'S400424', 1, 4, 'completed', '2025-08-31 09:09:42', NULL),
+(78, 'S137367', 1, 1, 'blocked', '2025-08-31 06:05:46', '2025-09-07 05:30:05'),
+(80, 'S351139', 1, 2, 'blocked', '2025-08-31 06:15:25', '2025-09-07 05:30:05'),
+(83, 'S101009', 1, 4, 'completed', '2025-08-31 06:37:25', NULL),
+(88, 'S456673', 1, 4, 'completed', '2025-08-31 08:59:15', NULL),
+(93, 'S253276', 1, 4, 'completed', '2025-08-31 08:18:38', NULL),
+(98, 'S600085', 1, 1, 'blocked', '2025-08-31 05:50:06', '2025-09-07 05:30:05'),
+(100, 'S020966', 1, 4, 'completed', '2025-08-31 08:56:05', NULL),
+(105, 'S115416', 1, 1, 'blocked', '2025-08-31 08:17:27', '2025-09-07 05:30:05'),
+(107, 'S851004', 1, 4, 'completed', '2025-08-31 07:35:31', NULL),
+(112, 'S477878', 1, 4, 'completed', '2025-08-31 07:06:36', NULL),
+(117, 'S920054', 1, 1, 'blocked', '2025-08-31 08:01:26', '2025-09-07 05:30:05'),
+(119, 'S789513', 1, 4, 'completed', '2025-08-31 07:20:39', NULL),
+(124, 'S029502', 1, 3, 'blocked', '2025-08-31 07:04:33', '2025-09-07 05:30:05'),
+(128, 'S217541', 1, 4, 'completed', '2025-08-31 07:54:57', NULL),
+(133, 'S848585', 1, 1, 'blocked', '2025-08-31 07:47:59', '2025-09-07 05:30:05'),
+(135, 'S369129', 1, 4, 'completed', '2025-08-31 07:33:34', NULL),
+(140, 'S226690', 1, 1, 'blocked', '2025-08-31 08:04:51', '2025-09-07 05:30:05'),
+(142, 'S790495', 1, 4, 'completed', '2025-08-31 07:09:46', NULL),
+(147, 'S592748', 1, 4, 'completed', '2025-08-31 06:46:56', NULL),
+(152, 'S276878', 1, 4, 'completed', '2025-08-31 06:55:38', NULL),
+(157, 'S327114', 1, 4, 'completed', '2025-08-31 09:09:12', NULL),
+(162, 'S727649', 1, 4, 'completed', '2025-08-31 06:48:28', NULL),
+(167, 'S353981', 1, 4, 'completed', '2025-08-31 07:23:14', NULL),
+(172, 'S918015', 1, 2, 'blocked', '2025-08-31 07:05:30', '2025-09-07 05:30:05'),
+(175, 'S395332', 1, 2, 'blocked', '2025-08-31 06:08:45', '2025-09-07 05:30:05'),
+(178, 'S471461', 1, 2, 'blocked', '2025-08-31 07:36:02', '2025-09-07 05:30:05'),
+(181, 'S613694', 1, 1, 'blocked', '2025-08-31 08:41:13', '2025-09-07 05:30:05'),
+(183, 'S420829', 1, 4, 'completed', '2025-08-31 07:54:46', NULL),
+(188, 'S605510', 1, 4, 'completed', '2025-08-31 08:01:40', NULL),
+(193, 'S547043', 1, 4, 'completed', '2025-08-31 08:01:33', NULL),
+(198, 'S781832', 1, 4, 'completed', '2025-08-31 07:55:53', NULL),
+(203, 'S316441', 1, 4, 'completed', '2025-08-31 07:06:26', NULL),
+(208, 'S405857', 1, 1, 'blocked', '2025-08-31 08:25:36', '2025-09-07 05:30:14'),
+(210, 'S065283', 1, 4, 'completed', '2025-08-31 08:45:40', NULL),
+(215, 'S823154', 1, 4, 'completed', '2025-08-31 06:38:54', NULL),
+(220, 'S427099', 1, 4, 'completed', '2025-08-31 06:41:47', NULL),
+(225, 'S839690', 1, 4, 'completed', '2025-08-31 07:20:35', NULL),
+(230, 'S764503', 1, 4, 'completed', '2025-08-31 08:02:05', NULL),
+(235, 'S758383', 1, 4, 'completed', '2025-08-31 08:11:22', NULL),
+(240, 'S621818', 1, 2, 'blocked', '2025-08-31 08:01:19', '2025-09-07 05:30:14'),
+(243, 'S021550', 1, 4, 'completed', '2025-08-31 06:40:10', NULL),
+(248, 'S133134', 1, 4, 'completed', '2025-08-31 07:36:46', NULL),
+(253, 'S481192', 1, 2, 'blocked', '2025-08-31 07:18:30', '2025-09-07 05:30:14'),
+(256, 'S800439', 1, 4, 'completed', '2025-08-31 07:50:30', NULL),
+(261, 'S638601', 1, 1, 'blocked', '2025-08-31 08:22:47', '2025-09-07 05:30:14'),
+(263, 'S350952', 1, 4, 'completed', '2025-08-31 07:46:31', NULL),
+(268, 'S054769', 1, 4, 'completed', '2025-08-31 07:40:09', NULL),
+(273, 'S383179', 1, 1, 'blocked', '2025-08-31 06:13:22', '2025-09-07 05:30:14'),
+(275, 'S264637', 1, 4, 'completed', '2025-08-31 08:47:36', NULL),
+(280, 'S304915', 1, 2, 'blocked', '2025-08-31 07:27:35', '2025-09-07 05:30:14'),
+(283, 'S343342', 1, 4, 'completed', '2025-08-31 07:18:29', NULL),
+(288, 'S815020', 1, 4, 'completed', '2025-08-31 07:38:43', NULL),
+(293, 'S963786', 1, 4, 'completed', '2025-08-31 07:21:50', NULL),
+(298, 'S282396', 1, 4, 'completed', '2025-08-31 08:26:37', NULL),
+(303, 'S893893', 1, 1, 'blocked', '2025-08-31 07:53:28', '2025-09-07 05:30:14'),
+(305, 'S693119', 1, 2, 'blocked', '2025-08-31 06:50:02', '2025-09-07 05:30:14'),
+(308, 'S083147', 1, 1, 'blocked', '2025-08-31 08:09:34', '2025-09-07 05:30:14'),
+(310, 'S558532', 1, 1, 'blocked', '2025-08-31 07:43:36', '2025-09-07 05:30:14'),
+(312, 'S777295', 1, 2, 'blocked', '2025-08-31 08:46:14', '2025-09-07 05:30:14'),
+(315, 'S851975', 1, 1, 'blocked', '2025-08-31 07:19:35', '2025-09-07 05:30:14'),
+(317, 'S229837', 1, 4, 'completed', '2025-08-31 08:27:36', NULL),
+(322, 'S315582', 1, 1, 'blocked', '2025-08-31 08:27:25', '2025-09-07 05:30:14'),
+(324, 'S075525', 1, 4, 'completed', '2025-08-31 09:22:47', NULL),
+(329, 'S765054', 1, 1, 'blocked', '2025-08-31 08:21:54', '2025-09-07 05:30:14'),
+(331, 'S856591', 1, 4, 'completed', '2025-08-31 07:02:37', NULL),
+(336, 'S201690', 1, 1, 'blocked', '2025-08-31 06:04:11', '2025-09-07 05:30:14'),
+(338, 'S794559', 1, 4, 'completed', '2025-08-31 08:26:58', NULL),
+(343, 'S702408', 1, 4, 'completed', '2025-08-31 07:25:55', NULL),
+(348, 'S736008', 1, 4, 'completed', '2025-08-31 08:15:57', NULL),
+(353, 'S755651', 1, 1, 'blocked', '2025-08-31 06:10:27', '2025-09-07 05:30:14'),
+(355, 'S405714', 1, 1, 'blocked', '2025-08-31 06:10:04', '2025-09-07 05:30:14'),
+(357, 'S353552', 1, 4, 'completed', '2025-08-31 07:30:55', NULL),
+(362, 'S818464', 1, 4, 'completed', '2025-08-31 07:53:45', NULL),
+(367, 'S111258', 1, 4, 'completed', '2025-08-31 08:34:52', NULL),
+(372, 'S629197', 1, 4, 'completed', '2025-08-31 06:51:52', NULL),
+(377, 'S216001', 1, 4, 'completed', '2025-08-31 08:44:55', NULL),
+(382, 'S415428', 1, 4, 'completed', '2025-08-31 08:47:34', NULL),
+(387, 'S391346', 1, 2, 'blocked', '2025-08-31 06:32:43', '2025-09-07 05:30:14'),
+(390, 'S538009', 1, 4, 'completed', '2025-08-31 07:51:03', NULL),
+(395, 'S225205', 1, 4, 'completed', '2025-08-31 09:26:57', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `exam_student_responses`
+--
+
+CREATE TABLE `exam_student_responses` (
+  `id` int(11) NOT NULL,
+  `session_id` int(11) NOT NULL,
+  `question_id` int(11) NOT NULL,
+  `answer_id` int(11) DEFAULT NULL,
+  `response_text` text DEFAULT NULL,
+  `points_earned` decimal(5,2) DEFAULT 0.00,
+  `time_spent_seconds` int(11) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `failed_jobs`
+--
+
+CREATE TABLE `failed_jobs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `uuid` varchar(255) NOT NULL,
+  `connection` text NOT NULL,
+  `queue` text NOT NULL,
+  `payload` longtext NOT NULL,
+  `exception` longtext NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `jobs`
+--
+
+CREATE TABLE `jobs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `queue` varchar(255) NOT NULL,
+  `payload` longtext NOT NULL,
+  `attempts` tinyint(3) UNSIGNED NOT NULL,
+  `reserved_at` int(10) UNSIGNED DEFAULT NULL,
+  `available_at` int(10) UNSIGNED NOT NULL,
+  `created_at` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `job_batches`
+--
+
+CREATE TABLE `job_batches` (
+  `id` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `total_jobs` int(11) NOT NULL,
+  `pending_jobs` int(11) NOT NULL,
+  `failed_jobs` int(11) NOT NULL,
+  `failed_job_ids` longtext NOT NULL,
+  `options` mediumtext DEFAULT NULL,
+  `cancelled_at` int(11) DEFAULT NULL,
+  `created_at` int(11) NOT NULL,
+  `finished_at` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `login_security`
+--
+
+CREATE TABLE `login_security` (
+  `id` int(11) NOT NULL,
+  `captcha_enabled` tinyint(1) NOT NULL DEFAULT 0,
+  `ip_whitelist` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`ip_whitelist`)),
+  `ip_blacklist` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`ip_blacklist`)),
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+
+CREATE TABLE `migrations` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `migration` varchar(255) NOT NULL,
+  `batch` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `migrations`
+--
+
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
+(1, '0001_01_01_000000_create_users_table', 1),
+(2, '0001_01_01_000001_create_cache_table', 1),
+(3, '0001_01_01_000002_create_jobs_table', 1),
+(4, '2023_05_27_000000_create_super_admins_table', 1),
+(5, '2025_05_27_225711_add_role_to_users_table', 2),
+(6, '2025_05_28_002106_add_last_login_to_users_table', 3),
+(7, '2025_05_28_014219_add_otp_fields_to_users_table', 4),
+(8, '2025_05_28_014354_skip_existing_super_admins_table', 4),
+(9, '2025_05_28_231406_create_password_resets_table', 5),
+(10, '20250816_fix_audit_logs_user_fk.sql', 6);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `notifications`
+--
+
+CREATE TABLE `notifications` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `action` varchar(255) NOT NULL,
+  `target_type` varchar(100) DEFAULT NULL,
+  `target_id` bigint(20) DEFAULT NULL,
+  `message` text NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `is_starred` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `notifications`
+--
+
+INSERT INTO `notifications` (`id`, `user_id`, `action`, `target_type`, `target_id`, `message`, `is_read`, `is_starred`, `created_at`) VALUES
+(9, 4, '', NULL, NULL, 'Last_name changed from \'100\' to \'1001\'', 0, 0, '2025-06-01 11:39:42'),
+(10, 4, '', NULL, NULL, 'Last_name changed from \'101\' to \'1011\'', 0, 0, '2025-06-01 11:39:55'),
+(11, 4, '', NULL, NULL, 'Deleted admin ID 17', 0, 0, '2025-06-01 11:48:20'),
+(12, 4, '', NULL, NULL, 'Added admin \'admin1\' (ID 9)', 0, 0, '2025-06-01 11:48:52'),
+(13, 4, '', NULL, NULL, 'Deactivated admin ID 19', 0, 0, '2025-06-01 11:54:09'),
+(14, 4, '', NULL, NULL, 'Reactivated admin ID 19', 0, 0, '2025-06-01 11:56:55'),
+(15, 4, '', NULL, NULL, 'Deactivated admin ID 19', 0, 0, '2025-06-01 15:06:51'),
+(16, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'Test Bank\' to \'TestBank\'.', 0, 0, '2025-06-01 15:32:35'),
+(17, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'TestBank\' to \'Test Bank\'.', 0, 0, '2025-06-01 16:32:03'),
+(18, 4, '', NULL, NULL, 'Setting \'admin_login_secret\' updated from \'vitals123\' to \'vitality123\'.', 0, 0, '2025-06-01 16:33:28'),
+(19, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'Test Bank\' to \'TestBank\'.', 0, 0, '2025-06-01 16:44:12'),
+(20, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'TestBank\' to \'Test Bank\'.', 0, 0, '2025-06-01 16:58:37'),
+(21, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'Test Bank\' to \'TestBank\'.', 0, 0, '2025-06-01 17:05:44'),
+(22, 4, '', NULL, NULL, 'Setting \'default_locale\' updated from \'\' to \'en\'.', 0, 0, '2025-06-01 17:06:33'),
+(23, 4, '', NULL, NULL, 'Setting \'timezone\' updated from \'\' to \'Africa/Abidjan\'.', 0, 0, '2025-06-01 17:06:33'),
+(24, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'TestBank\' to \'Test Bank\'.', 0, 0, '2025-06-01 17:08:30'),
+(25, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'Test Bank\' to \'CNAHS TestBank\'.', 0, 0, '2025-06-01 17:11:43'),
+(26, 4, '', NULL, NULL, 'Setting \'navbar_brand\' updated from \'CNAHS TestBank\' to \'TestBank\'.', 0, 0, '2025-06-01 17:13:52'),
+(27, 4, '', NULL, NULL, 'Setting \'admin_login_secret\' updated from \'vitality123\' to \'vitals123\'.', 0, 0, '2025-06-01 20:35:27'),
+(28, 4, '', NULL, NULL, 'Reactivated admin ID 19', 0, 0, '2025-06-02 02:20:37'),
+(29, 4, '', NULL, NULL, 'Reactivated admin ID 5', 0, 0, '2025-06-02 02:20:45'),
+(30, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 5', 0, 0, '2025-06-02 02:35:30'),
+(33, 4, '', NULL, NULL, 'No changes made', 0, 0, '2025-06-02 05:29:59'),
+(34, 4, '', NULL, NULL, 'Last_name changed from \'1001\' to \'100\'', 0, 0, '2025-06-02 05:30:16'),
+(35, 4, '', NULL, NULL, 'Last_name changed from \'100\' to \'1001\'', 0, 0, '2025-06-02 05:35:25'),
+(36, 4, '', NULL, NULL, 'First_name changed from \'anonymous\' to \'Admin\'; Last_name changed from \'1001\' to \'1\'', 0, 0, '2025-06-02 05:41:30'),
+(37, 4, '', NULL, NULL, 'Locked admin ID 19', 0, 0, '2025-06-02 22:28:26'),
+(38, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-02 22:39:31'),
+(39, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-02 22:39:44'),
+(40, 4, '', NULL, NULL, 'Locked admin ID 19', 0, 0, '2025-06-02 22:45:21'),
+(41, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-02 22:46:03'),
+(42, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 5', 0, 0, '2025-06-02 22:53:04'),
+(43, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 19', 0, 0, '2025-06-02 22:59:24'),
+(44, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 19', 0, 0, '2025-06-02 22:59:38'),
+(45, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 5', 0, 0, '2025-06-03 12:49:04'),
+(46, 4, '', NULL, NULL, 'Granted permissions [] to admin ID 19', 0, 0, '2025-06-03 14:34:22'),
+(47, 4, '', NULL, NULL, 'Granted permissions [] to admin ID 5', 0, 0, '2025-06-03 14:34:29'),
+(48, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 0', 0, 0, '2025-06-03 14:55:27'),
+(49, 4, '', NULL, NULL, 'Granted permissions [manage_faculty_students, manage_exams, manage_question_bank, track_violations, manage_announcements, manage_academic_calendar, generate_reports, manage_admin_settings] to admin ID 0', 0, 0, '2025-06-03 14:56:07'),
+(50, 4, '', NULL, NULL, 'Grant access for admin ID 5', 0, 0, '2025-06-03 15:28:01'),
+(51, 4, '', NULL, NULL, 'Revoke access for admin ID 5', 0, 0, '2025-06-03 15:39:20'),
+(52, 4, '', NULL, NULL, 'Grant access for admin ID 5', 0, 0, '2025-06-03 15:39:38'),
+(53, 4, '', NULL, NULL, 'Revoke access for admin ID 5', 0, 0, '2025-06-03 15:47:34'),
+(54, 4, '', NULL, NULL, 'Grant access for admin ID 5', 0, 0, '2025-06-03 15:47:49'),
+(55, 4, '', NULL, NULL, 'Revoke access for admin ID 5', 0, 0, '2025-06-03 15:49:45'),
+(56, 4, '', NULL, NULL, 'Grant access for admin ID 5', 0, 0, '2025-06-03 15:50:14'),
+(57, 4, '', NULL, NULL, 'Revoke access for admin ID 5', 0, 0, '2025-06-03 16:00:46'),
+(58, 4, '', NULL, NULL, 'Grant access for admin ID 5', 0, 0, '2025-06-03 16:00:55'),
+(59, 4, '', NULL, NULL, 'Revoke access for admin ID 5', 0, 0, '2025-06-03 16:03:22'),
+(60, 4, '', NULL, NULL, 'Last_name changed from \'1\' to \'12\'', 0, 0, '2025-06-03 16:03:46'),
+(61, 4, '', NULL, NULL, 'Grant access for admin ID 5', 0, 0, '2025-06-03 16:09:25'),
+(62, 4, '', NULL, NULL, 'Deactivated admin ID 19', 0, 0, '2025-06-04 04:46:26'),
+(63, 4, '', NULL, NULL, 'Locked admin ID 19', 0, 0, '2025-06-04 04:46:34'),
+(64, 4, '', NULL, NULL, 'Grant access for admin ID 19', 0, 0, '2025-06-04 04:46:44'),
+(65, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-04 04:46:56'),
+(66, 4, '', NULL, NULL, 'Revoke access for admin ID 19', 0, 0, '2025-06-04 04:52:42'),
+(67, 4, '', NULL, NULL, 'Locked admin ID 19', 0, 0, '2025-06-04 04:52:47'),
+(68, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-04 05:08:14'),
+(69, 4, '', NULL, NULL, 'Locked admin ID 19', 0, 0, '2025-06-04 05:11:39'),
+(70, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-04 05:16:00'),
+(71, 4, '', NULL, NULL, 'Reactivated admin ID 19', 0, 0, '2025-06-04 05:22:16'),
+(72, 4, '', NULL, NULL, 'Locked admin ID 19', 0, 0, '2025-06-04 05:26:03'),
+(73, 4, '', NULL, NULL, 'Unlocked admin ID 19', 0, 0, '2025-06-04 05:59:28'),
+(74, 4, '', NULL, NULL, 'Deactivated admin ID 19', 0, 0, '2025-06-04 06:03:28'),
+(75, 4, '', NULL, NULL, 'Reactivated admin ID 19', 0, 0, '2025-06-04 06:03:48'),
+(77, 5, '', NULL, NULL, 'New student registration submitted: 22-08364 — pending email verification/review', 0, 0, '2025-08-14 07:49:43'),
+(78, 19, '', NULL, NULL, 'New student registration submitted: 22-08364 — pending email verification/review', 0, 0, '2025-08-14 07:49:43'),
+(79, 5, '', NULL, NULL, 'New student registration (pre-approved): 22-08364 — pending first login + password change', 0, 0, '2025-08-14 08:43:27'),
+(80, 19, '', NULL, NULL, 'New student registration (pre-approved): 22-08364 — pending first login + password change', 0, 0, '2025-08-14 08:43:27'),
+(81, 5, '', NULL, NULL, 'New student registration submitted: 22-08365 — pending email verification/review', 0, 0, '2025-08-15 14:23:15'),
+(82, 19, '', NULL, NULL, 'New student registration submitted: 22-08365 — pending email verification/review', 0, 0, '2025-08-15 14:23:15');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_otps`
+--
+
+CREATE TABLE `password_otps` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `otp` varchar(6) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_resets`
+--
+
+CREATE TABLE `password_resets` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `otp` varchar(6) DEFAULT NULL,
+  `expires_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `password_resets`
+--
+
+INSERT INTO `password_resets` (`id`, `email`, `token`, `otp`, `expires_at`, `created_at`, `updated_at`) VALUES
+(1, 'mechtitan23@gmail.com', '11b821e1b501bc73240f2f79982921e1f5c5becc3534e94c4d6a4ad7d4ae2e28', NULL, '2025-05-30 00:24:01', '2025-05-30 00:24:01', NULL),
+(2, 'mechtitan23@gmail.com', '16d0d393193666e763c045ad000391634138f49fec8c343c0657686517a07864', NULL, '2025-05-30 00:24:08', '2025-05-30 00:24:08', NULL),
+(3, 'mechtitan23@gmail.com', '81b349ac2eb6052b3e7cbb5a9bbb30b6119219df2946c7fc1c98c443f650818a', NULL, '2025-05-31 10:18:00', '2025-05-31 10:18:00', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pending_verifications`
+--
+
+CREATE TABLE `pending_verifications` (
+  `id` int(11) NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `id_number` varchar(20) NOT NULL,
+  `verification_token` varchar(255) NOT NULL,
+  `status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `pending_verifications`
+--
+
+INSERT INTO `pending_verifications` (`id`, `user_id`, `id_number`, `verification_token`, `status`, `created_at`, `updated_at`) VALUES
+(6, 29, '22-09876', '2508bdc7b98de6158b1ce7e18d58c20dadc9ea4c23d67a637810d2946a8a58b3', 'pending', '2025-06-18 00:05:43', '2025-06-18 00:05:43');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `permissions`
+--
+
+CREATE TABLE `permissions` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `display_name` varchar(150) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `permission_requests`
+--
+
+CREATE TABLE `permission_requests` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `permission_key` varchar(100) NOT NULL,
+  `reason` text DEFAULT NULL,
+  `status` enum('pending','approved','denied') NOT NULL DEFAULT 'pending',
+  `requested_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `reviewed_by` int(11) DEFAULT NULL,
+  `reviewed_at` timestamp NULL DEFAULT NULL,
+  `comment` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pre_approved_ids`
+--
+
+CREATE TABLE `pre_approved_ids` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `id_number` varchar(20) NOT NULL COMMENT 'Student ID (22-08364) or Faculty ID (F-23-101)',
+  `email` varchar(100) DEFAULT NULL COMMENT 'Optional: Pre-approved email',
+  `type` enum('student','faculty') NOT NULL,
+  `first_name` varchar(100) DEFAULT NULL,
+  `middle_name` varchar(100) DEFAULT NULL,
+  `last_name` varchar(100) DEFAULT NULL,
+  `status` enum('pending','used') NOT NULL DEFAULT 'pending',
+  `user_id` bigint(10) UNSIGNED DEFAULT NULL COMMENT 'Links to users.id after registration',
+  `created_by` bigint(10) UNSIGNED DEFAULT NULL COMMENT 'Admin who added this ID',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `pre_approved_ids`
+--
+
+INSERT INTO `pre_approved_ids` (`id`, `id_number`, `email`, `type`, `first_name`, `middle_name`, `last_name`, `status`, `user_id`, `created_by`, `created_at`, `updated_at`) VALUES
+(1, '22-10001', 'student1@example.com', 'student', NULL, NULL, NULL, 'pending', NULL, 1, '2025-06-06 22:39:52', '2025-06-06 22:39:52'),
+(2, '22-10002', 'student2@example.com', 'student', NULL, NULL, NULL, 'pending', NULL, 1, '2025-06-06 22:39:52', '2025-06-06 22:39:52'),
+(4, 'F-20002', 'faculty2@example.com', 'faculty', NULL, NULL, NULL, 'pending', NULL, 1, '2025-06-06 22:39:52', '2025-06-06 22:39:52'),
+(5, 'F-10-10001', NULL, 'faculty', NULL, NULL, NULL, 'pending', NULL, 5, '2025-06-11 04:05:29', '2025-06-11 04:05:29'),
+(8, '22-08364', NULL, 'student', 'Mark Joseph', 'Manalo', 'Martinez', 'used', NULL, 5, '2025-08-14 08:42:35', '2025-08-14 08:43:23');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resources`
+--
+
+CREATE TABLE `resources` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `category_id` bigint(20) UNSIGNED NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `type` enum('pdf','video') NOT NULL,
+  `file_path` varchar(500) NOT NULL,
+  `mime_type` varchar(100) NOT NULL,
+  `size_bytes` bigint(20) UNSIGNED NOT NULL,
+  `duration_seconds` int(10) UNSIGNED DEFAULT NULL,
+  `allow_download` tinyint(1) NOT NULL DEFAULT 0,
+  `thumbnail_path` varchar(500) DEFAULT NULL,
+  `published` tinyint(1) NOT NULL DEFAULT 0,
+  `uploaded_by` bigint(20) UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `resources`
+--
+
+INSERT INTO `resources` (`id`, `category_id`, `title`, `description`, `type`, `file_path`, `mime_type`, `size_bytes`, `duration_seconds`, `allow_download`, `thumbnail_path`, `published`, `uploaded_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(4, 8, 'Sample Dev Video', 'Dev seed video for streaming test', 'video', 'test-video.mp4', 'video/mp4', 1128375, NULL, 0, NULL, 1, 1001, '2025-08-20 07:05:48', '2025-08-20 07:05:48', NULL),
+(5, 8, 'Sample Dev PDF', 'Dev seed PDF for inline/download test', 'pdf', 'test.pdf', 'application/pdf', 113329, NULL, 0, NULL, 1, 1001, '2025-08-20 08:27:17', '2025-08-20 08:29:25', NULL),
+(6, 9, 'My New Video', 'Optional description', 'video', 'testVideo1.mp4', 'video/mp4', 11758196, NULL, 0, NULL, 1, 36, '2025-08-21 00:41:04', '2025-08-21 00:41:04', NULL),
+(7, 1, 'Sample BBB MP4', NULL, 'video', 'sample-bbb.mp4', 'video/mp4', 0, NULL, 1, NULL, 1, 123, '2025-08-21 03:29:58', '2025-08-27 12:39:04', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resource_access_logs`
+--
+
+CREATE TABLE `resource_access_logs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `resource_id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `action` enum('view','download','stream') NOT NULL,
+  `ip` varchar(45) DEFAULT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `resource_access_logs`
+--
+
+INSERT INTO `resource_access_logs` (`id`, `resource_id`, `user_id`, `action`, `ip`, `user_agent`, `created_at`) VALUES
+(4, 4, 1001, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:00:28'),
+(5, 4, 1001, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:00:29'),
+(6, 4, 1001, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:04:39'),
+(7, 4, 1001, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:04:39'),
+(8, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:30:12'),
+(9, 5, 1001, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:30:41'),
+(10, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:31:15'),
+(11, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:32:08'),
+(12, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:32:35'),
+(13, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:33:18'),
+(14, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:33:19'),
+(15, 4, 1001, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:33:21'),
+(16, 4, 1001, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:33:21'),
+(17, 5, 1001, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 08:33:23'),
+(18, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:25:45'),
+(19, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:25:45'),
+(20, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:25:50'),
+(21, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:25:50'),
+(22, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:25:56'),
+(23, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:25:56'),
+(24, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:33:23'),
+(25, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:33:24'),
+(26, 5, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:33:32'),
+(27, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:35:53'),
+(28, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:35:53'),
+(29, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:40:19'),
+(30, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:40:19'),
+(31, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:40:27'),
+(32, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:40:27'),
+(33, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:41:49'),
+(34, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:41:49'),
+(35, 5, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:41:52'),
+(36, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:42:00'),
+(37, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:42:00'),
+(38, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:42:16'),
+(39, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 13:42:17'),
+(40, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 19:03:10'),
+(41, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 19:03:10'),
+(42, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 19:24:38'),
+(43, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-20 19:24:38'),
+(44, 4, 36, 'stream', '::1', 'StreamSmokeTest/1.0', '2025-08-20 23:26:32'),
+(45, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 00:19:19'),
+(46, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 00:19:19'),
+(47, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 00:41:31'),
+(48, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 00:41:35'),
+(49, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 00:45:44'),
+(50, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 00:46:29'),
+(51, 6, 36, 'stream', '::1', 'StreamSmokeTest/1.0', '2025-08-21 00:47:11'),
+(52, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:17:57'),
+(53, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:21:36'),
+(54, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:21:36'),
+(55, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:34:33'),
+(56, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:39:31'),
+(57, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:41:53'),
+(58, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:43:04'),
+(59, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:43:09'),
+(60, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:55:37'),
+(61, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 01:55:52'),
+(62, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 02:21:51'),
+(63, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:23:13'),
+(64, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:31:03'),
+(65, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:31:14'),
+(66, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:31:43'),
+(67, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:38:55'),
+(68, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:39:10'),
+(69, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:39:14'),
+(70, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:39:18'),
+(71, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:39:20'),
+(72, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', '2025-08-21 03:39:30'),
+(73, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:20'),
+(74, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:35'),
+(75, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:36'),
+(76, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:37'),
+(77, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:38'),
+(78, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:40'),
+(79, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:42'),
+(80, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:42'),
+(81, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:43'),
+(82, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:44'),
+(83, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:44'),
+(84, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:48'),
+(85, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:48'),
+(86, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:51'),
+(87, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:40:53'),
+(88, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:52:32'),
+(89, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:53:11'),
+(90, 6, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:54:38'),
+(91, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:56:19'),
+(92, 6, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:56:21'),
+(93, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 03:57:50'),
+(94, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:05:28'),
+(95, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:22:30'),
+(96, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:22:40'),
+(97, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:22:41'),
+(98, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:22:44'),
+(99, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:22:45'),
+(100, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:22:45'),
+(101, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:36:06'),
+(102, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:36:37'),
+(103, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 04:37:01'),
+(104, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 05:54:48'),
+(105, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 05:57:41'),
+(106, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 06:07:17'),
+(107, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 06:20:31'),
+(108, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 06:52:49'),
+(109, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 10:13:46'),
+(110, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 10:15:29'),
+(111, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 10:23:06'),
+(112, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 10:51:52'),
+(113, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:11:30'),
+(114, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:29:49'),
+(115, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:33:52'),
+(116, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:36:24'),
+(117, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:42:35'),
+(118, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:42:36'),
+(119, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:53:23'),
+(120, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 11:53:23'),
+(121, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 12:11:20'),
+(122, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 12:11:21'),
+(123, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 12:11:25'),
+(124, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 12:11:25'),
+(125, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:30:16'),
+(126, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:30:17'),
+(127, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:30:31'),
+(128, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:30:35'),
+(129, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:30:35'),
+(130, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:46:58'),
+(131, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 13:46:58'),
+(132, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:01:59'),
+(133, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:02:00'),
+(134, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:19:38'),
+(135, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:19:38'),
+(136, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 14:21:01'),
+(137, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 14:21:01'),
+(138, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:41:04'),
+(139, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:42:21'),
+(140, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 14:42:22'),
+(141, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 15:04:19'),
+(142, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 15:04:19'),
+(143, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 15:44:27'),
+(144, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 15:44:27'),
+(145, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 16:08:14'),
+(146, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-21 16:08:15'),
+(147, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 16:46:13'),
+(148, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 16:46:13'),
+(149, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 16:46:18'),
+(150, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 16:46:19'),
+(151, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 16:51:45'),
+(152, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 16:51:45'),
+(153, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:01:47'),
+(154, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:01:47'),
+(155, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:36:11'),
+(156, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:36:11'),
+(157, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:46:54'),
+(158, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:46:55'),
+(159, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:47:10'),
+(160, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:47:10'),
+(161, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:47:10'),
+(162, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:57:08'),
+(163, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:57:09'),
+(164, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:57:13'),
+(165, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:57:14'),
+(166, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:57:15'),
+(167, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:57:15'),
+(168, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 17:59:31'),
+(169, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:28:43'),
+(170, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:28:43'),
+(171, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:28:45'),
+(172, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:28:45'),
+(173, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:28:45'),
+(174, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:28:46'),
+(175, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:29:57'),
+(176, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:35:30'),
+(177, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:35:31'),
+(178, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:50:22'),
+(179, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:50:23'),
+(180, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:53:13'),
+(181, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:53:13'),
+(182, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:53:13'),
+(183, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 18:53:14'),
+(184, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:27:23'),
+(185, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:27:24'),
+(186, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:27:25'),
+(187, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:27:26'),
+(188, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:27:27'),
+(189, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:27:27'),
+(190, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-21 19:35:12'),
+(191, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 00:31:16'),
+(192, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 00:31:16'),
+(193, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 00:31:21'),
+(194, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 00:43:52'),
+(195, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 01:42:51'),
+(196, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-22 01:43:43'),
+(197, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 01:44:44'),
+(198, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 01:56:49'),
+(199, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 02:21:36'),
+(200, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 02:29:27'),
+(201, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 04:52:54'),
+(202, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 04:59:04'),
+(203, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 05:02:57'),
+(204, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 05:07:18'),
+(205, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 05:14:24'),
+(206, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 05:24:31'),
+(207, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 05:33:46'),
+(208, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 05:40:52'),
+(209, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 09:30:38'),
+(210, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 09:30:54'),
+(211, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 09:42:05'),
+(212, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 09:45:48'),
+(213, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 09:50:19'),
+(214, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 09:50:25'),
+(215, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 09:50:55'),
+(216, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 10:14:05'),
+(217, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 10:14:23'),
+(218, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 10:14:39'),
+(219, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:17:25'),
+(220, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:19:37'),
+(221, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:19:43'),
+(222, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:19:50'),
+(223, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:30:09'),
+(224, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:30:12'),
+(225, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:30:15'),
+(226, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:30:45'),
+(227, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 11:45:02'),
+(228, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 12:15:08'),
+(229, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 12:15:15'),
+(230, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 12:31:41'),
+(231, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 12:43:47'),
+(232, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 14:19:27'),
+(233, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 14:19:33'),
+(234, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 15:26:46'),
+(235, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 16:17:58'),
+(236, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36', '2025-08-22 16:19:55'),
+(237, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 18:07:12'),
+(238, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 18:07:12'),
+(239, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 18:08:00'),
+(240, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 18:08:08'),
+(241, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-22 18:08:08'),
+(242, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:15:14'),
+(243, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:15:14'),
+(244, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:15:34'),
+(245, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:15:35'),
+(246, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-23 02:15:53'),
+(247, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-23 02:15:53'),
+(248, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:25:38'),
+(249, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:25:39'),
+(250, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:26:00'),
+(251, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 02:26:00'),
+(252, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:28:06'),
+(253, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:28:06'),
+(254, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:44:16'),
+(255, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:44:17'),
+(256, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:44:18'),
+(257, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:58:16'),
+(258, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:58:17'),
+(259, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 02:59:11'),
+(260, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:30:46'),
+(261, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:30:47'),
+(262, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:30:51'),
+(263, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:43:36'),
+(264, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:43:37'),
+(265, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:51:57'),
+(266, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 03:51:58'),
+(267, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 04:05:33'),
+(268, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 04:05:34'),
+(269, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 04:05:43'),
+(270, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 04:05:44'),
+(271, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 08:40:10'),
+(272, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 08:40:11'),
+(273, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 08:50:56'),
+(274, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:16:38'),
+(275, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:20:33'),
+(276, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:20:33'),
+(277, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:18'),
+(278, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:25'),
+(279, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:25'),
+(280, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:25'),
+(281, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:29'),
+(282, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:29'),
+(283, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:29'),
+(284, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:23:36'),
+(285, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:03'),
+(286, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:04'),
+(287, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:04'),
+(288, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:44'),
+(289, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:47'),
+(290, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:47'),
+(291, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:47'),
+(292, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:24:50'),
+(293, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:25:04'),
+(294, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:25:04'),
+(295, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:27:14'),
+(296, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:27:15'),
+(297, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:27:15');
+INSERT INTO `resource_access_logs` (`id`, `resource_id`, `user_id`, `action`, `ip`, `user_agent`, `created_at`) VALUES
+(298, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:20'),
+(299, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:21'),
+(300, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:21'),
+(301, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:23'),
+(302, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:26'),
+(303, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:26'),
+(304, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:32:26'),
+(305, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:36:39'),
+(306, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:36:45'),
+(307, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:36:45'),
+(308, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 09:36:45'),
+(309, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 10:48:38'),
+(310, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 10:48:39'),
+(311, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 10:48:40'),
+(312, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 10:49:53'),
+(313, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 10:49:53'),
+(314, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 10:49:53'),
+(315, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 11:08:03'),
+(316, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 11:08:03'),
+(317, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36', '2025-08-23 11:08:03'),
+(318, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:28:43'),
+(319, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:28:44'),
+(320, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:28:44'),
+(321, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:47:16'),
+(322, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:47:17'),
+(323, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:47:17'),
+(324, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:49:35'),
+(325, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:49:36'),
+(326, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:49:36'),
+(327, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 11:51:56'),
+(328, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:00:05'),
+(329, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:00:06'),
+(330, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:00:06'),
+(331, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:00:06'),
+(332, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:13:27'),
+(333, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:13:27'),
+(334, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:13:27'),
+(335, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:40:53'),
+(336, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:40:54'),
+(337, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:40:54'),
+(338, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:48:30'),
+(339, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:48:32'),
+(340, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:48:32'),
+(341, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:52:33'),
+(342, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:52:35'),
+(343, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 12:52:35'),
+(344, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 13:18:46'),
+(345, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 13:18:47'),
+(346, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 13:18:47'),
+(347, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 13:18:50'),
+(348, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 13:18:50'),
+(349, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 13:18:50'),
+(350, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 15:16:19'),
+(351, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 15:16:20'),
+(352, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-23 15:16:20'),
+(353, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 11:56:45'),
+(354, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 11:56:45'),
+(355, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 11:56:45'),
+(356, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:16:52'),
+(357, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:16:53'),
+(358, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:16:53'),
+(359, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:22:12'),
+(360, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:22:13'),
+(361, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:22:13'),
+(362, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:23:51'),
+(363, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:23:51'),
+(364, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:23:51'),
+(365, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:31:52'),
+(366, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:53:25'),
+(367, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:53:26'),
+(368, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:53:26'),
+(369, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:53:26'),
+(370, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 12:53:26'),
+(371, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:33:32'),
+(372, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:33:33'),
+(373, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:33:33'),
+(374, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:40:16'),
+(375, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:40:16'),
+(376, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:40:17'),
+(377, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:51:27'),
+(378, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:51:28'),
+(379, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:51:28'),
+(380, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:59:38'),
+(381, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:59:38'),
+(382, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 13:59:38'),
+(383, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:09:08'),
+(384, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:09:09'),
+(385, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:09:09'),
+(386, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:11:00'),
+(387, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:11:01'),
+(388, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:11:01'),
+(389, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:11:20'),
+(390, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:11:20'),
+(391, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:11:20'),
+(392, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:12:09'),
+(393, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:12:09'),
+(394, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:12:09'),
+(395, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:15:39'),
+(396, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:15:39'),
+(397, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-24 14:15:39'),
+(398, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:20:58'),
+(399, 7, 36, '', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:20:58'),
+(400, 7, 36, '', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:20:58'),
+(401, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:39:49'),
+(402, 7, 36, '', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:39:50'),
+(403, 7, 36, '', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:39:50'),
+(404, 7, 36, 'view', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:40:02'),
+(405, 7, 36, '', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:40:02'),
+(406, 7, 36, '', '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', '2025-08-24 14:40:02'),
+(407, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-25 04:39:23'),
+(408, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-25 04:39:24'),
+(409, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-25 04:39:24'),
+(410, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 03:47:58'),
+(411, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 03:47:58'),
+(412, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 03:47:58'),
+(413, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 13:10:55'),
+(414, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 13:10:56'),
+(415, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 13:10:56'),
+(416, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 14:37:52'),
+(417, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 14:37:54'),
+(418, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 14:37:54'),
+(419, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 15:52:56'),
+(420, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 15:52:57'),
+(421, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 15:52:57'),
+(422, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 23:58:52'),
+(423, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 23:58:53'),
+(424, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-26 23:58:53'),
+(425, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 01:23:58'),
+(426, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 01:23:59'),
+(427, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 01:23:59'),
+(428, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 01:51:12'),
+(429, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 01:51:12'),
+(430, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 01:51:12'),
+(431, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 02:25:17'),
+(432, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 02:25:18'),
+(433, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 02:25:18'),
+(434, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 03:24:18'),
+(435, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 03:24:19'),
+(436, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 03:24:19'),
+(437, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:25:47'),
+(438, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:25:48'),
+(439, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:25:48'),
+(440, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:26:24'),
+(441, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:26:24'),
+(442, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:26:37'),
+(443, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:26:38'),
+(444, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 11:26:38'),
+(445, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:17:13'),
+(446, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:17:14'),
+(447, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:17:14'),
+(448, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:17:33'),
+(449, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:17:34'),
+(450, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:17:34'),
+(451, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:18:01'),
+(452, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:18:02'),
+(453, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:18:02'),
+(454, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:30:54'),
+(455, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:30:54'),
+(456, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:30:55'),
+(457, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:39:22'),
+(458, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:39:23'),
+(459, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:39:23'),
+(460, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:39:29'),
+(461, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:48:02'),
+(462, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:48:03'),
+(463, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:48:03'),
+(464, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:48:07'),
+(465, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 12:48:11'),
+(466, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:29:47'),
+(467, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:29:47'),
+(468, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:29:47'),
+(469, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:39:45'),
+(470, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:39:46'),
+(471, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:39:46'),
+(472, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:39:50'),
+(473, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 13:39:53'),
+(474, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:10:53'),
+(475, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:10:54'),
+(476, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:10:54'),
+(477, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:10:58'),
+(478, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:11:39'),
+(479, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:11:40'),
+(480, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:11:40'),
+(481, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:11:58'),
+(482, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:25:14'),
+(483, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:25:15'),
+(484, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:25:15'),
+(485, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:35:08'),
+(486, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:35:09'),
+(487, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:35:09'),
+(488, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:36:00'),
+(489, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:36:00'),
+(490, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 14:36:00'),
+(491, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:34:49'),
+(492, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:34:50'),
+(493, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:34:50'),
+(494, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:35:04'),
+(495, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:35:04'),
+(496, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:35:04'),
+(497, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:56:24'),
+(498, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:56:25'),
+(499, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 15:56:25'),
+(500, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:03:50'),
+(501, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:03:51'),
+(502, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:03:51'),
+(503, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:25:43'),
+(504, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:25:44'),
+(505, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:25:44'),
+(506, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:38:22'),
+(507, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:38:23'),
+(508, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:38:23'),
+(509, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:38:58'),
+(510, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:38:59'),
+(511, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 16:38:59'),
+(512, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:05:39'),
+(513, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:05:39'),
+(514, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:05:39'),
+(515, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:06:00'),
+(516, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:06:00'),
+(517, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:06:01'),
+(518, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:22:28'),
+(519, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:22:28'),
+(520, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:22:28'),
+(521, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:41:27'),
+(522, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:41:28'),
+(523, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:41:28'),
+(524, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:54:15'),
+(525, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:54:15'),
+(526, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 17:54:15'),
+(527, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 18:23:59'),
+(528, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 18:24:00'),
+(529, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-27 18:24:00'),
+(530, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:34:35'),
+(531, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:34:37'),
+(532, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:34:37'),
+(533, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:57:45'),
+(534, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:57:46'),
+(535, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:57:46'),
+(536, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:57:56'),
+(537, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:57:57'),
+(538, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:57:57'),
+(539, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:58:09'),
+(540, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:58:10'),
+(541, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:58:10'),
+(542, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:58:27'),
+(543, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:58:28'),
+(544, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 00:58:28'),
+(545, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:13:19'),
+(546, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:13:20'),
+(547, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:13:20'),
+(548, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:43:11'),
+(549, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:43:12'),
+(550, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:43:12'),
+(551, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:43:46'),
+(552, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:43:46'),
+(553, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:43:46'),
+(554, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:44:08'),
+(555, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:44:08'),
+(556, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:44:08'),
+(557, 7, 36, 'download', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 01:44:16'),
+(558, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:00:13'),
+(559, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:00:13'),
+(560, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:00:14'),
+(561, 4, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:34:33'),
+(562, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:34:33'),
+(563, 4, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:34:33'),
+(564, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:34:47'),
+(565, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:34:48'),
+(566, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:34:48'),
+(567, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:51:40'),
+(568, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:51:40'),
+(569, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:51:40'),
+(570, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:59:12'),
+(571, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:59:12'),
+(572, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 02:59:12'),
+(573, 6, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:00:48'),
+(574, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:01:01'),
+(575, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:01:01'),
+(576, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:01:01'),
+(577, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:09:38'),
+(578, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:09:38'),
+(579, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:09:38'),
+(580, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:14:36');
+INSERT INTO `resource_access_logs` (`id`, `resource_id`, `user_id`, `action`, `ip`, `user_agent`, `created_at`) VALUES
+(581, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:14:37'),
+(582, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 03:14:37'),
+(583, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 07:20:09'),
+(584, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 07:20:10'),
+(585, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-28 07:20:10'),
+(586, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:29:58'),
+(587, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:29:59'),
+(588, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:29:59'),
+(589, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:39:17'),
+(590, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:39:18'),
+(591, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:39:18'),
+(592, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:39:40'),
+(593, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:54:54'),
+(594, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:54:55'),
+(595, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 00:54:56'),
+(596, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:12:58'),
+(597, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:12:59'),
+(598, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:12:59'),
+(599, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:19:49'),
+(600, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:19:49'),
+(601, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:19:49'),
+(602, 7, 36, 'stream', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-08-29 01:20:00'),
+(603, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 02:52:07'),
+(604, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 02:52:07'),
+(605, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 02:52:07'),
+(606, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:41:28'),
+(607, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:41:28'),
+(608, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:41:29'),
+(609, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:54:31'),
+(610, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:54:31'),
+(611, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:54:32'),
+(612, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:59:39'),
+(613, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 03:59:40'),
+(614, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:36'),
+(615, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:36'),
+(616, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:37'),
+(617, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:39'),
+(618, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:39'),
+(619, 7, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:43'),
+(620, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:43'),
+(621, 7, 36, '', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:43'),
+(622, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:55'),
+(623, 5, 36, 'view', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0', '2025-09-01 04:01:56');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resource_categories`
+--
+
+CREATE TABLE `resource_categories` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `slug` varchar(120) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `resource_categories`
+--
+
+INSERT INTO `resource_categories` (`id`, `name`, `slug`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Anatomy', 'anatomy', 1, '2025-08-18 16:55:56', '2025-08-18 16:55:56'),
+(2, 'Nursing', 'nursing', 1, '2025-08-18 16:55:56', '2025-08-18 16:55:56'),
+(3, 'Ethics', 'ethics', 1, '2025-08-18 16:55:56', '2025-08-18 16:55:56'),
+(4, 'Pharmacology', 'pharmacology', 1, '2025-08-18 16:55:56', '2025-08-18 16:55:56'),
+(8, 'Testing', 'testing', 1, '2025-08-20 07:05:48', '2025-08-20 07:05:48'),
+(9, 'General', 'general', 1, '2025-08-21 00:32:26', '2025-08-21 00:32:26');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resource_comments`
+--
+
+CREATE TABLE `resource_comments` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `resource_id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `body` text NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `resource_comments`
+--
+
+INSERT INTO `resource_comments` (`id`, `resource_id`, `user_id`, `body`, `created_at`, `updated_at`) VALUES
+(10, 7, 36, 'hello', '2025-08-27 16:39:34', NULL),
+(11, 7, 36, '@Martinez, Mark Joseph Manalo hi', '2025-08-27 16:39:40', NULL),
+(12, 7, 36, 'heloooooooooooo', '2025-08-27 16:39:49', NULL),
+(13, 7, 36, '@Martinez, Mark Joseph Manalo hello', '2025-08-27 16:39:58', NULL),
+(14, 7, 36, '@Martinez, Mark Joseph Manalo hi', '2025-08-27 17:05:52', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resource_comment_reactions`
+--
+
+CREATE TABLE `resource_comment_reactions` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `comment_id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `reaction` enum('like','dislike') NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resource_progress`
+--
+
+CREATE TABLE `resource_progress` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `resource_id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `last_position_seconds` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `percent` decimal(5,2) NOT NULL DEFAULT 0.00,
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `resource_progress`
+--
+
+INSERT INTO `resource_progress` (`id`, `resource_id`, `user_id`, `last_position_seconds`, `percent`, `updated_at`) VALUES
+(1, 4, 1001, 37, 12.50, '2025-08-20 08:12:47'),
+(2, 4, 36, 0, 0.00, '2025-08-28 02:34:46'),
+(3, 7, 36, 0, 0.00, '2025-09-01 04:01:50'),
+(7, 6, 36, 32, 15.00, '2025-08-28 03:01:00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resource_saves`
+--
+
+CREATE TABLE `resource_saves` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `resource_id` bigint(20) UNSIGNED NOT NULL,
+  `position` int(10) UNSIGNED DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `resource_saves`
+--
+
+INSERT INTO `resource_saves` (`id`, `user_id`, `resource_id`, `position`, `created_at`) VALUES
+(2, 36, 7, 1, '2025-08-27 12:17:37'),
+(3, 36, 5, 2, '2025-09-01 04:01:57');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `roles`
+--
+
+CREATE TABLE `roles` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `display_name` varchar(100) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `role_permissions`
+--
+
+CREATE TABLE `role_permissions` (
+  `role_id` int(10) UNSIGNED NOT NULL,
+  `permission_id` int(10) UNSIGNED NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `security_settings`
+--
+
+CREATE TABLE `security_settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` varchar(255) NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `security_settings`
+--
+
+INSERT INTO `security_settings` (`setting_key`, `setting_value`, `updated_at`) VALUES
+('enable_2fa', '0', '2025-05-29 16:51:51'),
+('max_login_attempts', '5', '2025-05-29 16:51:51'),
+('password_min_length', '8', '2025-05-29 16:51:51'),
+('require_numbers', '1', '2025-05-29 16:51:51'),
+('require_special', '0', '2025-05-29 16:51:51'),
+('require_uppercase', '1', '2025-05-29 16:51:51'),
+('session_timeout_minutes', '30', '2025-05-29 16:51:51');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sessions`
+--
+
+CREATE TABLE `sessions` (
+  `id` varchar(255) NOT NULL,
+  `user_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `payload` longtext NOT NULL,
+  `last_activity` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `session_settings`
+--
+
+CREATE TABLE `session_settings` (
+  `id` int(11) NOT NULL,
+  `timeout_minutes` int(5) NOT NULL DEFAULT 30,
+  `regenerate_id` tinyint(1) NOT NULL DEFAULT 1,
+  `http_only` tinyint(1) NOT NULL DEFAULT 1,
+  `secure_cookie` tinyint(1) NOT NULL DEFAULT 1,
+  `same_site` enum('Lax','Strict','None') NOT NULL DEFAULT 'Lax',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `system_settings`
+--
+
+CREATE TABLE `system_settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `system_settings`
+--
+
+INSERT INTO `system_settings` (`setting_key`, `setting_value`, `updated_at`) VALUES
+('account_lockout_duration', '1', '2025-06-01 14:49:13'),
+('admin_email', 'admin@gmail.com', '2025-06-01 15:24:46'),
+('admin_login_secret', 'vitals123', '2025-06-01 20:35:27'),
+('date_format', '', '2025-06-01 14:49:13'),
+('default_locale', 'en', '2025-06-01 17:06:33'),
+('enable_2fa', '0', '2025-05-31 11:53:32'),
+('favicon_url', '', '2025-05-31 12:33:45'),
+('items_per_page', '1', '2025-06-01 14:49:13'),
+('maintenance_message', '', '2025-05-31 12:33:45'),
+('maintenance_mode', '0', '2025-05-29 17:05:58'),
+('max_login_attempts', '0', '2025-06-01 14:49:13'),
+('navbar_brand', 'CNAHS TestBank', '2025-06-11 03:03:11'),
+('password_expiration_days', '90', '2025-05-31 12:33:45'),
+('password_min_length', '8', '2025-05-31 11:53:32'),
+('require_lowercase', '1', '2025-05-31 12:33:45'),
+('require_numbers', '1', '2025-05-31 11:53:32'),
+('require_special', '1', '2025-06-01 14:49:13'),
+('require_uppercase', '1', '2025-05-31 11:53:32'),
+('session_cookie_httponly', '0', '2025-06-01 14:49:13'),
+('session_cookie_secure', '0', '2025-06-01 14:49:13'),
+('session_timeout_admin', '20', '2025-08-15 18:03:15'),
+('session_timeout_faculty', '20', '2025-08-15 18:03:15'),
+('session_timeout_minutes', '20', '2025-06-01 15:25:14'),
+('session_timeout_student', '720', '2025-08-22 00:30:53'),
+('sidebar_brand', 'Super Admin Portal', '2025-06-01 15:24:46'),
+('sidebar_brand_admin', 'Admin Portal', '2025-06-02 03:51:43'),
+('sidebar_brand_faculty', '', '2025-06-02 03:40:42'),
+('sidebar_brand_student', '', '2025-06-02 03:40:42'),
+('sidebar_brand_superadmin', 'Super Admin Portal', '2025-06-02 03:54:46'),
+('site_logo_url', '', '2025-05-31 12:33:45'),
+('site_subtitle', 'CNAHS TestBank', '2025-06-01 15:24:46'),
+('site_title', 'CNAHS TestBank', '2025-06-01 15:24:46'),
+('task_reset_time', '', '2025-06-01 14:49:13'),
+('theme', '', '2025-05-31 13:23:26'),
+('timezone', 'Africa/Abidjan', '2025-06-01 17:06:33');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `two_factor_settings`
+--
+
+CREATE TABLE `two_factor_settings` (
+  `id` int(11) NOT NULL,
+  `enabled` tinyint(1) NOT NULL DEFAULT 0,
+  `methods` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`methods`)),
+  `required_for_admin` tinyint(1) NOT NULL DEFAULT 1,
+  `required_for_all` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `id_number` varchar(20) DEFAULT NULL,
+  `username` varchar(255) NOT NULL,
+  `first_name` varchar(255) NOT NULL,
+  `middle_name` varchar(100) DEFAULT NULL,
+  `last_name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `must_change_password` tinyint(1) NOT NULL DEFAULT 0,
+  `role` enum('super_admin','admin','user','student','faculty') NOT NULL DEFAULT 'user',
+  `is_admin` tinyint(1) NOT NULL DEFAULT 0,
+  `status` enum('active','pending','inactive','suspended') NOT NULL DEFAULT 'pending',
+  `approval_otp` varchar(6) DEFAULT NULL,
+  `otp_expires_at` datetime DEFAULT NULL,
+  `verification_token` varchar(255) DEFAULT NULL,
+  `verification_expires` datetime DEFAULT NULL,
+  `last_login` timestamp NULL DEFAULT NULL,
+  `profile_picture` varchar(255) DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  `two_factor_secret` varchar(64) DEFAULT NULL,
+  `two_factor_enabled` tinyint(1) NOT NULL DEFAULT 0,
+  `is_locked` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `id_number`, `username`, `first_name`, `middle_name`, `last_name`, `email`, `email_verified_at`, `password`, `must_change_password`, `role`, `is_admin`, `status`, `approval_otp`, `otp_expires_at`, `verification_token`, `verification_expires`, `last_login`, `profile_picture`, `phone`, `remember_token`, `created_at`, `updated_at`, `deleted_at`, `two_factor_secret`, `two_factor_enabled`, `is_locked`) VALUES
+(4, 'mechtitan9', 'mechtitan9', 'Mechtitan', NULL, '23', 'mechtitan9@gmail.com', NULL, '$2y$10$ebOAuJzlviOrJkazdRQ4KOqbxKvEfAIw7gP9dmZcqYd7y0p73iREO', 0, 'super_admin', 1, 'active', NULL, NULL, NULL, NULL, '2025-06-16 01:53:47', '/NewFolder/super_admin/frontend/uploads/profile_4_1749516859.jpg', NULL, NULL, '2025-05-28 16:13:43', '2025-05-28 16:13:43', NULL, NULL, 0, 0),
+(5, 'admin', 'admin', 'Admin', NULL, '12', 'mechtitan23@gmail.com', NULL, '$2y$10$fc6dcaLO/ACgcaZi6run9uj6GmASBbkluKUvIna1k44Ljm/BBvZDq', 0, 'admin', 0, 'active', NULL, NULL, NULL, NULL, '2025-06-17 23:32:51', NULL, NULL, NULL, '2025-05-29 21:40:57', '2025-06-03 16:03:46', NULL, NULL, 0, 0),
+(19, 'admin1', 'admin1', 'mech', NULL, 'mech', 'mech1titan23@gmail.com', NULL, '$2y$10$GAIirAhuz53UoyfwXEL6uOKn5EID9.UBPq85/yrZxRv5c.zvTe1CO', 0, 'admin', 0, 'active', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-06-01 11:48:52', '2025-06-04 06:03:48', NULL, NULL, 0, 0),
+(29, '22-09876', '22-09876', '', NULL, '', 'mech0titan23@gmail.com', NULL, '$2y$10$swU/85VszuaY88lz4V7rD.g3AkqpH.SxICGuBEXmBA3KNqEIb6pfK', 1, 'student', 0, 'pending', NULL, NULL, '2508bdc7b98de6158b1ce7e18d58c20dadc9ea4c23d67a637810d2946a8a58b3', '2025-06-18 18:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0),
+(36, '22-08364', '22-08364', 'Mark Joseph', 'Manalo', 'Martinez', 'mech2titan23@gmail.com', NULL, '$2y$10$LjFBwnsxkkQ07zZ6KP9Mk.n9sk9vETgLpHVPpvsAbfWopH9jVYR4K', 0, 'student', 0, 'active', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0),
+(37, '22-08365', '22-08365', '', '', '', 'martinezmarivic90@gmail.com', NULL, '$2y$10$1Nkc2w0QCWlNT319aIT/feJTSup0mXDcJxFiKGUQtr.6c9v1O77CW', 0, 'student', 0, 'pending', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_remember_tokens`
+--
+
+CREATE TABLE `user_remember_tokens` (
+  `id` int(11) NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user_remember_tokens`
+--
+
+INSERT INTO `user_remember_tokens` (`id`, `user_id`, `token`, `expires_at`, `created_at`) VALUES
+(1, 4, '$2y$10$.VrIg/CfKdK3dkvXX4/7E.4eRRBzt0Sf0CmLacFLIxfKqAWo0MC1K', '2025-07-01 05:04:22', '2025-06-01 03:04:22'),
+(2, 4, '$2y$10$zOANMUmlZr254QuqeH89meCbgkS1yiRJRncO9ug1CAIeWh4LKQXG2', '2025-07-01 05:18:25', '2025-06-01 03:18:25'),
+(3, 5, '$2y$10$n6in7DJbrG8hxZCAvxNwDede0RIiP60s4GWB9V1nyVPXAcdNfcZt6', '2025-07-11 01:45:00', '2025-06-10 23:45:00'),
+(4, 5, '$2y$10$jfJDVOk74P64Yy/T1HGxpeczXay3DXYcmDRdRI9evGsggkeDdPoBK', '2025-07-11 01:49:49', '2025-06-10 23:49:49'),
+(5, 5, '$2y$10$8rziPqwvhL//h3RdhcZ.F.XLUy5pKbNjBBVv6LAvTzf9AeIdGcGT.', '2025-07-11 01:52:53', '2025-06-10 23:52:53'),
+(6, 5, '$2y$10$tyFkzHPQ8b0gXRAi1OZRI.LzRHJ/AL3Dj.I9c5YnRkOMaYxK.KSAa', '2025-07-11 02:38:53', '2025-06-11 00:38:53'),
+(7, 5, '$2y$10$QygxMdQkx8y4J5pbNKpW6ewL7vyaI3QrgPgVonNMdLM6UkZQIoiw.', '2025-09-08 11:13:21', '2025-08-09 09:13:21');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_roles`
+--
+
+CREATE TABLE `user_roles` (
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `role_id` int(10) UNSIGNED NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_single_sessions`
+--
+
+CREATE TABLE `user_single_sessions` (
+  `user_id` int(11) NOT NULL,
+  `session_id` varchar(128) NOT NULL,
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user_single_sessions`
+--
+
+INSERT INTO `user_single_sessions` (`user_id`, `session_id`, `updated_at`) VALUES
+(5, 'uul44dri5hnm7mefd988dg5hkv', '2025-08-20 22:21:42'),
+(36, 'csn3n94uc0gsj1ar6oldajtfqq', '2025-09-01 12:30:08'),
+(1001, 'aqagoi0d26r3ah981pdg97jnhr', '2025-08-20 15:23:54');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_tasks`
+--
+
+CREATE TABLE `user_tasks` (
+  `user_id` int(11) NOT NULL,
+  `task_key` varchar(255) NOT NULL,
+  `label` varchar(255) NOT NULL,
+  `completed` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user_tasks`
+--
+
+INSERT INTO `user_tasks` (`user_id`, `task_key`, `label`, `completed`) VALUES
+(4, 'approve_pending_users', 'Approve pending users', 0),
+(4, 'backup_database', 'Backup database', 0),
+(4, 'review_system_logs', 'Review system logs', 0),
+(4, 'review_violations', 'Review violations', 0),
+(5, 'approve_pending_users', 'Approve pending users', 0),
+(5, 'backup_database', 'Backup database', 0),
+(5, 'review_system_logs', 'Review system logs', 0),
+(19, 'approve_pending_users', 'Approve pending users', 0),
+(19, 'backup_database', 'Backup database', 0),
+(19, 'review_system_logs', 'Review system logs', 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `violation_reports`
+--
+
+CREATE TABLE `violation_reports` (
+  `id` int(11) NOT NULL,
+  `student_id` varchar(50) NOT NULL,
+  `student_name` varchar(255) NOT NULL,
+  `course` varchar(100) NOT NULL,
+  `violation_type` varchar(100) NOT NULL,
+  `severity` varchar(50) NOT NULL,
+  `description` text DEFAULT NULL,
+  `reported_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `active_sessions`
+--
+ALTER TABLE `active_sessions`
+  ADD PRIMARY KEY (`session_id`);
+
+--
+-- Indexes for table `admins`
+--
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `user_id` (`user_id`),
+  ADD KEY `ix_admins_user` (`user_id`);
+
+--
+-- Indexes for table `announcements`
+--
+ALTER TABLE `announcements`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `audit_logs`
+--
+ALTER TABLE `audit_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `created_at` (`created_at`),
+  ADD KEY `ix_audit_user` (`user_id`);
+
+--
+-- Indexes for table `backup_history`
+--
+ALTER TABLE `backup_history`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `created_at` (`created_at`);
+
+--
+-- Indexes for table `cache`
+--
+ALTER TABLE `cache`
+  ADD PRIMARY KEY (`key`);
+
+--
+-- Indexes for table `cache_locks`
+--
+ALTER TABLE `cache_locks`
+  ADD PRIMARY KEY (`key`);
+
+--
+-- Indexes for table `exams`
+--
+ALTER TABLE `exams`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_exams_created_by` (`created_by_id`),
+  ADD KEY `idx_exam_status` (`status`,`start_time`);
+
+--
+-- Indexes for table `exam_adaptive_flows`
+--
+ALTER TABLE `exam_adaptive_flows`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `exam_adaptive_levels`
+--
+ALTER TABLE `exam_adaptive_levels`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_flow_level` (`flow_id`,`level_index`),
+  ADD KEY `idx_exam` (`exam_id`);
+
+--
+-- Indexes for table `exam_adaptive_stats`
+--
+ALTER TABLE `exam_adaptive_stats`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_stats` (`flow_id`,`level_index`),
+  ADD UNIQUE KEY `uniq_flow_level` (`flow_id`,`level_index`);
+
+--
+-- Indexes for table `exam_cheating_incidents`
+--
+ALTER TABLE `exam_cheating_incidents`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_incident_session` (`session_id`),
+  ADD KEY `fk_incident_resolved_by` (`resolved_by`);
+
+--
+-- Indexes for table `exam_questions`
+--
+ALTER TABLE `exam_questions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_exam_questions_exam` (`exam_id`);
+
+--
+-- Indexes for table `exam_question_answers`
+--
+ALTER TABLE `exam_question_answers`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `question_id` (`question_id`);
+
+--
+-- Indexes for table `exam_sessions`
+--
+ALTER TABLE `exam_sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `exam_id` (`exam_id`),
+  ADD KEY `fk_exam_sessions_question` (`current_question_id`),
+  ADD KEY `idx_exam_sessions_student` (`student_id`,`exam_id`);
+
+--
+-- Indexes for table `exam_session_locks`
+--
+ALTER TABLE `exam_session_locks`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_user_exam` (`user_id`,`exam_id`);
+
+--
+-- Indexes for table `exam_session_states`
+--
+ALTER TABLE `exam_session_states`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_user_exam` (`user_id`,`exam_id`),
+  ADD KEY `fk_session_flow` (`flow_id`);
+
+--
+-- Indexes for table `exam_student_progress`
+--
+ALTER TABLE `exam_student_progress`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_student_flow` (`student_id`,`flow_id`);
+
+--
+-- Indexes for table `exam_student_responses`
+--
+ALTER TABLE `exam_student_responses`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `session_id` (`session_id`),
+  ADD KEY `question_id` (`question_id`),
+  ADD KEY `answer_id` (`answer_id`);
+
+--
+-- Indexes for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
+
+--
+-- Indexes for table `jobs`
+--
+ALTER TABLE `jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `jobs_queue_index` (`queue`);
+
+--
+-- Indexes for table `job_batches`
+--
+ALTER TABLE `job_batches`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `login_security`
+--
+ALTER TABLE `login_security`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user_read` (`user_id`,`is_read`);
+
+--
+-- Indexes for table `password_otps`
+--
+ALTER TABLE `password_otps`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `password_otps_token_unique` (`token`),
+  ADD KEY `password_otps_email_index` (`email`);
+
+--
+-- Indexes for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `password_resets_email_index` (`email`);
+
+--
+-- Indexes for table `pending_verifications`
+--
+ALTER TABLE `pending_verifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ix_pv_user` (`user_id`),
+  ADD KEY `ix_pv_status` (`status`);
+
+--
+-- Indexes for table `permissions`
+--
+ALTER TABLE `permissions`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indexes for table `permission_requests`
+--
+ALTER TABLE `permission_requests`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `pre_approved_ids`
+--
+ALTER TABLE `pre_approved_ids`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_id_number` (`id_number`),
+  ADD UNIQUE KEY `ux_preapproval_idnumber` (`id_number`),
+  ADD KEY `idx_type_status` (`type`,`status`),
+  ADD KEY `fk_user` (`user_id`),
+  ADD KEY `fk_created_by` (`created_by`),
+  ADD KEY `ix_preapproved_status` (`status`);
+
+--
+-- Indexes for table `resources`
+--
+ALTER TABLE `resources`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_resources_category_id` (`category_id`),
+  ADD KEY `idx_resources_type` (`type`),
+  ADD KEY `idx_resources_created_at` (`created_at`),
+  ADD KEY `idx_resources_title_prefix` (`title`(100));
+
+--
+-- Indexes for table `resource_access_logs`
+--
+ALTER TABLE `resource_access_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_logs_resource_id` (`resource_id`),
+  ADD KEY `idx_logs_user_id` (`user_id`),
+  ADD KEY `idx_logs_created_at` (`created_at`),
+  ADD KEY `idx_logs_action` (`action`),
+  ADD KEY `idx_logs_user` (`user_id`),
+  ADD KEY `idx_logs_resource` (`resource_id`);
+
+--
+-- Indexes for table `resource_categories`
+--
+ALTER TABLE `resource_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_resource_categories_name` (`name`),
+  ADD UNIQUE KEY `uq_resource_categories_slug` (`slug`);
+
+--
+-- Indexes for table `resource_comments`
+--
+ALTER TABLE `resource_comments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_resource_created` (`resource_id`,`created_at`),
+  ADD KEY `idx_user_created` (`user_id`,`created_at`);
+
+--
+-- Indexes for table `resource_comment_reactions`
+--
+ALTER TABLE `resource_comment_reactions`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_comment_user` (`comment_id`,`user_id`),
+  ADD KEY `idx_comment_id` (`comment_id`),
+  ADD KEY `idx_user_id` (`user_id`),
+  ADD KEY `idx_comment_reaction` (`comment_id`,`reaction`);
+
+--
+-- Indexes for table `resource_progress`
+--
+ALTER TABLE `resource_progress`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_progress_resource_user` (`resource_id`,`user_id`),
+  ADD KEY `idx_progress_user_id` (`user_id`);
+
+--
+-- Indexes for table `resource_saves`
+--
+ALTER TABLE `resource_saves`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_user_resource` (`user_id`,`resource_id`),
+  ADD KEY `idx_user_position` (`user_id`,`position`),
+  ADD KEY `fk_resource_saves_resource` (`resource_id`);
+
+--
+-- Indexes for table `roles`
+--
+ALTER TABLE `roles`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indexes for table `role_permissions`
+--
+ALTER TABLE `role_permissions`
+  ADD PRIMARY KEY (`role_id`,`permission_id`),
+  ADD KEY `permission_id` (`permission_id`);
+
+--
+-- Indexes for table `security_settings`
+--
+ALTER TABLE `security_settings`
+  ADD PRIMARY KEY (`setting_key`);
+
+--
+-- Indexes for table `sessions`
+--
+ALTER TABLE `sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sessions_user_id_index` (`user_id`),
+  ADD KEY `sessions_last_activity_index` (`last_activity`);
+
+--
+-- Indexes for table `session_settings`
+--
+ALTER TABLE `session_settings`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `system_settings`
+--
+ALTER TABLE `system_settings`
+  ADD PRIMARY KEY (`setting_key`);
+
+--
+-- Indexes for table `two_factor_settings`
+--
+ALTER TABLE `two_factor_settings`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `users_username_unique` (`username`),
+  ADD UNIQUE KEY `users_email_unique` (`email`),
+  ADD KEY `ix_users_idnumber` (`id_number`),
+  ADD KEY `idx_users_username` (`username`),
+  ADD KEY `idx_users_id_number` (`id_number`),
+  ADD KEY `idx_users_role` (`role`),
+  ADD KEY `idx_users_status` (`status`);
+
+--
+-- Indexes for table `user_remember_tokens`
+--
+ALTER TABLE `user_remember_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_user_remember_tokens_user` (`user_id`);
+
+--
+-- Indexes for table `user_roles`
+--
+ALTER TABLE `user_roles`
+  ADD PRIMARY KEY (`user_id`,`role_id`),
+  ADD KEY `role_id` (`role_id`);
+
+--
+-- Indexes for table `user_single_sessions`
+--
+ALTER TABLE `user_single_sessions`
+  ADD PRIMARY KEY (`user_id`);
+
+--
+-- Indexes for table `user_tasks`
+--
+ALTER TABLE `user_tasks`
+  ADD PRIMARY KEY (`user_id`,`task_key`),
+  ADD KEY `idx_user_id` (`user_id`);
+
+--
+-- Indexes for table `violation_reports`
+--
+ALTER TABLE `violation_reports`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `admins`
+--
+ALTER TABLE `admins`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `announcements`
+--
+ALTER TABLE `announcements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `audit_logs`
+--
+ALTER TABLE `audit_logs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=166;
+
+--
+-- AUTO_INCREMENT for table `backup_history`
+--
+ALTER TABLE `backup_history`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `exams`
+--
+ALTER TABLE `exams`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `exam_adaptive_flows`
+--
+ALTER TABLE `exam_adaptive_flows`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `exam_adaptive_levels`
+--
+ALTER TABLE `exam_adaptive_levels`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+
+--
+-- AUTO_INCREMENT for table `exam_adaptive_stats`
+--
+ALTER TABLE `exam_adaptive_stats`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=765;
+
+--
+-- AUTO_INCREMENT for table `exam_cheating_incidents`
+--
+ALTER TABLE `exam_cheating_incidents`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `exam_questions`
+--
+ALTER TABLE `exam_questions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `exam_question_answers`
+--
+ALTER TABLE `exam_question_answers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+
+--
+-- AUTO_INCREMENT for table `exam_sessions`
+--
+ALTER TABLE `exam_sessions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `exam_session_locks`
+--
+ALTER TABLE `exam_session_locks`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `exam_session_states`
+--
+ALTER TABLE `exam_session_states`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=396;
+
+--
+-- AUTO_INCREMENT for table `exam_student_progress`
+--
+ALTER TABLE `exam_student_progress`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=400;
+
+--
+-- AUTO_INCREMENT for table `exam_student_responses`
+--
+ALTER TABLE `exam_student_responses`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `jobs`
+--
+ALTER TABLE `jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `login_security`
+--
+ALTER TABLE `login_security`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `notifications`
+--
+ALTER TABLE `notifications`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=83;
+
+--
+-- AUTO_INCREMENT for table `password_otps`
+--
+ALTER TABLE `password_otps`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `pending_verifications`
+--
+ALTER TABLE `pending_verifications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `permissions`
+--
+ALTER TABLE `permissions`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `permission_requests`
+--
+ALTER TABLE `permission_requests`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `pre_approved_ids`
+--
+ALTER TABLE `pre_approved_ids`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `resources`
+--
+ALTER TABLE `resources`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `resource_access_logs`
+--
+ALTER TABLE `resource_access_logs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=624;
+
+--
+-- AUTO_INCREMENT for table `resource_categories`
+--
+ALTER TABLE `resource_categories`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `resource_comments`
+--
+ALTER TABLE `resource_comments`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `resource_comment_reactions`
+--
+ALTER TABLE `resource_comment_reactions`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `resource_progress`
+--
+ALTER TABLE `resource_progress`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1815;
+
+--
+-- AUTO_INCREMENT for table `resource_saves`
+--
+ALTER TABLE `resource_saves`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `session_settings`
+--
+ALTER TABLE `session_settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `two_factor_settings`
+--
+ALTER TABLE `two_factor_settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+
+--
+-- AUTO_INCREMENT for table `user_remember_tokens`
+--
+ALTER TABLE `user_remember_tokens`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `violation_reports`
+--
+ALTER TABLE `violation_reports`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `admins`
+--
+ALTER TABLE `admins`
+  ADD CONSTRAINT `admins_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_admins_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `audit_logs`
+--
+ALTER TABLE `audit_logs`
+  ADD CONSTRAINT `audit_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_audit_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `exams`
+--
+ALTER TABLE `exams`
+  ADD CONSTRAINT `fk_exams_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `exam_adaptive_levels`
+--
+ALTER TABLE `exam_adaptive_levels`
+  ADD CONSTRAINT `fk_levels_flow` FOREIGN KEY (`flow_id`) REFERENCES `exam_adaptive_flows` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `exam_adaptive_stats`
+--
+ALTER TABLE `exam_adaptive_stats`
+  ADD CONSTRAINT `fk_stats_flow` FOREIGN KEY (`flow_id`) REFERENCES `exam_adaptive_flows` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `exam_cheating_incidents`
+--
+ALTER TABLE `exam_cheating_incidents`
+  ADD CONSTRAINT `fk_incident_resolved_by` FOREIGN KEY (`resolved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_incident_session` FOREIGN KEY (`session_id`) REFERENCES `exam_sessions` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `exam_questions`
+--
+ALTER TABLE `exam_questions`
+  ADD CONSTRAINT `exam_questions_ibfk_1` FOREIGN KEY (`exam_id`) REFERENCES `exams` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `exam_question_answers`
+--
+ALTER TABLE `exam_question_answers`
+  ADD CONSTRAINT `exam_question_answers_ibfk_1` FOREIGN KEY (`question_id`) REFERENCES `exam_questions` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `exam_sessions`
+--
+ALTER TABLE `exam_sessions`
+  ADD CONSTRAINT `exam_sessions_ibfk_1` FOREIGN KEY (`exam_id`) REFERENCES `exams` (`id`),
+  ADD CONSTRAINT `fk_exam_sessions_question` FOREIGN KEY (`current_question_id`) REFERENCES `exam_questions` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_exam_sessions_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `exam_session_states`
+--
+ALTER TABLE `exam_session_states`
+  ADD CONSTRAINT `fk_session_flow` FOREIGN KEY (`flow_id`) REFERENCES `exam_adaptive_flows` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `exam_student_responses`
+--
+ALTER TABLE `exam_student_responses`
+  ADD CONSTRAINT `exam_student_responses_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `exam_sessions` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `exam_student_responses_ibfk_2` FOREIGN KEY (`question_id`) REFERENCES `exam_questions` (`id`),
+  ADD CONSTRAINT `exam_student_responses_ibfk_3` FOREIGN KEY (`answer_id`) REFERENCES `exam_question_answers` (`id`);
+
+--
+-- Constraints for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `pending_verifications`
+--
+ALTER TABLE `pending_verifications`
+  ADD CONSTRAINT `fk_pv_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `pending_verifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `pre_approved_ids`
+--
+ALTER TABLE `pre_approved_ids`
+  ADD CONSTRAINT `fk_preapproval_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_preapproved_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `resources`
+--
+ALTER TABLE `resources`
+  ADD CONSTRAINT `fk_resources_category` FOREIGN KEY (`category_id`) REFERENCES `resource_categories` (`id`) ON UPDATE CASCADE;
+
+--
+-- Constraints for table `resource_access_logs`
+--
+ALTER TABLE `resource_access_logs`
+  ADD CONSTRAINT `fk_logs_resource` FOREIGN KEY (`resource_id`) REFERENCES `resources` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `resource_comments`
+--
+ALTER TABLE `resource_comments`
+  ADD CONSTRAINT `fk_resource_comments_resource` FOREIGN KEY (`resource_id`) REFERENCES `resources` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_resource_comments_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `resource_comment_reactions`
+--
+ALTER TABLE `resource_comment_reactions`
+  ADD CONSTRAINT `fk_rcr_comment` FOREIGN KEY (`comment_id`) REFERENCES `resource_comments` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_rcr_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `resource_progress`
+--
+ALTER TABLE `resource_progress`
+  ADD CONSTRAINT `fk_progress_resource` FOREIGN KEY (`resource_id`) REFERENCES `resources` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `resource_saves`
+--
+ALTER TABLE `resource_saves`
+  ADD CONSTRAINT `fk_resource_saves_resource` FOREIGN KEY (`resource_id`) REFERENCES `resources` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_resource_saves_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `role_permissions`
+--
+ALTER TABLE `role_permissions`
+  ADD CONSTRAINT `role_permissions_ibfk_1` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `role_permissions_ibfk_2` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `user_remember_tokens`
+--
+ALTER TABLE `user_remember_tokens`
+  ADD CONSTRAINT `fk_user_remember_tokens_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `user_roles`
+--
+ALTER TABLE `user_roles`
+  ADD CONSTRAINT `user_roles_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `user_roles_ibfk_2` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

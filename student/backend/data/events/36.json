@@ -1,0 +1,20 @@
+[
+    {
+        "id": "c29e9ccdc994741f",
+        "title": "MedTech",
+        "type": "study",
+        "start": "2025-08-17T04:00:00.000Z",
+        "end": "2025-08-20T05:00:00.000Z",
+        "location": "Room 201",
+        "notes": ""
+    },
+    {
+        "id": "6ee9c7a164e9ea39",
+        "title": "MedTech",
+        "type": "study",
+        "start": "2025-09-08T02:00:00.000Z",
+        "end": "2025-09-09T03:00:00.000Z",
+        "location": "Room 201",
+        "notes": "hello po"
+    }
+]

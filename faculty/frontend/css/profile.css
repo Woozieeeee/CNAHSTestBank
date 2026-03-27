@@ -1,0 +1,347 @@
+/**
+ * Faculty Profile Page Styles
+ * Modern, card-based design with gradients and animations
+ */
+
+/* Profile Card Styles */
+.profile-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-card:hover {
+    box-shadow: 0 12px 24px rgba(120, 109, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.profile-card .card-header {
+    background: linear-gradient(135deg, #00573f 0%, #004732 100%);
+    color: white;
+    padding: 1.5rem;
+    border-bottom: none;
+}
+
+.profile-card .card-header h5 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.profile-card .card-header h5::before {
+    content: '👤';
+    font-size: 1.5rem;
+}
+
+.profile-card .card-body {
+    padding: 2rem;
+}
+
+.profile-card .label {
+    color: var(--bs-secondary-color);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile-card .label::before {
+    content: '';
+    width: 3px;
+    height: 12px;
+    background: linear-gradient(135deg, #00573f 0%, #004732 100%);
+    border-radius: 2px;
+}
+
+.profile-card .fw-semibold {
+    font-size: 1.0625rem;
+    color: var(--bs-body-color);
+    padding: 0.75rem;
+    background: var(--bs-light);
+    border-radius: 8px;
+    border-left: 3px solid #00573f;
+    transition: all 0.2s ease;
+}
+
+.profile-card .fw-semibold:hover {
+    background: var(--bs-secondary-bg);
+    border-left-color: #004732;
+    transform: translateX(4px);
+}
+
+.profile-card .mb-3 {
+    margin-bottom: 1.5rem !important;
+    animation: fadeInUp 0.5s ease backwards;
+}
+
+.profile-card .mb-3:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.profile-card .mb-3:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.profile-card .mb-3:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.profile-card .mb-3:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.profile-card .mb-3:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* Subjects Card Styles */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 12px 24px rgba(120, 109, 255, 0.15);
+}
+
+.card .card-header {
+    background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+    border-bottom: 2px solid #e5e7eb;
+    padding: 1.5rem;
+}
+
+.card .card-header h5 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--bs-body-color);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card .card-header h5::before {
+    content: '📚';
+    font-size: 1.5rem;
+}
+
+#courseCountBadge {
+    background: linear-gradient(135deg, #00573f 0%, #004732 100%);
+    color: white;
+    padding: 0.375rem 0.875rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.3px;
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+/* Subjects Table */
+.subjects-table {
+    margin-bottom: 0;
+}
+
+.subjects-table thead {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+.subjects-table thead th {
+    font-weight: 700;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    padding: 1rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.subjects-table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.subjects-table tbody tr:hover {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+    transform: translateX(4px);
+}
+
+.subjects-table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    font-size: 0.9375rem;
+}
+
+.subjects-table tbody td:first-child {
+    font-weight: 600;
+    color: #786dff;
+    font-family: 'Courier New', monospace;
+}
+
+.subjects-table tbody td:nth-child(2) {
+    font-weight: 500;
+}
+
+.subjects-table tbody td:last-child {
+    font-weight: 700;
+    color: #10b981;
+}
+
+/* Empty State */
+.subjects-empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--bs-secondary-color);
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.subjects-empty::before {
+    content: '📖';
+    font-size: 4rem;
+    opacity: 0.5;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Loading State */
+.subjects-empty.loading::before {
+    content: '⏳';
+    animation: spin 2s linear infinite;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .profile-card .card-body,
+[data-bs-theme="dark"] .card .card-body {
+    background: #1f2937;
+}
+
+[data-bs-theme="dark"] .profile-card .fw-semibold {
+    background: #374151;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .profile-card .fw-semibold:hover {
+    background: #4b5563;
+}
+
+[data-bs-theme="dark"] .card .card-header {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    border-bottom-color: #374151;
+}
+
+[data-bs-theme="dark"] .subjects-table thead {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+[data-bs-theme="dark"] .subjects-table thead th {
+    color: #9ca3af;
+    border-bottom-color: #374151;
+}
+
+[data-bs-theme="dark"] .subjects-table tbody tr {
+    border-bottom-color: #374151;
+}
+
+[data-bs-theme="dark"] .subjects-table tbody tr:hover {
+    background: linear-gradient(135deg, #2d1b4e 0%, #1f1333 100%);
+}
+
+[data-bs-theme="dark"] .subjects-table tbody td:first-child {
+    color: #a88dff;
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+
+    .profile-card .card-body,
+    .card .card-body {
+        padding: 1.5rem;
+    }
+
+    .subjects-table thead th,
+    .subjects-table tbody td {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .profile-card .card-header h5,
+    .card .card-header h5 {
+        font-size: 1.125rem;
+    }
+
+    .profile-card .card-body,
+    .card .card-body {
+        padding: 1.25rem;
+    }
+
+    .subjects-table {
+        font-size: 0.8125rem;
+    }
+}
+
+/* Table Responsive Wrapper */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Smooth Transitions */
+* {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}

@@ -1,0 +1,64 @@
+<!-- 
+    STANDARD PAGINATION COMPONENT TEMPLATE
+    Based on the exact design from admin user management table
+    
+    USAGE:
+    1. Include this template after your table
+    2. Call initStandardPagination() with your parameters
+    3. The component will automatically handle pagination
+-->
+
+<!-- Standard Pagination Component -->
+<div class="card-footer">
+    <div class="pagination-toolbar" id="{PAGINATION_ID}">
+        <!-- Left: Item Range Info -->
+        <div class="pagination-toolbar__info text-muted small" id="{INFO_ID}">0 - 0 of 0</div>
+        
+        <!-- Center: Navigation Controls -->
+        <div class="pagination-toolbar__nav" id="{NAV_ID}" role="navigation" aria-label="{ARIA_LABEL}">
+            <!-- First Page Button -->
+            <button type="button" class="pagination-button" data-action="first" aria-label="First page">
+                <i class="fas fa-angle-double-left"></i>
+            </button>
+            
+            <!-- Previous Page Button -->
+            <button type="button" class="pagination-button" data-action="prev" aria-label="Previous page">
+                <i class="fas fa-angle-left"></i>
+            </button>
+            
+            <!-- Page Numbers Container -->
+            <div class="pagination-pages" id="{PAGES_ID}"></div>
+            
+            <!-- Next Page Button -->
+            <button type="button" class="pagination-button" data-action="next" aria-label="Next page">
+                <i class="fas fa-angle-right"></i>
+            </button>
+            
+            <!-- Last Page Button -->
+            <button type="button" class="pagination-button" data-action="last" aria-label="Last page">
+                <i class="fas fa-angle-double-right"></i>
+            </button>
+        </div>
+        
+        <!-- Right: Items Per Page Selector -->
+        <div class="pagination-toolbar__page-size">
+            <label for="{SELECT_ID}" class="form-label small mb-0 me-2">Items per page:</label>
+            <select id="{SELECT_ID}" class="form-select form-select-sm">
+                <option value="9">9</option>
+                <option value="18">18</option>
+                <option value="27">27</option>
+                <option value="36">36</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- 
+    PLACEHOLDER REPLACEMENTS:
+    {PAGINATION_ID} - Unique ID for the pagination container
+    {INFO_ID} - Unique ID for the info display element
+    {NAV_ID} - Unique ID for the navigation container
+    {ARIA_LABEL} - Descriptive label for accessibility
+    {PAGES_ID} - Unique ID for the pages container
+    {SELECT_ID} - Unique ID for the items per page select
+-->

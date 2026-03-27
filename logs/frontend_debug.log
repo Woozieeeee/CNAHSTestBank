@@ -1,0 +1,535 @@
+[2026-01-07 01:03:43] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:03:43] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:03:43] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:03:44] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:11:52] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:11:52] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:11:52] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:11:53] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:11:53] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:11:53] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:23:14] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:23:14] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:23:15] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:23:15] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:23:15] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:23:15] Fetch success {"total":11,"items":11}
+[2026-01-07 01:23:15] Fetch success {"total":11,"items":11}
+[2026-01-07 01:25:05] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:25:05] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:25:05] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:25:06] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:25:06] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:25:06] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:25:06] Fetch success {"total":11,"items":11}
+[2026-01-07 01:25:06] Fetch success {"total":11,"items":11}
+[2026-01-07 01:44:56] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-07 01:44:56] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:44:56] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:44:56] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:44:56] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:48:58] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:48:58] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:48:59] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:48:59] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:48:59] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:48:59] Fetch success {"total":11,"items":11}
+[2026-01-07 01:49:00] Fetch success {"total":11,"items":11}
+[2026-01-07 01:54:39] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:54:39] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:54:39] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:54:40] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:54:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:54:41] Fetch success {"total":11,"items":11}
+[2026-01-07 01:54:41] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:54:41] Fetch success {"total":11,"items":11}
+[2026-01-07 01:57:01] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:57:01] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:57:01] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:57:02] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:57:02] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:57:02] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:57:03] Fetch success {"total":11,"items":11}
+[2026-01-07 01:57:03] Fetch success {"total":11,"items":11}
+[2026-01-07 01:57:16] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 01:57:16] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 01:57:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:57:18] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 01:57:19] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:57:19] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 01:57:19] Fetch success {"total":11,"items":11}
+[2026-01-07 01:57:20] Fetch success {"total":11,"items":11}
+[2026-01-07 02:00:21] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 02:00:21] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 02:00:21] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:00:22] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:00:22] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:00:23] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:00:23] Fetch success {"total":11,"items":11}
+[2026-01-07 02:00:24] Fetch success {"total":11,"items":11}
+[2026-01-07 02:11:04] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 02:11:04] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 02:11:04] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:11:15] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:11:18] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:11:18] Fetch success {"total":11,"items":11}
+[2026-01-07 02:11:20] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:11:20] Fetch success {"total":11,"items":11}
+[2026-01-07 02:12:06] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 02:12:06] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 02:12:07] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:12:08] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:12:08] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:12:08] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:12:08] Fetch success {"total":11,"items":11}
+[2026-01-07 02:12:08] Fetch success {"total":11,"items":11}
+[2026-01-07 02:21:40] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 02:21:40] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 02:21:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:21:42] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:21:42] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:21:43] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:21:43] Fetch success {"total":11,"items":11}
+[2026-01-07 02:21:43] Fetch success {"total":11,"items":11}
+[2026-01-07 02:33:16] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-07 02:33:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:33:21] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:33:21] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:33:22] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:33:22] Fetch success {"total":11,"items":11}
+[2026-01-07 02:33:22] Fetch success {"total":11,"items":11}
+[2026-01-07 02:43:06] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-07 02:43:07] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:43:09] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:43:12] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:43:14] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:43:14] Fetch success {"total":11,"items":11}
+[2026-01-07 02:43:15] Fetch success {"total":11,"items":11}
+[2026-01-07 02:48:58] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 02:48:58] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 02:48:58] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:49:00] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:49:00] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:49:00] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:49:01] Fetch success {"total":11,"items":11}
+[2026-01-07 02:49:01] Fetch success {"total":11,"items":11}
+[2026-01-07 02:53:10] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 02:53:10] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 02:53:10] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:53:11] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:53:11] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:53:12] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:53:12] Fetch success {"total":11,"items":11}
+[2026-01-07 02:53:12] Fetch success {"total":11,"items":11}
+[2026-01-07 02:57:18] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 02:57:19] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 02:57:19] Fetch success {"total":11,"items":11}
+[2026-01-07 03:08:18] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:08:18] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:08:19] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:08:19] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:08:19] Fetch success {"total":11,"items":11}
+[2026-01-07 03:08:19] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:08:19] Fetch success {"total":11,"items":11}
+[2026-01-07 03:11:46] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-07 03:11:46] loadResources called {"state":{"q":"","type":"practice","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:11:48] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:11:49] Fetch success {"total":11,"items":9}
+[2026-01-07 03:11:55] loadResources called {"state":{"q":"","type":"practice","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:11:57] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:11:57] Fetch success {"total":11,"items":9}
+[2026-01-07 03:12:20] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:12:20] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:12:21] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:12:23] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:12:23] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:12:24] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:12:25] Fetch success {"total":11,"items":9}
+[2026-01-07 03:12:25] Fetch success {"total":11,"items":9}
+[2026-01-07 03:15:15] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:15:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:15:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:15:17] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:15:17] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:15:18] Fetch success {"total":11,"items":9}
+[2026-01-07 03:15:18] Fetch success {"total":11,"items":9}
+[2026-01-07 03:20:01] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-07 03:20:03] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:20:03] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:20:03] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:20:03] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:20:03] Fetch success {"total":11,"items":9}
+[2026-01-07 03:20:03] Fetch success {"total":11,"items":9}
+[2026-01-07 03:21:02] loadResources called {"state":{"q":"sasdsa","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:21:02] fetching with params {"q":"sasdsa","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:21:02] Fetch success {"total":0,"items":0}
+[2026-01-07 03:21:03] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:21:03] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:21:04] Fetch success {"total":11,"items":9}
+[2026-01-07 03:21:09] loadResources called {"state":{"q":"qui","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:21:09] fetching with params {"q":"qui","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:21:09] Fetch success {"total":0,"items":0}
+[2026-01-07 03:21:09] loadResources called {"state":{"q":"quiz","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:21:09] fetching with params {"q":"quiz","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:21:10] Fetch success {"total":0,"items":0}
+[2026-01-07 03:21:17] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:21:17] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:21:17] Fetch success {"total":11,"items":9}
+[2026-01-07 03:21:59] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:21:59] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:22:00] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:22:00] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:22:00] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:22:00] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:22:01] Fetch success {"total":11,"items":9}
+[2026-01-07 03:22:01] Fetch success {"total":11,"items":9}
+[2026-01-07 03:22:02] loadResources called {"state":{"q":"sad","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:22:02] fetching with params {"q":"sad","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:22:03] Fetch success {"total":0,"items":0}
+[2026-01-07 03:22:03] loadResources called {"state":{"q":"sa","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:22:03] fetching with params {"q":"sa","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:22:04] Fetch success {"total":0,"items":0}
+[2026-01-07 03:22:04] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:22:04] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:22:04] Fetch success {"total":11,"items":9}
+[2026-01-07 03:23:02] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:23:02] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:23:02] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:23:02] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:23:02] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:23:03] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:23:03] Fetch success {"total":11,"items":9}
+[2026-01-07 03:23:03] Fetch success {"total":11,"items":9}
+[2026-01-07 03:23:20] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:23:20] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:23:20] loadResources called {"state":{"q":"","type":"practice","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:23:20] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:23:21] Fetch success {"total":11,"items":9}
+[2026-01-07 03:36:33] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:36:33] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:36:33] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:36:34] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:36:34] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:36:34] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:36:34] Fetch success {"total":11,"items":11}
+[2026-01-07 03:36:34] Fetch success {"total":11,"items":11}
+[2026-01-07 03:36:44] loadResources called {"state":{"q":"qui","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:36:44] fetching with params {"q":"qui","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:36:44] Fetch success {"total":0,"items":0}
+[2026-01-07 03:36:45] loadResources called {"state":{"q":"quiz","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:36:45] fetching with params {"q":"quiz","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:36:45] Fetch success {"total":0,"items":0}
+[2026-01-07 03:36:53] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:36:53] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:36:53] Fetch success {"total":11,"items":11}
+[2026-01-07 03:42:55] loadResources called {"state":{"q":"","type":"practice","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:42:55] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:42:56] Fetch success {"total":11,"items":9}
+[2026-01-07 03:43:16] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:43:16] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:43:17] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:43:18] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:43:18] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:43:18] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:43:18] Fetch success {"total":11,"items":9}
+[2026-01-07 03:43:18] Fetch success {"total":11,"items":9}
+[2026-01-07 03:43:30] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:43:31] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:43:31] Fetch success {"total":11,"items":9}
+[2026-01-07 03:43:36] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:43:36] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:43:37] loadResources called {"state":{"q":"","type":"practice","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:43:37] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:43:37] Fetch success {"total":11,"items":9}
+[2026-01-07 03:43:40] loadResources called {"state":{"q":"","type":"practice","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:43:40] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:43:41] Fetch success {"total":11,"items":9}
+[2026-01-07 03:48:39] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:48:39] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:48:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:48:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":9,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:48:41] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:48:41] fetching with params {"q":"","page":1,"per_page":9,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:48:41] Fetch success {"total":11,"items":9}
+[2026-01-07 03:48:41] Fetch success {"total":11,"items":9}
+[2026-01-07 03:52:23] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:52:23] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:52:23] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":0,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:23] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:23] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:23] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:24] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:24] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:29] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:52:29] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:52:29] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:30] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:30] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:30] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:30] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:30] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:34] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-07 03:52:34] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:35] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:35] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:35] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:35] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:35] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:41] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 03:52:41] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 03:52:42] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:42] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:52:42] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:42] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:52:42] Fetch success {"total":11,"items":11}
+[2026-01-07 03:52:42] Fetch success {"total":11,"items":11}
+[2026-01-07 03:53:09] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:53:09] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:53:09] Fetch success {"total":0,"items":0}
+[2026-01-07 03:53:22] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:53:23] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:53:23] Fetch success {"total":11,"items":11}
+[2026-01-07 03:53:27] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 03:53:27] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 03:53:27] Fetch success {"total":0,"items":0}
+[2026-01-07 04:44:10] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-07 04:44:10] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 04:44:10] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:44:11] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:44:12] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 04:44:12] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 04:44:12] Fetch success {"total":0,"items":0}
+[2026-01-07 04:44:13] Fetch success {"total":0,"items":0}
+[2026-01-07 04:44:36] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:44:36] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 04:44:36] Fetch success {"total":0,"items":0}
+[2026-01-07 04:45:22] loadResources called {"state":{"q":"ms","type":"pdf","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:45:23] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","type":"pdf","scope":"all","section_id":7}
+[2026-01-07 04:45:23] Fetch success {"total":0,"items":0}
+[2026-01-07 04:45:23] loadResources called {"state":{"q":"ms","type":"pdf","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:45:23] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","type":"pdf","scope":"all","section_id":7}
+[2026-01-07 04:45:24] Fetch success {"total":0,"items":0}
+[2026-01-07 04:45:25] loadResources called {"state":{"q":"","type":"pdf","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:45:25] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","type":"pdf","scope":"all","section_id":7}
+[2026-01-07 04:45:25] Fetch success {"total":9,"items":9}
+[2026-01-07 04:54:38] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-07 04:54:38] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:54:38] loadResources called {"state":{"q":"ms","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:54:38] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 04:54:38] fetching with params {"q":"ms","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 04:54:38] Fetch success {"total":0,"items":0}
+[2026-01-07 04:54:38] Fetch success {"total":0,"items":0}
+[2026-01-07 04:54:45] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-07 04:54:45] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-07 04:54:45] Fetch success {"total":11,"items":11}
+[2026-01-21 07:07:50] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-21 07:07:50] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-21 07:07:50] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:07:50] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:07:52] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:07:52] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:07:53] Fetch success {"total":13,"items":12}
+[2026-01-21 07:07:53] Fetch success {"total":13,"items":12}
+[2026-01-21 07:08:45] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-21 07:08:46] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-21 07:08:46] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:08:46] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:08:58] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:08:58] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:09:00] Fetch success {"total":13,"items":12}
+[2026-01-21 07:09:00] Fetch success {"total":13,"items":12}
+[2026-01-21 07:10:30] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-21 07:10:30] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-21 07:10:30] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:10:30] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:10:32] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:10:32] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:10:33] Fetch success {"total":13,"items":12}
+[2026-01-21 07:10:34] Fetch success {"total":13,"items":12}
+[2026-01-21 07:11:28] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-21 07:11:28] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:11:29] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:11:32] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:11:32] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:11:32] Fetch success {"total":13,"items":12}
+[2026-01-21 07:11:32] Fetch success {"total":13,"items":12}
+[2026-01-21 07:12:47] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-21 07:12:47] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-21 07:12:47] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:12:47] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-21 07:12:48] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:12:48] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-21 07:12:49] Fetch success {"total":13,"items":12}
+[2026-01-21 07:12:49] Fetch success {"total":13,"items":12}
+[2026-01-22 01:14:45] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 01:14:45] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 01:14:45] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 01:14:46] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 01:14:46] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 01:14:46] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 01:14:47] Fetch success {"total":13,"items":12}
+[2026-01-22 01:14:47] Fetch success {"total":13,"items":12}
+[2026-01-22 03:34:40] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 03:34:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 03:34:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 03:34:40] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 03:34:40] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 03:34:41] Fetch success {"total":13,"items":12}
+[2026-01-22 03:34:41] Fetch success {"total":13,"items":12}
+[2026-01-22 04:28:38] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 04:28:38] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 04:28:38] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 04:28:40] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 04:28:45] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 04:28:45] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 04:28:46] Fetch success {"total":13,"items":12}
+[2026-01-22 04:28:46] Fetch success {"total":13,"items":12}
+[2026-01-22 04:46:03] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 04:46:03] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 04:46:05] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 04:46:06] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 04:46:07] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 04:46:07] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 04:46:07] Fetch success {"total":13,"items":12}
+[2026-01-22 04:46:08] Fetch success {"total":13,"items":12}
+[2026-01-22 05:07:33] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-22 05:07:33] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:07:33] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:07:33] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:07:33] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:07:34] Fetch success {"total":13,"items":12}
+[2026-01-22 05:07:34] Fetch success {"total":13,"items":12}
+[2026-01-22 05:21:30] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 05:21:30] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 05:21:30] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:21:30] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:21:31] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:21:31] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:21:31] Fetch success {"total":13,"items":12}
+[2026-01-22 05:21:31] Fetch success {"total":13,"items":12}
+[2026-01-22 05:39:01] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 05:39:01] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 05:39:01] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:39:02] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:39:03] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:39:03] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:39:04] Fetch success {"total":13,"items":12}
+[2026-01-22 05:39:04] Fetch success {"total":13,"items":12}
+[2026-01-22 05:56:54] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 05:56:54] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 05:56:54] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:56:54] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 05:56:54] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:56:55] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 05:56:55] Fetch success {"total":13,"items":12}
+[2026-01-22 05:56:55] Fetch success {"total":13,"items":12}
+[2026-01-22 06:42:45] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 06:42:45] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 06:42:45] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 06:42:45] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 06:42:46] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 06:42:47] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 06:42:47] Fetch success {"total":13,"items":12}
+[2026-01-22 06:42:48] Fetch success {"total":13,"items":12}
+[2026-01-22 10:02:55] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 10:02:55] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 10:02:55] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 10:02:56] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 10:02:56] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 10:02:57] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 10:02:58] Fetch success {"total":13,"items":12}
+[2026-01-22 10:02:58] Fetch success {"total":13,"items":12}
+[2026-01-22 10:12:54] grid element found {"found":true,"id":"resourcesGrid"}
+":"interactive"}
+[2026-01-22 10:12:55] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 10:12:55] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 10:12:55] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 10:12:56] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 10:12:56] Fetch success {"total":13,"items":12}
+[2026-01-22 10:12:56] Fetch success {"total":13,"items":12}
+[2026-01-22 13:05:04] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 13:05:04] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 13:05:04] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 13:05:05] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 13:05:05] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 13:05:05] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 13:05:06] Fetch success {"total":15,"items":12}
+[2026-01-22 13:05:06] Fetch success {"total":15,"items":12}
+[2026-01-22 14:08:58] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 14:08:58] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 14:08:58] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 14:08:58] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 14:08:58] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 14:08:59] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 14:08:59] Fetch success {"total":15,"items":12}
+[2026-01-22 14:08:59] Fetch success {"total":15,"items":12}
+[2026-01-22 14:39:25] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 14:39:25] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 14:39:26] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 14:39:27] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 14:39:27] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 14:39:27] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 14:39:27] Fetch success {"total":15,"items":12}
+[2026-01-22 14:39:27] Fetch success {"total":15,"items":12}
+[2026-01-22 15:12:59] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 15:12:59] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 15:13:00] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:13:01] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:13:01] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:13:01] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:13:01] Fetch success {"total":15,"items":12}
+[2026-01-22 15:13:02] Fetch success {"total":15,"items":12}
+[2026-01-22 15:30:26] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 15:30:26] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 15:33:43] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:33:44] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:33:46] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:33:49] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:33:51] Fetch success {"total":15,"items":12}
+[2026-01-22 15:33:56] Fetch success {"total":15,"items":12}
+[2026-01-22 15:46:12] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 15:46:12] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 15:46:13] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:46:14] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:46:14] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:46:14] Fetch success {"total":15,"items":12}
+[2026-01-22 15:46:14] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:46:15] Fetch success {"total":15,"items":12}
+[2026-01-22 15:50:59] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 15:50:59] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 15:50:59] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:51:00] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 15:51:06] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:51:08] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 15:51:09] Fetch success {"total":15,"items":12}
+[2026-01-22 15:51:10] Fetch success {"total":15,"items":12}
+[2026-01-22 16:56:16] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 16:56:16] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 16:56:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 16:56:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 16:56:17] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 16:56:17] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 16:56:17] Fetch success {"total":15,"items":12}
+[2026-01-22 16:56:17] Fetch success {"total":15,"items":12}
+[2026-01-22 18:37:15] grid element found {"found":true,"id":"resourcesGrid"}
+[2026-01-22 18:37:15] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 18:37:16] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 18:37:17] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 18:37:17] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 18:37:17] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 18:37:17] Fetch success {"total":15,"items":12}
+[2026-01-22 18:37:18] Fetch success {"total":15,"items":12}
+[2026-01-22 18:49:50] Page init start (initResourcesPage called) {"readyState":"interactive"}
+[2026-01-22 18:49:52] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 18:49:52] loadResources called {"state":{"q":"","type":"all","sort":"newest","page":1,"perPage":12,"categoryId":0,"categoryName":"Resources","scope":"all","sectionId":7,"recent":{"action":"","categoryId":0,"page":1,"perPage":10}}}
+[2026-01-22 18:49:52] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 18:49:52] fetching with params {"q":"","page":1,"per_page":12,"sort":"newest","scope":"all","section_id":7}
+[2026-01-22 18:49:52] Fetch success {"total":15,"items":12}
+[2026-01-22 18:49:52] Fetch success {"total":15,"items":12}

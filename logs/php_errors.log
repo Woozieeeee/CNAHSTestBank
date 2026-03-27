@@ -1,0 +1,902 @@
+[25-May-2025 06:50:46 Europe/Berlin] === Login Request Started ===
+[25-May-2025 06:50:46 Europe/Berlin] Request Method: POST
+[25-May-2025 06:50:46 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 06:50:46 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 06:50:46 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../../config/database.php
+[25-May-2025 06:50:46 Europe/Berlin] Unexpected error: Database configuration file not found at: C:\xampp\htdocs\NewFolder\super_admin\backend/../../../config/database.php in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 189
+[25-May-2025 06:51:20 Europe/Berlin] === Login Request Started ===
+[25-May-2025 06:51:20 Europe/Berlin] Request Method: POST
+[25-May-2025 06:51:20 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 06:51:20 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 06:51:20 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../../config/database.php
+[25-May-2025 06:51:20 Europe/Berlin] Unexpected error: Database configuration file not found at: C:\xampp\htdocs\NewFolder\super_admin\backend/../../../config/database.php in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 189
+[25-May-2025 06:54:02 Europe/Berlin] === Login Request Started ===
+[25-May-2025 06:54:02 Europe/Berlin] Request Method: POST
+[25-May-2025 06:54:02 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 06:54:02 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 06:54:02 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../../config/database.php
+[25-May-2025 06:54:02 Europe/Berlin] Unexpected error: Database configuration file not found at: C:\xampp\htdocs\NewFolder\super_admin\backend/../../../config/database.php in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 189
+[25-May-2025 07:00:00 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:00:00 Europe/Berlin] Request Method: POST
+[25-May-2025 07:00:00 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:00:00 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:00:00 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:00:00 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:00:00 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:00:00 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:00:00 Europe/Berlin] Username: superadmin
+[25-May-2025 07:00:00 Europe/Berlin] Password length: 8
+[25-May-2025 07:00:00 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:00:00 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:00:00 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 AND u.status = 'active' 
+                 LIMIT 1
+[25-May-2025 07:00:00 Europe/Berlin] Username: root
+[25-May-2025 07:00:00 Europe/Berlin] User data from database: 
+[25-May-2025 07:00:00 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:00:00 Europe/Berlin] PHP Error [8] ob_clean(): Failed to delete buffer. No buffer to delete in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 384
+[25-May-2025 07:01:06 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:01:06 Europe/Berlin] Request Method: POST
+[25-May-2025 07:01:06 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:01:06 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:01:06 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:01:06 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:01:06 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:01:06 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:01:06 Europe/Berlin] Username: superadmin
+[25-May-2025 07:01:06 Europe/Berlin] Password length: 8
+[25-May-2025 07:01:06 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:01:06 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:01:06 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 AND u.status = 'active' 
+                 LIMIT 1
+[25-May-2025 07:01:06 Europe/Berlin] Username: root
+[25-May-2025 07:01:06 Europe/Berlin] User data from database: 
+[25-May-2025 07:01:06 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:01:06 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:01:15 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:01:15 Europe/Berlin] Request Method: POST
+[25-May-2025 07:01:15 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:01:15 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:01:15 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:01:15 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:01:15 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:01:15 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:01:15 Europe/Berlin] Username: superadmin
+[25-May-2025 07:01:15 Europe/Berlin] Password length: 8
+[25-May-2025 07:01:15 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:01:15 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:01:15 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 AND u.status = 'active' 
+                 LIMIT 1
+[25-May-2025 07:01:15 Europe/Berlin] Username: root
+[25-May-2025 07:01:15 Europe/Berlin] User data from database: 
+[25-May-2025 07:01:15 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:01:15 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:03:57 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:03:57 Europe/Berlin] Request Method: POST
+[25-May-2025 07:03:57 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:03:57 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:03:57 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:03:57 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:03:57 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:03:57 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:03:57 Europe/Berlin] Username: superadmin
+[25-May-2025 07:03:57 Europe/Berlin] Password length: 8
+[25-May-2025 07:03:57 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:03:57 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:03:57 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 AND u.status = 'active' 
+                 LIMIT 1
+[25-May-2025 07:03:57 Europe/Berlin] Username: root
+[25-May-2025 07:03:57 Europe/Berlin] User data from database: 
+[25-May-2025 07:03:57 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:03:57 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:05:45 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:05:45 Europe/Berlin] Request Method: POST
+[25-May-2025 07:05:45 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:05:45 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:05:45 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:05:45 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:05:45 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:05:45 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:05:45 Europe/Berlin] Username: superadmin
+[25-May-2025 07:05:45 Europe/Berlin] Password length: 8
+[25-May-2025 07:05:45 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:05:45 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:05:45 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 AND u.status = 'active' 
+                 LIMIT 1
+[25-May-2025 07:05:45 Europe/Berlin] Username: root
+[25-May-2025 07:05:45 Europe/Berlin] User data from database: 
+[25-May-2025 07:05:45 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:05:45 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:08:07 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:08:07 Europe/Berlin] Request Method: POST
+[25-May-2025 07:08:07 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:08:07 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:08:07 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:08:07 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:08:07 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:08:07 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:08:07 Europe/Berlin] Username: superadmin
+[25-May-2025 07:08:07 Europe/Berlin] Password length: 8
+[25-May-2025 07:08:07 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:08:07 Europe/Berlin] Database connection established successfully
+[25-May-2025 07:08:07 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:08:07 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 AND u.status = 'active' 
+                 LIMIT 1
+[25-May-2025 07:08:07 Europe/Berlin] Username: root
+[25-May-2025 07:08:07 Europe/Berlin] User data from database: 
+[25-May-2025 07:08:07 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:08:07 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:10:35 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:10:35 Europe/Berlin] Request Method: POST
+[25-May-2025 07:10:35 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:10:35 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:10:35 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:10:35 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:10:35 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:10:35 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:10:35 Europe/Berlin] Username: superadmin
+[25-May-2025 07:10:35 Europe/Berlin] Password length: 8
+[25-May-2025 07:10:35 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:10:35 Europe/Berlin] Database connection established successfully
+[25-May-2025 07:10:35 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:10:35 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 07:10:35 Europe/Berlin] Username: root
+[25-May-2025 07:10:35 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 07:10:35 Europe/Berlin] User data from database: 
+[25-May-2025 07:10:35 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:10:35 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:17:21 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:17:21 Europe/Berlin] Request Method: POST
+[25-May-2025 07:17:21 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:17:21 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:17:21 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:17:21 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:17:21 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:17:21 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:17:21 Europe/Berlin] Username: superadmin
+[25-May-2025 07:17:21 Europe/Berlin] Password length: 8
+[25-May-2025 07:17:21 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:17:21 Europe/Berlin] Database connection established successfully
+[25-May-2025 07:17:21 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:17:21 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 07:17:21 Europe/Berlin] Username: root
+[25-May-2025 07:17:21 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 07:17:21 Europe/Berlin] User data from database join query: 
+[25-May-2025 07:17:21 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:17:21 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 07:23:17 Europe/Berlin] === Login Request Started ===
+[25-May-2025 07:23:17 Europe/Berlin] Request Method: POST
+[25-May-2025 07:23:17 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 07:23:17 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:23:17 Europe/Berlin] Content-Type: application/json
+[25-May-2025 07:23:17 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 07:23:17 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 07:23:17 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 07:23:17 Europe/Berlin] Username: superadmin
+[25-May-2025 07:23:17 Europe/Berlin] Password length: 8
+[25-May-2025 07:23:17 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 07:23:17 Europe/Berlin] Database connection established successfully
+[25-May-2025 07:23:17 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 07:23:17 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 07:23:17 Europe/Berlin] Username: root
+[25-May-2025 07:23:17 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 07:23:17 Europe/Berlin] User data from database join query: 
+[25-May-2025 07:23:17 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 07:23:17 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 12:42:30 Europe/Berlin] === Login Request Started ===
+[25-May-2025 12:42:30 Europe/Berlin] Request Method: POST
+[25-May-2025 12:42:30 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 12:42:30 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:42:30 Europe/Berlin] Content-Type: application/json
+[25-May-2025 12:42:30 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 12:42:30 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:42:30 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:42:30 Europe/Berlin] Username: superadmin
+[25-May-2025 12:42:30 Europe/Berlin] Password length: 8
+[25-May-2025 12:42:30 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 12:42:30 Europe/Berlin] Database connection established successfully
+[25-May-2025 12:42:30 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 12:42:30 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 12:42:30 Europe/Berlin] Username: root
+[25-May-2025 12:42:30 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 12:42:30 Europe/Berlin] User data from database join query: 
+[25-May-2025 12:42:30 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 12:42:30 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 12:42:39 Europe/Berlin] === Login Request Started ===
+[25-May-2025 12:42:39 Europe/Berlin] Request Method: POST
+[25-May-2025 12:42:39 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 12:42:39 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:42:39 Europe/Berlin] Content-Type: application/json
+[25-May-2025 12:42:39 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 12:42:39 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:42:39 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:42:39 Europe/Berlin] Username: superadmin
+[25-May-2025 12:42:39 Europe/Berlin] Password length: 8
+[25-May-2025 12:42:39 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 12:42:40 Europe/Berlin] Database connection established successfully
+[25-May-2025 12:42:40 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 12:42:40 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 12:42:40 Europe/Berlin] Username: root
+[25-May-2025 12:42:40 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 12:42:40 Europe/Berlin] User data from database join query: 
+[25-May-2025 12:42:40 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 12:42:40 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 12:44:49 Europe/Berlin] === Login Request Started ===
+[25-May-2025 12:44:49 Europe/Berlin] Request Method: POST
+[25-May-2025 12:44:49 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 12:44:49 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:44:49 Europe/Berlin] Content-Type: application/json
+[25-May-2025 12:44:49 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 12:44:49 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:44:49 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:44:49 Europe/Berlin] Username: superadmin
+[25-May-2025 12:44:49 Europe/Berlin] Password length: 8
+[25-May-2025 12:44:49 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 12:44:49 Europe/Berlin] Database connection established successfully
+[25-May-2025 12:44:49 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 12:44:49 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 12:44:49 Europe/Berlin] Username: root
+[25-May-2025 12:44:49 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 12:44:49 Europe/Berlin] User data from database join query: 
+[25-May-2025 12:44:49 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 12:44:49 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 12:48:32 Europe/Berlin] === Login Request Started ===
+[25-May-2025 12:48:32 Europe/Berlin] Request Method: POST
+[25-May-2025 12:48:32 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 12:48:32 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:48:32 Europe/Berlin] Content-Type: application/json
+[25-May-2025 12:48:32 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 12:48:32 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:48:32 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:48:32 Europe/Berlin] Username: superadmin
+[25-May-2025 12:48:32 Europe/Berlin] Password length: 8
+[25-May-2025 12:48:32 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 12:48:32 Europe/Berlin] Database connection established successfully
+[25-May-2025 12:48:32 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 12:48:32 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 12:48:32 Europe/Berlin] Username: root
+[25-May-2025 12:48:32 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 12:48:32 Europe/Berlin] User data from database join query: 
+[25-May-2025 12:48:32 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 12:48:32 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 12:54:10 Europe/Berlin] === Login Request Started ===
+[25-May-2025 12:54:10 Europe/Berlin] Request Method: POST
+[25-May-2025 12:54:10 Europe/Berlin] POST Data: Array
+(
+)
+
+[25-May-2025 12:54:10 Europe/Berlin] Raw Input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:54:10 Europe/Berlin] Content-Type: application/json
+[25-May-2025 12:54:10 Europe/Berlin] POST data: Array
+(
+)
+
+[25-May-2025 12:54:10 Europe/Berlin] Raw input: {"username":"superadmin","password":"password"}
+[25-May-2025 12:54:10 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:54:10 Europe/Berlin] Username: superadmin
+[25-May-2025 12:54:10 Europe/Berlin] Password length: 8
+[25-May-2025 12:54:10 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 12:54:10 Europe/Berlin] Database connection established successfully
+[25-May-2025 12:54:10 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 12:54:10 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 12:54:10 Europe/Berlin] Username: root
+[25-May-2025 12:54:10 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 12:54:10 Europe/Berlin] User data from database join query: 
+[25-May-2025 12:54:10 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 12:54:10 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 12:58:34 Europe/Berlin] === Login Request Started ===
+[25-May-2025 12:58:34 Europe/Berlin] Request Method: POST
+[25-May-2025 12:58:34 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:58:34 Europe/Berlin] Raw Input: 
+[25-May-2025 12:58:34 Europe/Berlin] Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryF3iQNHCusSnaXgZx
+[25-May-2025 12:58:34 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:58:34 Europe/Berlin] Raw input: 
+[25-May-2025 12:58:34 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 12:58:34 Europe/Berlin] Username: superadmin
+[25-May-2025 12:58:34 Europe/Berlin] Password length: 8
+[25-May-2025 12:58:34 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 12:58:34 Europe/Berlin] Database connection established successfully
+[25-May-2025 12:58:34 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 12:58:34 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 12:58:34 Europe/Berlin] Username: root
+[25-May-2025 12:58:34 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 12:58:34 Europe/Berlin] User data from database join query: 
+[25-May-2025 12:58:34 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 12:58:34 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 13:02:17 Europe/Berlin] === Login Request Started ===
+[25-May-2025 13:02:17 Europe/Berlin] Request Method: POST
+[25-May-2025 13:02:17 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 13:02:17 Europe/Berlin] Raw Input: username=superadmin&password=password
+[25-May-2025 13:02:17 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[25-May-2025 13:02:17 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 13:02:17 Europe/Berlin] Raw input: username=superadmin&password=password
+[25-May-2025 13:02:17 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 13:02:17 Europe/Berlin] Username: superadmin
+[25-May-2025 13:02:17 Europe/Berlin] Password length: 8
+[25-May-2025 13:02:17 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 13:02:17 Europe/Berlin] Database connection established successfully
+[25-May-2025 13:02:17 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 13:02:17 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 13:02:17 Europe/Berlin] Username: root
+[25-May-2025 13:02:17 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 13:02:17 Europe/Berlin] User data from database join query: 
+[25-May-2025 13:02:17 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 13:02:17 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 13:37:49 Europe/Berlin] === Login Request Started ===
+[25-May-2025 13:37:49 Europe/Berlin] Request Method: POST
+[25-May-2025 13:37:49 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 13:37:49 Europe/Berlin] Raw Input: username=superadmin&password=password
+[25-May-2025 13:37:49 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[25-May-2025 13:37:49 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 13:37:49 Europe/Berlin] Raw input: username=superadmin&password=password
+[25-May-2025 13:37:49 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 13:37:49 Europe/Berlin] Username: superadmin
+[25-May-2025 13:37:49 Europe/Berlin] Password length: 8
+[25-May-2025 13:37:49 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 13:37:49 Europe/Berlin] Database connection established successfully
+[25-May-2025 13:37:49 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 13:37:49 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 13:37:49 Europe/Berlin] Username: root
+[25-May-2025 13:37:49 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 13:37:49 Europe/Berlin] User data from database join query: 
+[25-May-2025 13:37:49 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 13:37:49 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 14:11:52 Europe/Berlin] === Login Request Started ===
+[25-May-2025 14:11:52 Europe/Berlin] Request Method: POST
+[25-May-2025 14:11:52 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 14:11:52 Europe/Berlin] Raw Input: username=superadmin&password=password
+[25-May-2025 14:11:52 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[25-May-2025 14:11:52 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 14:11:52 Europe/Berlin] Raw input: username=superadmin&password=password
+[25-May-2025 14:11:52 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 14:11:52 Europe/Berlin] Username: superadmin
+[25-May-2025 14:11:52 Europe/Berlin] Password length: 8
+[25-May-2025 14:11:52 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 14:11:52 Europe/Berlin] Database connection established successfully
+[25-May-2025 14:11:52 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 14:11:52 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 14:11:52 Europe/Berlin] Username: root
+[25-May-2025 14:11:52 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 14:11:52 Europe/Berlin] User data from database join query: 
+[25-May-2025 14:11:52 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 14:11:52 Europe/Berlin] Login error: Invalid username or password
+[25-May-2025 14:12:18 Europe/Berlin] === Login Request Started ===
+[25-May-2025 14:12:18 Europe/Berlin] Request Method: POST
+[25-May-2025 14:12:18 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 14:12:18 Europe/Berlin] Raw Input: username=superadmin&password=password
+[25-May-2025 14:12:18 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[25-May-2025 14:12:18 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 14:12:18 Europe/Berlin] Raw input: username=superadmin&password=password
+[25-May-2025 14:12:18 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[25-May-2025 14:12:18 Europe/Berlin] Username: superadmin
+[25-May-2025 14:12:18 Europe/Berlin] Password length: 8
+[25-May-2025 14:12:18 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\super_admin\backend/../../config/database.php
+[25-May-2025 14:12:18 Europe/Berlin] Database connection established successfully
+[25-May-2025 14:12:18 Europe/Berlin] Database connection successful. Checking tables...
+[25-May-2025 14:12:18 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[25-May-2025 14:12:18 Europe/Berlin] Username: root
+[25-May-2025 14:12:18 Europe/Berlin] User does not exist in users table with username: root
+[25-May-2025 14:12:18 Europe/Berlin] User data from database join query: 
+[25-May-2025 14:12:18 Europe/Berlin] Login failed: Super admin user not found - root
+[25-May-2025 14:12:18 Europe/Berlin] Login error: Invalid username or password
+[26-May-2025 00:13:09 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:13:09 Europe/Berlin] Request Method: POST
+[26-May-2025 00:13:09 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => passowrd
+)
+
+[26-May-2025 00:13:09 Europe/Berlin] Raw Input: username=superadmin&password=passowrd
+[26-May-2025 00:13:09 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[26-May-2025 00:13:09 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => passowrd
+)
+
+[26-May-2025 00:13:09 Europe/Berlin] Raw input: username=superadmin&password=passowrd
+[26-May-2025 00:13:09 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => passowrd
+)
+
+[26-May-2025 00:13:09 Europe/Berlin] Username: superadmin
+[26-May-2025 00:13:09 Europe/Berlin] Password length: 8
+[26-May-2025 00:13:09 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder/config/database.php
+[26-May-2025 00:13:09 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\config\database.php
+[26-May-2025 00:13:09 Europe/Berlin] Database connection established successfully
+[26-May-2025 00:13:09 Europe/Berlin] Database connection successful. Checking tables...
+[26-May-2025 00:13:09 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[26-May-2025 00:13:09 Europe/Berlin] Username: root
+[26-May-2025 00:13:09 Europe/Berlin] User does not exist in users table with username: root
+[26-May-2025 00:13:09 Europe/Berlin] User data from database join query: 
+[26-May-2025 00:13:09 Europe/Berlin] Login failed: Super admin user not found - root
+[26-May-2025 00:13:09 Europe/Berlin] Login error: Invalid username or password
+[26-May-2025 00:13:26 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:13:26 Europe/Berlin] Request Method: POST
+[26-May-2025 00:13:26 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:13:26 Europe/Berlin] Raw Input: username=superadmin&password=password
+[26-May-2025 00:13:26 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[26-May-2025 00:13:26 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:13:26 Europe/Berlin] Raw input: username=superadmin&password=password
+[26-May-2025 00:13:26 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:13:26 Europe/Berlin] Username: superadmin
+[26-May-2025 00:13:26 Europe/Berlin] Password length: 8
+[26-May-2025 00:13:26 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder/config/database.php
+[26-May-2025 00:13:26 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\config\database.php
+[26-May-2025 00:13:26 Europe/Berlin] Database connection established successfully
+[26-May-2025 00:13:26 Europe/Berlin] Database connection successful. Checking tables...
+[26-May-2025 00:13:26 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[26-May-2025 00:13:26 Europe/Berlin] Username: root
+[26-May-2025 00:13:26 Europe/Berlin] User does not exist in users table with username: root
+[26-May-2025 00:13:26 Europe/Berlin] User data from database join query: 
+[26-May-2025 00:13:26 Europe/Berlin] Login failed: Super admin user not found - root
+[26-May-2025 00:13:26 Europe/Berlin] Login error: Invalid username or password
+[26-May-2025 00:17:01 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:17:01 Europe/Berlin] Request Method: POST
+[26-May-2025 00:17:01 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:17:01 Europe/Berlin] Raw Input: username=superadmin&password=password
+[26-May-2025 00:17:01 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[26-May-2025 00:17:01 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:17:01 Europe/Berlin] Raw input: username=superadmin&password=password
+[26-May-2025 00:17:01 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:17:01 Europe/Berlin] Username: superadmin
+[26-May-2025 00:17:01 Europe/Berlin] Password length: 8
+[26-May-2025 00:17:01 Europe/Berlin] Including database config from: C:/xampp/htdocs/NewFolder/config/database.php
+[26-May-2025 00:17:01 Europe/Berlin] Including database config from: C:\xampp\htdocs\NewFolder\config\database.php
+[26-May-2025 00:17:01 Europe/Berlin] Database connection established successfully
+[26-May-2025 00:17:01 Europe/Berlin] Database connection successful. Checking tables...
+[26-May-2025 00:17:01 Europe/Berlin] Executing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin 
+                 FROM users u 
+                 JOIN super_admins sa ON u.id = sa.user_id 
+                 WHERE u.username = :username 
+                 LIMIT 1
+[26-May-2025 00:17:01 Europe/Berlin] Username: root
+[26-May-2025 00:17:01 Europe/Berlin] User does not exist in users table with username: root
+[26-May-2025 00:17:01 Europe/Berlin] User data from database join query: 
+[26-May-2025 00:17:01 Europe/Berlin] Login failed: Super admin user not found - root
+[26-May-2025 00:17:01 Europe/Berlin] Login error: Invalid username or password
+[26-May-2025 00:23:45 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:23:45 Europe/Berlin] Request Method: GET
+[26-May-2025 00:23:45 Europe/Berlin] POST Data: Array
+(
+    [username] => admin
+    [password] => password
+)
+
+[26-May-2025 00:23:45 Europe/Berlin] Raw Input: 
+[26-May-2025 00:23:45 Europe/Berlin] Sending JSON response: {"success":false,"message":"Invalid request method","timestamp":"2025-05-26 00:23:45","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:23:45 Europe/Berlin] PHP Error [2] Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:23:45 Europe/Berlin] Sending JSON response: {"success":false,"message":"PHP Error [2] Undefined variable $json in C:\\xampp\\htdocs\\NewFolder\\super_admin\\backend\\handle_login.php on line 58","timestamp":"2025-05-26 00:23:45","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:23:45 Europe/Berlin] PHP Warning:  Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:23:56 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:23:56 Europe/Berlin] Request Method: GET
+[26-May-2025 00:23:56 Europe/Berlin] POST Data: Array
+(
+    [username] => admin
+    [password] => password
+)
+
+[26-May-2025 00:23:56 Europe/Berlin] Raw Input: 
+[26-May-2025 00:23:56 Europe/Berlin] Sending JSON response: {"success":false,"message":"Invalid request method","timestamp":"2025-05-26 00:23:56","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:23:56 Europe/Berlin] PHP Error [2] Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:23:56 Europe/Berlin] Sending JSON response: {"success":false,"message":"PHP Error [2] Undefined variable $json in C:\\xampp\\htdocs\\NewFolder\\super_admin\\backend\\handle_login.php on line 58","timestamp":"2025-05-26 00:23:56","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:23:56 Europe/Berlin] PHP Warning:  Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:23:56 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:23:56 Europe/Berlin] Request Method: GET
+[26-May-2025 00:23:56 Europe/Berlin] POST Data: Array
+(
+    [username] => admin
+    [password] => password
+)
+
+[26-May-2025 00:23:56 Europe/Berlin] Raw Input: 
+[26-May-2025 00:23:56 Europe/Berlin] Sending JSON response: {"success":false,"message":"Invalid request method","timestamp":"2025-05-26 00:23:56","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:23:56 Europe/Berlin] PHP Error [2] Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:23:56 Europe/Berlin] Sending JSON response: {"success":false,"message":"PHP Error [2] Undefined variable $json in C:\\xampp\\htdocs\\NewFolder\\super_admin\\backend\\handle_login.php on line 58","timestamp":"2025-05-26 00:23:56","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:23:56 Europe/Berlin] PHP Warning:  Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:24:43 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:24:43 Europe/Berlin] Request Method: GET
+[26-May-2025 00:24:43 Europe/Berlin] POST Data: Array
+(
+    [username] => admin
+    [password] => password
+)
+
+[26-May-2025 00:24:43 Europe/Berlin] Raw Input: 
+[26-May-2025 00:24:43 Europe/Berlin] Sending JSON response: {"success":false,"message":"Invalid request method","timestamp":"2025-05-26 00:24:43","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:24:43 Europe/Berlin] PHP Error [2] Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:24:43 Europe/Berlin] Sending JSON response: {"success":false,"message":"PHP Error [2] Undefined variable $json in C:\\xampp\\htdocs\\NewFolder\\super_admin\\backend\\handle_login.php on line 58","timestamp":"2025-05-26 00:24:43","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:24:43 Europe/Berlin] PHP Warning:  Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:24:53 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:24:53 Europe/Berlin] Request Method: GET
+[26-May-2025 00:24:53 Europe/Berlin] POST Data: Array
+(
+    [username] => admin
+    [password] => yourpassword
+)
+
+[26-May-2025 00:24:53 Europe/Berlin] Raw Input: 
+[26-May-2025 00:24:53 Europe/Berlin] Sending JSON response: {"success":false,"message":"Invalid request method","timestamp":"2025-05-26 00:24:53","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:24:53 Europe/Berlin] PHP Error [2] Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:24:53 Europe/Berlin] Sending JSON response: {"success":false,"message":"PHP Error [2] Undefined variable $json in C:\\xampp\\htdocs\\NewFolder\\super_admin\\backend\\handle_login.php on line 58","timestamp":"2025-05-26 00:24:53","debug":{"session_id":"qquncih8sp9gsu8aqi5rdrnql9","session_status":2,"session":{"user_id":1,"username":"superadmin","role":"super_admin","full_name":"Super Administrator","is_super_admin":true,"role_id":1,"student_user_id":"test_student"}}}
+[26-May-2025 00:24:53 Europe/Berlin] PHP Warning:  Undefined variable $json in C:\xampp\htdocs\NewFolder\super_admin\backend\handle_login.php on line 58
+[26-May-2025 00:27:57 Europe/Berlin] === Login Request Started ===
+[26-May-2025 00:27:57 Europe/Berlin] Request Method: POST
+[26-May-2025 00:27:57 Europe/Berlin] POST Data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:27:57 Europe/Berlin] Raw Input: username=superadmin&password=password
+[26-May-2025 00:27:57 Europe/Berlin] Content-Type: application/x-www-form-urlencoded
+[26-May-2025 00:27:57 Europe/Berlin] POST data: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:27:57 Europe/Berlin] Raw input: username=superadmin&password=password
+[26-May-2025 00:27:57 Europe/Berlin] Processed input: Array
+(
+    [username] => superadmin
+    [password] => password
+)
+
+[26-May-2025 00:27:57 Europe/Berlin] Username: superadmin
+[26-May-2025 00:27:57 Europe/Berlin] Password length: 8
+[26-May-2025 00:27:57 Europe/Berlin] Using database config from: C:\xampp\htdocs\NewFolder\config\database.php
+[26-May-2025 00:27:57 Europe/Berlin] Database connection established successfully
+[26-May-2025 00:27:57 Europe/Berlin] Database connection successful. Checking tables...
+[26-May-2025 00:27:57 Europe/Berlin] Preparing query: SELECT u.*, sa.id as super_admin_id, sa.is_system_admin FROM users u LEFT JOIN super_admins sa ON u.id = sa.user_id WHERE u.username = :username LIMIT 1
+[26-May-2025 00:27:57 Europe/Berlin] Searching for username: root
+[26-May-2025 00:27:57 Europe/Berlin] User not found: root
+[26-May-2025 00:27:57 Europe/Berlin] Login error: Invalid username or password

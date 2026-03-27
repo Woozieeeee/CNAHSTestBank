@@ -1,0 +1,4 @@
+<?php
+// Alias endpoint to support /NewFolder/api/categories without extension
+require_once __DIR__ . '/categories.php';
+?>

@@ -1,0 +1,6 @@
+{"ts":"2025-09-03T03:25:10+02:00","note":"skip_exam_student_responses","reason":"non_numeric_session_id_for_int_column","sessionId":"sess_75af3740f7e95be1"}
+{"ts":"2025-09-03T03:25:10+02:00","user_id":36,"exam_id":"8","sessionId":"sess_75af3740f7e95be1","currentIndex":4,"answers_count":5,"ua":"Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/135.0.0.0 Safari\/537.36 OPR\/120.0.0.0","ip":"::1"}
+{"ts":"2025-09-03T03:25:25+02:00","note":"skip_exam_student_responses","reason":"non_numeric_session_id_for_int_column","sessionId":"sess_75af3740f7e95be1"}
+{"ts":"2025-09-03T03:25:25+02:00","user_id":36,"exam_id":"8","sessionId":"sess_75af3740f7e95be1","currentIndex":4,"answers_count":5,"ua":"Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/135.0.0.0 Safari\/537.36 OPR\/120.0.0.0","ip":"::1"}
+{"ts":"2025-12-01T07:17:31+01:00","note":"skip_exam_student_responses","reason":"non_numeric_session_id_for_int_column","sessionId":"sess_400247b57123053a"}
+{"ts":"2025-12-01T07:17:31+01:00","user_id":36,"exam_id":"70","sessionId":"sess_400247b57123053a","currentIndex":1,"answers_count":2,"ua":"Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/142.0.0.0 Safari\/537.36","ip":"::1"}

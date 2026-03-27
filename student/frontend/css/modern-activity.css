@@ -1,0 +1,328 @@
+/* Modern Activity Timeline Styles */
+.modern-activity-card {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.activity-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 1.5rem;
+}
+
+.activity-header .card-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.activity-stats .badge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.activity-filters {
+  background: #f8fafc;
+}
+
+.filter-group .form-label {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.filter-group .form-select {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.filter-group .form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Activity Timeline */
+.activity-timeline {
+  position: relative;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.activity-timeline::-webkit-scrollbar {
+  width: 6px;
+}
+
+.activity-timeline::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.activity-timeline::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.activity-timeline::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.activity-item:hover {
+  background: #f8fafc;
+  transform: translateX(4px);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.activity-item:hover::before {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.activity-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.activity-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  opacity: 0.1;
+  border-radius: inherit;
+}
+
+.activity-icon.view {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.activity-icon.download {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.activity-icon.stream {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.activity-icon.practice {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+
+.activity-icon.system {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+}
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-title {
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.activity-description {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.activity-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.activity-time {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.activity-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 0.125rem 0.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.activity-score {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #059669;
+  font-weight: 600;
+}
+
+/* Activity Types */
+.activity-item[data-type="view"] .activity-icon {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.activity-item[data-type="download"] .activity-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.activity-item[data-type="stream"] .activity-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.activity-item[data-type="practice"] .activity-icon {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+/* Empty State */
+.activity-empty {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.empty-icon {
+  opacity: 0.6;
+}
+
+/* Pagination */
+.activity-pagination {
+  background: #f8fafc;
+}
+
+.pagination-info {
+  font-weight: 500;
+}
+
+.pagination-sm .page-link {
+  border-radius: 8px;
+  margin: 0 2px;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.pagination-sm .page-item.active .page-link {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: transparent;
+  color: white;
+}
+
+.pagination-sm .page-link:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #374151;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .activity-filters .row {
+    gap: 0.5rem;
+  }
+  
+  .activity-filters .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .activity-item {
+    padding: 0.75rem 1rem;
+  }
+  
+  .activity-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .activity-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .modern-activity-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-bs-theme="dark"] .activity-filters {
+  background: #334155;
+  border-color: #475569;
+}
+
+[data-bs-theme="dark"] .activity-item {
+  border-color: #334155;
+}
+
+[data-bs-theme="dark"] .activity-item:hover {
+  background: #334155;
+}
+
+[data-bs-theme="dark"] .activity-title {
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .activity-description {
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .activity-category {
+  background: #475569;
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .activity-pagination {
+  background: #334155;
+  border-color: #475569;
+}

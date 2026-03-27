@@ -1,0 +1,17 @@
+{
+    "require": {
+        "firebase/php-jwt": "^6.10",
+        "phpoffice/phpspreadsheet": "1.30",
+        "phpmailer/phpmailer": "^7.0"
+    },
+    "repositories": {
+        "packagist": {
+            "type": "composer",
+            "url": "https://repo.packagist.org"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "guzzlehttp/guzzle": "*"
+    }
+}

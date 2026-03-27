@@ -1,0 +1,115 @@
+/*
+Modern Exam UI Stylesheet
+Description: Styles for the redesigned student exam-taking interface.
+*/
+
+:root {
+  --header-height: 64px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.navbar-spacer {
+  height: var(--header-height);
+}
+
+.exam-header {
+  border-bottom: 1px solid var(--bs-border-color);
+  height: var(--header-height);
+}
+
+.exam-header h1 {
+  font-weight: 600;
+}
+
+.question-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+}
+
+.question-card .card-header,
+.question-card .card-footer {
+  border-color: var(--bs-border-color);
+}
+
+#qOptions .form-check {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+#qOptions .form-check:hover {
+  background-color: var(--bs-secondary-bg);
+  border-color: var(--bs-secondary-bg-subtle);
+}
+
+#qOptions .form-check-input:checked + .form-check-label {
+  font-weight: 600;
+  color: var(--bs-primary);
+}
+
+#qOptions .form-check-input:checked ~ .form-check-label {
+    color: var(--bs-primary-text-emphasis);
+}
+
+#qOptions .form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+
+.progress-panel.sticky-top {
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.question-grid .btn {
+  /* Allow 2–3 digit labels (e.g., 10, 100) without wrapping */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px; /* extra space for multi-digit labels */
+  line-height: 1;
+  white-space: nowrap;
+  font-weight: 500;
+  border: 1px solid var(--bs-border-color);
+  transition: all 0.2s ease-in-out;
+}
+
+.question-grid .btn.current {
+  background-color: var(--bs-primary);
+  color: var(--bs-primary-contrast);
+  border-color: var(--bs-primary);
+  font-weight: 700;
+}
+
+.question-grid .btn.answered {
+  background-color: var(--bs-success-bg-subtle);
+  color: var(--bs-success-text-emphasis);
+  border-color: var(--bs-success-border-subtle);
+}
+
+.question-grid .btn.review {
+  background-color: var(--bs-warning-bg-subtle);
+  border-color: var(--bs-warning-border-subtle);
+  box-shadow: 0 0 0 2px var(--bs-warning-border-subtle);
+}
+
+.question-grid .btn.review.answered {
+    border-color: var(--bs-success-border-subtle);
+    box-shadow: 0 0 0 2px var(--bs-warning-border-subtle);
+}
+
+
+[data-bs-theme='dark'] .question-grid .btn {
+    border-color: var(--bs-border-color-translucent);
+}
+
+[data-bs-theme='dark'] .question-grid .btn.current {
+    border-color: var(--bs-primary);
+}

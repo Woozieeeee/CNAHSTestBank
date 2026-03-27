@@ -1,0 +1,144 @@
+/* Google Classroom-style Faculty Badge for Exam Cards */
+.faculty-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 12px;
+    border-left: 4px solid #10b981;
+}
+
+.faculty-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.faculty-info {
+    flex: 1;
+}
+
+.faculty-name {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.faculty-subject {
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Google Classroom-style card enhancements */
+.exam-card.google-classroom-style {
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.exam-card.google-classroom-style:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.exam-card__header.google-style {
+    background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+    position: relative;
+}
+
+.exam-card__header.google-style::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.exam-card__title-group {
+    padding-left: 0;
+}
+
+.exam-card__body {
+    padding: 20px;
+    background: white;
+}
+
+.exam-card__footer {
+    background: #f9fafb;
+    padding: 16px 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .faculty-badge {
+        padding: 6px 10px;
+        gap: 10px;
+    }
+
+    .faculty-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .faculty-name {
+        font-size: 13px;
+    }
+
+    .faculty-subject {
+        font-size: 11px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .faculty-badge {
+        background: rgba(16, 185, 129, 0.15);
+        border-left-color: #34d399;
+    }
+
+    .faculty-name {
+        color: #f9fafb;
+    }
+
+    .faculty-subject {
+        color: #d1d5db;
+    }
+
+    .exam-card.google-classroom-style {
+        background: #1f2937;
+        border-color: #374151;
+    }
+
+    .exam-card__header.google-style {
+        background: linear-gradient(135deg, #374151, #4b5563);
+        border-bottom-color: #4b5563;
+    }
+
+    .exam-card__body {
+        background: #1f2937;
+    }
+
+    .exam-card__footer {
+        background: #374151;
+        border-top-color: #4b5563;
+    }
+}

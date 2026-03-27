@@ -1,0 +1,213 @@
+/**
+ * Modern Pagination Component - Full Width Design
+ * Consistent pagination styling across all student pages
+ * Design: Clean, minimal, full-width layout with green accent
+ */
+
+/* Main Pagination Container */
+.pagination-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+    width: 100%;
+}
+
+/* Pagination Info Text (Left Side) */
+.pagination-info {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.875rem;
+}
+
+/* Pagination Controls (Center) */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+/* Navigation Buttons (First, Prev, Next, Last) */
+.pagination-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    color: #6b7280;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #d1d5db;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Page Numbers Container */
+.pagination-pages {
+    display: flex;
+    gap: 0.375rem;
+}
+
+/* Individual Page Number Buttons */
+.page-number {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.625rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-number:hover:not(.active) {
+    background: #f9fafb;
+}
+
+.page-number.active {
+    background: #10b981;
+    color: white;
+    border-color: #10b981;
+}
+
+/* Items Per Page Selector (Right Side) */
+.pagination-size {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+.pagination-size label {
+    white-space: nowrap;
+}
+
+.pagination-size select {
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 2px solid #e5e7eb;
+    background: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 80px;
+    height: 38px;
+}
+
+.pagination-size select:hover {
+    border-color: #10b981;
+}
+
+.pagination-size select:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.pagination-size select option {
+    padding: 0.5rem;
+    background: white;
+    color: #111827;
+}
+
+.pagination-size select option:checked {
+    background: #10b981;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pagination-wrapper {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .pagination-info {
+        order: 1;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .pagination-controls {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .pagination-size {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Dark Mode Support */
+html[data-bs-theme='dark'] .pagination-wrapper {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+html[data-bs-theme='dark'] .pagination-btn {
+    background: #111827;
+    border-color: #374151;
+    color: #9ca3af;
+}
+
+html[data-bs-theme='dark'] .pagination-btn:hover:not(:disabled) {
+    background: #1f2937;
+    border-color: #4b5563;
+}
+
+html[data-bs-theme='dark'] .page-number {
+    color: #9ca3af;
+}
+
+html[data-bs-theme='dark'] .page-number:hover:not(.active) {
+    background: #1f2937;
+}
+
+html[data-bs-theme='dark'] .page-number.active {
+    background: #10b981;
+    color: white;
+}
+
+html[data-bs-theme='dark'] .pagination-info,
+html[data-bs-theme='dark'] .pagination-size {
+    color: #e5e7eb;
+}
+
+html[data-bs-theme='dark'] .pagination-size select {
+    background: #111827;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+html[data-bs-theme='dark'] .pagination-size select:hover {
+    border-color: #4b5563;
+}

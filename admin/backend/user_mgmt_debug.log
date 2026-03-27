@@ -1,0 +1,30 @@
+[05-Feb-2026 03:11:45 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 03:11:45 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php:112
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 03:12:09 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 03:12:09 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php:112
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 17:50:57 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 17:50:57 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php:112
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 17:51:23 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 17:51:23 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php:112
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 17:58:27 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 17:58:27 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php:112
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 18:03:34 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112
+[05-Feb-2026 18:03:34 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\NewFolder\admin\backend/../../../includes/csrf_helper.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php:112
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\NewFolder\admin\backend\user_management_backend.php on line 112

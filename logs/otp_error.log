@@ -1,0 +1,15 @@
+=== OTP Error Log ===
+[01-Jun-2025 11:12:07 Europe/Berlin] Rate limit exceeded for IP: ::1, Email: mechtitan9@gmail.com
+[01-Jun-2025 11:12:07 Europe/Berlin] OTP Request Error: Too many attempts. Please try again later. in C:\xampp2\htdocs\NewFolder\super_admin\backend\request_otp.php on line 97
+[01-Jun-2025 11:15:25 Europe/Berlin] Rate limit exceeded for IP: ::1, Email: mechtitan9@gmail.com
+[01-Jun-2025 11:15:25 Europe/Berlin] OTP Request Error: Too many attempts. Please try again later. in C:\xampp2\htdocs\NewFolder\super_admin\backend\request_otp.php on line 97
+[01-Jun-2025 11:16:30 Europe/Berlin] Rate limit exceeded for IP: ::1, Email: mechtitan9@gmail.com
+[01-Jun-2025 11:16:30 Europe/Berlin] OTP Request Error: Too many attempts. Please try again later. in C:\xampp2\htdocs\NewFolder\super_admin\backend\request_otp.php on line 97
+[01-Jun-2025 11:28:11 Europe/Berlin] Rate limit exceeded for IP: ::1, Email: mechtitan9@gmail.com
+[01-Jun-2025 11:28:11 Europe/Berlin] OTP Request Error: Too many attempts. Please try again later. in C:\xampp2\htdocs\NewFolder\super_admin\backend\request_otp.php on line 97
+[01-Jun-2025 11:37:09 Europe/Berlin] PHP Warning:  require_once(C:\xampp2\htdocs\NewFolder\super_admin\backend/../../../config/database.php): Failed to open stream: No such file or directory in C:\xampp2\htdocs\NewFolder\super_admin\backend\otp_handler.php on line 10
+[01-Jun-2025 11:37:09 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp2\htdocs\NewFolder\super_admin\backend/../../../config/database.php' (include_path='C:\xampp2\php\PEAR') in C:\xampp2\htdocs\NewFolder\super_admin\backend\otp_handler.php:10
+Stack trace:
+#0 C:\xampp2\htdocs\NewFolder\super_admin\backend\request_otp.php(28): require_once()
+#1 {main}
+  thrown in C:\xampp2\htdocs\NewFolder\super_admin\backend\otp_handler.php on line 10

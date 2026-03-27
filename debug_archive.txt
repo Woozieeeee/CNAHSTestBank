@@ -1,0 +1,9 @@
+Auto-archive count: 0
+SQL: 
+                UPDATE exams 
+                SET status = 'archived', updated_at = NOW() 
+                WHERE (status IN ('active','completed') OR status IS NULL OR status = '') 
+                AND (CASE WHEN end_time IS NOT NULL AND end_time != '0000-00-00 00:00:00' THEN end_time ELSE DATE_ADD(start_time, INTERVAL duration MINUTE) END) < :current_time 
+                AND created_by_id = :faculty_id
+            
+Params: {":current_time":"2026-03-27 08:25:41",":faculty_id":38}
